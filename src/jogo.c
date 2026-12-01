@@ -1,9 +1,13 @@
+
 #include <stdlib.h>
 #include "jogo.h"
 #include "inventario.h"
 #include "historico.h"
 
-// Estado atual da partida
+// ==================================================
+// ESTADO DA PARTIDA
+// ==================================================
+
 struct jogo {
     Inventario *inv;
     Historico *hist;
@@ -26,11 +30,22 @@ struct jogo {
     int identidade;
     int plaqueta;
 
-    // Documentos e eventos
+    // Documentos e eventos de terror
     int documentos[TOTAL_DOCUMENTOS + 1];
     int eventos[TOTAL_EVENTOS + 1];
     int evento_pendente;
+
+    // Decisoes e encerramento
+    int mensagens[TOTAL_DESTINATARIOS + 1];
+    int anexo_soraya;
+    int registros;
+    int confissao;
+    int final;
 };
+
+// ==================================================
+// GERENCIAMENTO DA PARTIDA
+// ==================================================
 
 // Inicializa uma nova partida
 Jogo *criar_jogo(void) {
@@ -47,8 +62,10 @@ Jogo *criar_jogo(void) {
         return NULL;
     }
 
+    // Local inicial do jogador
     j->sala = CRIOGENIA;
 
+    // Localizacao inicial dos objetos
     j->locais[CHAVE] = CRIOGENIA;
     j->locais[FUSIVEL] = ALOJAMENTOS;
     j->locais[CREDENCIAL] = ALOJAMENTOS;
@@ -71,6 +88,11 @@ void liberar_jogo(Jogo *j) {
     free(j);
 }
 
+// ==================================================
+// CONSULTAS
+// ==================================================
+
+// Retorna a sala atual
 int sala_atual(Jogo *j) {
     if (j == NULL)
         return LOCAL_INVALIDO;
@@ -78,6 +100,7 @@ int sala_atual(Jogo *j) {
     return j->sala;
 }
 
+// Retorna a localizacao de um item
 int local_item(Jogo *j, int id) {
     if (j == NULL || id < 1 || id > TOTAL_ITENS)
         return LOCAL_INVALIDO;
@@ -85,6 +108,7 @@ int local_item(Jogo *j, int id) {
     return j->locais[id];
 }
 
+// Retorna a quantidade de itens carregados
 int quantidade_itens(Jogo *j) {
     if (j == NULL)
         return 0;
@@ -92,12 +116,17 @@ int quantidade_itens(Jogo *j) {
     return tamanho_inventario(j->inv);
 }
 
+// Consulta um item pela posicao no inventario
 int item_do_inventario(Jogo *j, int posicao) {
     if (j == NULL)
         return 0;
 
     return item_na_posicao(j->inv, posicao);
 }
+
+// ==================================================
+// MOVIMENTACAO
+// ==================================================
 
 // Verifica uma conexao nos dois sentidos
 static int conecta(int origem, int destino,
@@ -109,21 +138,26 @@ static int conecta(int origem, int destino,
 
 // Verifica se a movimentacao e permitida
 int pode_mover(Jogo *j, int destino) {
-    if (j == NULL || j->evento_pendente != 0)
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente != 0)
         return 0;
 
     int origem = j->sala;
 
+    // Saida da criogenia
     if (conecta(origem, destino,
                 CRIOGENIA, CORREDOR_CENTRAL))
         return j->saida_aberta;
 
+    // Primeiro setor da nave
     if (conecta(origem, destino,
                 CORREDOR_CENTRAL, ALOJAMENTOS) ||
         conecta(origem, destino,
                 CORREDOR_CENTRAL, ENGENHARIA))
         return 1;
 
+    // Segundo setor depende da energia
     if (conecta(origem, destino,
                 CORREDOR_CENTRAL, CORREDOR_INFERIOR) ||
         conecta(origem, destino,
@@ -132,16 +166,22 @@ int pode_mover(Jogo *j, int destino) {
                 COMANDO, CAPSULA))
         return j->energia_restaurada;
 
+    // Laboratorio
     if (conecta(origem, destino,
                 COMANDO, LABORATORIO))
         return j->laboratorio_aberto;
 
+    // Camara de contencao
     if (conecta(origem, destino,
                 COMANDO, CONTENCAO))
         return j->contencao_aberta;
 
     return 0;
 }
+
+// ==================================================
+// GATILHOS DOS EVENTOS DE TERROR
+// ==================================================
 
 // Dispara um evento apenas uma vez
 static void disparar_evento(Jogo *j, int id) {
@@ -183,9 +223,15 @@ int mover_jogador(Jogo *j, int destino) {
     return 1;
 }
 
+// ==================================================
+// INVENTARIO E OBJETOS
+// ==================================================
+
 // Coleta um objeto da sala atual
 int coletar_item(Jogo *j, int id) {
-    if (j == NULL || j->evento_pendente ||
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
         local_item(j, id) != j->sala)
         return 0;
 
@@ -199,7 +245,9 @@ int coletar_item(Jogo *j, int id) {
 
 // Larga um objeto na sala atual
 int largar_item(Jogo *j, int id) {
-    if (j == NULL || j->evento_pendente ||
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
         local_item(j, id) != NO_INVENTARIO)
         return 0;
 
@@ -223,13 +271,16 @@ static int instalar_item(Jogo *j, int id) {
 
 // Utiliza um objeto em um puzzle
 int usar_item(Jogo *j, int id) {
-    if (j == NULL || j->evento_pendente ||
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
         local_item(j, id) != NO_INVENTARIO)
         return 0;
 
     // P1: abre a porta criogenica
     if (j->sala == CRIOGENIA &&
-        id == CHAVE && !j->saida_aberta) {
+        id == CHAVE &&
+        !j->saida_aberta) {
 
         j->saida_aberta = 1;
 
@@ -264,12 +315,14 @@ int usar_item(Jogo *j, int id) {
 
     // P4: instala a unidade de dados
     if (j->sala == COMANDO &&
-        id == UNIDADE_DADOS && j->dados)
+        id == UNIDADE_DADOS &&
+        j->dados)
         return instalar_item(j, id);
 
     // P5: abre o painel da capsula
     if (j->sala == CAPSULA &&
-        id == CHAVE && !j->painel_capsula) {
+        id == CHAVE &&
+        !j->painel_capsula) {
 
         j->painel_capsula = 1;
 
@@ -284,6 +337,10 @@ int usar_item(Jogo *j, int id) {
 
     return 0;
 }
+
+// ==================================================
+// PUZZLES E PROGRESSAO
+// ==================================================
 
 // Consulta o resultado de cada puzzle
 int puzzle_concluido(Jogo *j, int puzzle) {
@@ -314,21 +371,26 @@ int puzzle_concluido(Jogo *j, int puzzle) {
     }
 }
 
+// Verifica se o protocolo foi realizado
 int protocolo_concluido(Jogo *j) {
     return j != NULL && j->protocolo;
 }
 
+// Verifica se os dados foram recuperados
 int dados_carregados(Jogo *j) {
     return j != NULL && j->dados;
 }
 
+// Verifica se o painel da capsula foi aberto
 int painel_capsula_aberto(Jogo *j) {
     return j != NULL && j->painel_capsula;
 }
 
 // Verifica os requisitos de cada puzzle
 int puzzle_disponivel(Jogo *j, int puzzle) {
-    if (j == NULL || j->evento_pendente ||
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
         puzzle_concluido(j, puzzle))
         return 0;
 
@@ -400,7 +462,9 @@ int resolver_sequencia(Jogo *j, int puzzle,
 
 // Autoriza o acesso a contencao
 int autorizar_contencao(Jogo *j) {
-    if (j == NULL || j->evento_pendente ||
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
         j->sala != COMANDO ||
         !j->caixa_preta ||
         !j->documentos[13] ||
@@ -412,9 +476,15 @@ int autorizar_contencao(Jogo *j) {
     return 1;
 }
 
+// ==================================================
+// IDENTIDADE DO PROTAGONISTA
+// ==================================================
+
 // Examina a identificacao da camara criogenica
 int examinar_plaqueta(Jogo *j) {
-    if (j == NULL || j->evento_pendente ||
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
         j->sala != CRIOGENIA)
         return 0;
 
@@ -423,6 +493,7 @@ int examinar_plaqueta(Jogo *j) {
     return 1;
 }
 
+// Verifica se a plaqueta foi examinada
 int plaqueta_examinada(Jogo *j) {
     return j != NULL && j->plaqueta;
 }
@@ -451,9 +522,15 @@ int ano_atual(Jogo *j) {
     return 2150;
 }
 
+// ==================================================
+// DOCUMENTOS
+// ==================================================
+
 // Verifica a disponibilidade dos documentos
 int documento_disponivel(Jogo *j, int id) {
-    if (j == NULL || j->evento_pendente ||
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
         id < 1 || id > TOTAL_DOCUMENTOS)
         return 0;
 
@@ -517,6 +594,10 @@ int documento_lido(Jogo *j, int id) {
     return j->documentos[id];
 }
 
+// ==================================================
+// EVENTOS DE TERROR
+// ==================================================
+
 // Consulta o evento de terror atual
 int evento_atual(Jogo *j) {
     if (j == NULL)
@@ -535,7 +616,9 @@ int evento_visto(Jogo *j, int id) {
 
 // Encerra o evento e retoma a exploracao
 int continuar_evento(Jogo *j) {
-    if (j == NULL || !j->evento_pendente)
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        !j->evento_pendente)
         return 0;
 
     j->evento_pendente = 0;
@@ -545,7 +628,9 @@ int continuar_evento(Jogo *j) {
 
 // Examina as janelas da nave
 int examinar_janela(Jogo *j) {
-    if (j == NULL || j->evento_pendente ||
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
         (j->sala != COMANDO &&
          j->sala != CORREDOR_CENTRAL))
         return 0;
@@ -554,4 +639,298 @@ int examinar_janela(Jogo *j) {
         disparar_evento(j, 6);
 
     return 1;
+}
+
+// ==================================================
+// DECISOES E COMUNICACOES
+// ==================================================
+
+// Verifica se o terminal de decisoes pode ser usado
+static int pode_decidir(Jogo *j) {
+    return j != NULL &&
+           j->final == FINAL_NENHUM &&
+           !j->evento_pendente &&
+           j->energia_restaurada &&
+           (j->sala == COMANDO || j->sala == CONTENCAO);
+}
+
+// Libera destinatarios conforme os registros descobertos
+int destinatario_disponivel(Jogo *j, int id) {
+    if (j == NULL || !j->energia_restaurada)
+        return 0;
+
+    switch (id) {
+        case PETER:
+            return j->documentos[6];
+
+        case DANIEL:
+            return j->documentos[7];
+
+        case SORAYA:
+            return j->documentos[4];
+
+        case NADIA:
+            return j->documentos[5];
+
+        case AKEMI:
+            return j->documentos[8];
+
+        case ADRIAN:
+        case EVELYN:
+            return j->identidade && j->documentos[17];
+
+        default:
+            return 0;
+    }
+}
+
+// Consulta a mensagem escolhida
+int mensagem_escolhida(Jogo *j, int id) {
+    if (j == NULL || id < 1 || id > TOTAL_DESTINATARIOS)
+        return MSG_PENDENTE;
+
+    return j->mensagens[id];
+}
+
+// Consulta o anexo da mensagem de Soraya
+int anexo_soraya(Jogo *j) {
+    return j != NULL && j->anexo_soraya;
+}
+
+// Consulta o destino dos registros cientificos
+int registros_escolhidos(Jogo *j) {
+    if (j == NULL)
+        return REG_PENDENTE;
+
+    return j->registros;
+}
+
+// Consulta a escolha sobre a confissao
+int confissao_escolhida(Jogo *j) {
+    if (j == NULL)
+        return CONF_PENDENTE;
+
+    return j->confissao;
+}
+
+// Salva a escolha anterior antes de alterar a mensagem
+int configurar_mensagem(Jogo *j, int id,
+                        int opcao, int anexo) {
+
+    if (!pode_decidir(j) ||
+        !destinatario_disponivel(j, id))
+        return 0;
+
+    if (opcao < MSG_VERDADE || opcao > MSG_SILENCIO)
+        return 0;
+
+    // Evita anunciar o destino da tripulacao
+    // antes de descobrir a caixa-preta
+    if (opcao != MSG_SILENCIO && !j->documentos[15])
+        return 0;
+
+    if (anexo != 0 && anexo != 1)
+        return 0;
+
+    // Somente Soraya pode receber o rascunho
+    if (anexo &&
+        (id != SORAYA || opcao == MSG_SILENCIO))
+        return 0;
+
+    int anterior = 0;
+
+    if (id == SORAYA)
+        anterior = j->anexo_soraya;
+
+    // Nao cria Ecos para escolhas identicas
+    if (j->mensagens[id] == opcao && anterior == anexo)
+        return 0;
+
+    Decisao d = {
+        ECO_MENSAGEM,
+        id,
+        j->mensagens[id],
+        anterior
+    };
+
+    if (!inserir_decisao(j->hist, d))
+        return 0;
+
+    j->mensagens[id] = opcao;
+
+    if (id == SORAYA)
+        j->anexo_soraya = anexo;
+
+    return 1;
+}
+
+// Define o destino da copia dos registros cientificos
+int configurar_registros(Jogo *j, int opcao) {
+    if (!pode_decidir(j) ||
+        !j->dados ||
+        (opcao != REG_TRANSMITIR &&
+         opcao != REG_APAGAR) ||
+        j->registros == opcao)
+        return 0;
+
+    Decisao d = {
+        ECO_REGISTROS,
+        0,
+        j->registros,
+        0
+    };
+
+    if (!inserir_decisao(j->hist, d))
+        return 0;
+
+    j->registros = opcao;
+
+    return 1;
+}
+
+// Define se o protagonista confessara sua responsabilidade
+int configurar_confissao(Jogo *j, int opcao) {
+    if (!pode_decidir(j) ||
+        !j->identidade ||
+        (opcao != CONF_ASSUMIR &&
+         opcao != CONF_ANONIMO) ||
+        j->confissao == opcao)
+        return 0;
+
+    Decisao d = {
+        ECO_CONFISSAO,
+        0,
+        j->confissao,
+        0
+    };
+
+    if (!inserir_decisao(j->hist, d))
+        return 0;
+
+    j->confissao = opcao;
+
+    return 1;
+}
+
+// ==================================================
+// MECANICA DE ECOS - PILHA DINAMICA
+// ==================================================
+
+// Retorna a quantidade de decisoes reversiveis
+int quantidade_ecos(Jogo *j) {
+    if (j == NULL)
+        return 0;
+
+    return tamanho_historico(j->hist);
+}
+
+// Recupera a ultima decisao e restaura seu estado anterior
+int desfazer_eco(Jogo *j) {
+    if (!pode_decidir(j))
+        return 0;
+
+    Decisao d;
+
+    if (!remover_decisao(j->hist, &d))
+        return 0;
+
+    switch (d.tipo) {
+        case ECO_MENSAGEM:
+            j->mensagens[d.destinatario] = d.valor_anterior;
+
+            if (d.destinatario == SORAYA)
+                j->anexo_soraya = d.anexo_anterior;
+
+            return 1;
+
+        case ECO_REGISTROS:
+            j->registros = d.valor_anterior;
+            return 1;
+
+        case ECO_CONFISSAO:
+            j->confissao = d.valor_anterior;
+            return 1;
+
+        default:
+            return 0;
+    }
+}
+
+// ==================================================
+// FINAIS
+// ==================================================
+
+// Calcula o final sem alterar a partida
+int prever_final(Jogo *j, int escolha) {
+    if (!pode_decidir(j) ||
+        j->sala != CONTENCAO ||
+        !j->documentos[20] ||
+        !j->documentos[21])
+        return FINAL_NENHUM;
+
+    // Final III: Ascensao
+    if (escolha == ACEITAR_CORO)
+        return FINAL_ASCENSAO;
+
+    if (escolha == REJEITAR_CORO) {
+
+        // Final II: Fuga
+        if (j->capsula_pronta)
+            return FINAL_FUGA;
+
+        // Final I: Redencao
+        return FINAL_REDENCAO;
+    }
+
+    return FINAL_NENHUM;
+}
+
+// Confirma as transmissoes ficticias e encerra a partida
+int confirmar_final(Jogo *j, int escolha) {
+    int resultado = prever_final(j, escolha);
+
+    if (resultado == FINAL_NENHUM)
+        return FINAL_NENHUM;
+
+    j->final = resultado;
+
+    // As decisoes nao podem mais ser desfeitas
+    limpar_historico(j->hist);
+
+    return resultado;
+}
+
+// Consulta o final alcancado
+int final_atual(Jogo *j) {
+    if (j == NULL)
+        return FINAL_NENHUM;
+
+    return j->final;
+}
+
+// ==================================================
+// TRANSMISSOES FINAIS
+// ==================================================
+
+// Verifica se uma mensagem foi transmitida
+int mensagem_enviada(Jogo *j, int id) {
+    if (final_atual(j) == FINAL_NENHUM)
+        return 0;
+
+    int opcao = mensagem_escolhida(j, id);
+
+    return opcao == MSG_VERDADE ||
+           opcao == MSG_SOBRIA;
+}
+
+// Verifica se a copia cientifica foi transmitida
+int registros_transmitidos(Jogo *j) {
+    return final_atual(j) != FINAL_NENHUM &&
+           registros_escolhidos(j) == REG_TRANSMITIR;
+}
+
+// Verifica se a confissao foi transmitida
+int confissao_transmitida(Jogo *j) {
+    return final_atual(j) != FINAL_NENHUM &&
+           confissao_escolhida(j) == CONF_ASSUMIR;
 }

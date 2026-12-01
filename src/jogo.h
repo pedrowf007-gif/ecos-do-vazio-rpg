@@ -88,4 +88,62 @@ int evento_visto(Jogo *j, int id);
 int continuar_evento(Jogo *j);
 int examinar_janela(Jogo *j);
 
+
+// Destinatarios das mensagens
+#define PETER 1
+#define DANIEL 2
+#define SORAYA 3
+#define NADIA 4
+#define AKEMI 5
+#define ADRIAN 6
+#define EVELYN 7
+#define TOTAL_DESTINATARIOS 7
+
+// Tipos de mensagens
+#define MSG_PENDENTE 0
+#define MSG_VERDADE 1
+#define MSG_SOBRIA 2
+#define MSG_SILENCIO 3
+
+// Destino dos registros cientificos
+#define REG_PENDENTE 0
+#define REG_TRANSMITIR 1
+#define REG_APAGAR 2
+
+// Confissao do protagonista
+#define CONF_PENDENTE 0
+#define CONF_ASSUMIR 1
+#define CONF_ANONIMO 2
+
+// Escolhas diante do Coro
+#define REJEITAR_CORO 1
+#define ACEITAR_CORO 2
+
+// Finais possiveis
+#define FINAL_NENHUM 0
+#define FINAL_REDENCAO 1
+#define FINAL_FUGA 2
+#define FINAL_ASCENSAO 3
+
+// Decisoes e Ecos
+int destinatario_disponivel(Jogo *j, int id);
+int configurar_mensagem(Jogo *j, int id, int opcao, int anexo);
+int configurar_registros(Jogo *j, int opcao);
+int configurar_confissao(Jogo *j, int opcao);
+int mensagem_escolhida(Jogo *j, int id);
+int anexo_soraya(Jogo *j);
+int registros_escolhidos(Jogo *j);
+int confissao_escolhida(Jogo *j);
+int quantidade_ecos(Jogo *j);
+int desfazer_eco(Jogo *j);
+
+// Finais e transmissoes
+int prever_final(Jogo *j, int escolha);
+int confirmar_final(Jogo *j, int escolha);
+int final_atual(Jogo *j);
+int mensagem_enviada(Jogo *j, int id);
+int registros_transmitidos(Jogo *j);
+int confissao_transmitida(Jogo *j);
+
+
 #endif

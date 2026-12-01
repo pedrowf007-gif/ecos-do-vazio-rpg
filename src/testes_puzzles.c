@@ -267,3 +267,172 @@ void testar_puzzles(void) {
     printf("Documentos, seis eventos unicos e reinicio: OK!\n");
     printf("Todos os testes de puzzles passaram!\n");
 }
+
+
+// Testa as escolhas, os Ecos e os tres finais
+void testar_finais(void) {
+    Jogo *j = criar_jogo();
+
+    assert(j != NULL);
+    assert(!destinatario_disponivel(j, PETER));
+    assert(!configurar_mensagem(j, PETER, MSG_VERDADE, 0));
+    assert(!desfazer_eco(j));
+    assert(!confirmar_final(j, ACEITAR_CORO));
+
+    liberar_jogo(j);
+
+    // Redencao: sem identidade nem capsula
+    j = testar_rota_principal();
+
+    assert(destinatario_disponivel(j, SORAYA));
+    assert(!destinatario_disponivel(j, EVELYN));
+    assert(!configurar_confissao(j, CONF_ASSUMIR));
+
+    // Testa mensagens e anexos invalidos
+    assert(!configurar_mensagem(j, PETER, MSG_VERDADE, 1));
+    assert(!configurar_mensagem(j, SORAYA, MSG_SILENCIO, 1));
+
+    // Cria decisoes pendentes
+    assert(configurar_mensagem(j, SORAYA, MSG_VERDADE, 1));
+    assert(!configurar_mensagem(j, SORAYA, MSG_VERDADE, 1));
+    assert(configurar_mensagem(j, SORAYA, MSG_SOBRIA, 0));
+    assert(configurar_registros(j, REG_TRANSMITIR));
+
+    assert(quantidade_ecos(j) == 3);
+
+    // Nenhuma transmissao aconteceu ainda
+    assert(!mensagem_enviada(j, SORAYA));
+    assert(!registros_transmitidos(j));
+
+    // Desfaz na ordem inversa, inclusive o anexo
+    assert(desfazer_eco(j));
+    assert(registros_escolhidos(j) == REG_PENDENTE);
+
+    assert(desfazer_eco(j));
+    assert(mensagem_escolhida(j, SORAYA) == MSG_VERDADE);
+    assert(anexo_soraya(j));
+
+    assert(desfazer_eco(j));
+    assert(mensagem_escolhida(j, SORAYA) == MSG_PENDENTE);
+    assert(!anexo_soraya(j));
+
+    assert(!desfazer_eco(j));
+
+    // Ecos nao desfazem puzzles nem objetos
+    assert(configurar_mensagem(j, SORAYA, MSG_VERDADE, 1));
+    assert(configurar_registros(j, REG_APAGAR));
+
+    assert(largar_item(j, CHAVE));
+    assert(desfazer_eco(j));
+
+    assert(local_item(j, CHAVE) == COMANDO);
+    assert(puzzle_concluido(j, P_CAIXA_PRETA));
+
+    assert(configurar_registros(j, REG_TRANSMITIR));
+
+    // Nao permite concluir o jogo fora da contencao
+    assert(!confirmar_final(j, REJEITAR_CORO));
+
+    mover_teste(j, CONTENCAO, 0);
+
+    // Previsao nao encerra a partida
+    assert(prever_final(j, REJEITAR_CORO) == FINAL_REDENCAO);
+    assert(final_atual(j) == FINAL_NENHUM);
+
+    // Confirma o final Redencao
+    assert(confirmar_final(j, REJEITAR_CORO) == FINAL_REDENCAO);
+
+    assert(mensagem_enviada(j, SORAYA));
+    assert(anexo_soraya(j));
+    assert(registros_transmitidos(j));
+    assert(!confissao_transmitida(j));
+
+    // A pilha foi esvaziada
+    assert(quantidade_ecos(j) == 0);
+
+    // Nenhuma nova acao apos o final
+    assert(!desfazer_eco(j));
+    assert(!mover_jogador(j, COMANDO));
+    assert(!largar_item(j, BATERIA));
+    assert(!ler_documento(j, 20));
+    assert(!configurar_registros(j, REG_APAGAR));
+    assert(!confirmar_final(j, ACEITAR_CORO));
+
+    liberar_jogo(j);
+
+    printf("Redencao, Ecos e transmissoes: OK!\n");
+
+    // Fuga e Ascensao, ambas com capsula preparada
+    for (int escolha = REJEITAR_CORO;
+         escolha <= ACEITAR_CORO;
+         escolha++) {
+
+        j = testar_rota_principal();
+
+        assert(!destinatario_disponivel(j, ADRIAN));
+
+        // Descobre a identidade
+        assert(identificar_jogador(j, 1, 1));
+        assert(!destinatario_disponivel(j, ADRIAN));
+        assert(ler_documento(j, 17));
+        assert(destinatario_disponivel(j, EVELYN));
+
+        // Prepara transmissoes
+        assert(configurar_mensagem(j, EVELYN, MSG_SOBRIA, 0));
+        assert(configurar_mensagem(j, PETER, MSG_SILENCIO, 0));
+
+        assert(configurar_confissao(j, CONF_ASSUMIR));
+        assert(configurar_confissao(j, CONF_ANONIMO));
+
+        // Desfaz a escolha de permanecer anonimo
+        assert(desfazer_eco(j));
+        assert(confissao_escolhida(j) == CONF_ASSUMIR);
+
+        assert(configurar_registros(j, REG_APAGAR));
+
+        // Prepara a capsula
+        assert(coletar_item(j, MODULO));
+
+        mover_teste(j, CAPSULA, 0);
+
+        assert(usar_item(j, CHAVE));
+        assert(usar_item(j, MODULO));
+        assert(usar_item(j, BATERIA));
+
+        assert(resolver_sequencia(j, P_CAPSULA, 1, 2, 3));
+
+        mover_teste(j, COMANDO, 0);
+        mover_teste(j, CONTENCAO, 0);
+
+        // Resultado esperado para cada escolha
+        int esperado = escolha == REJEITAR_CORO
+                     ? FINAL_FUGA
+                     : FINAL_ASCENSAO;
+
+        assert(confirmar_final(j, escolha) == esperado);
+
+        assert(mensagem_enviada(j, EVELYN));
+        assert(!mensagem_enviada(j, PETER));
+        assert(confissao_transmitida(j));
+        assert(!registros_transmitidos(j));
+        assert(!desfazer_eco(j));
+
+        liberar_jogo(j);
+    }
+
+    printf("Fuga e Ascensao: OK!\n");
+
+    // Verifica se uma nova partida reinicia as decisoes
+    j = criar_jogo();
+
+    assert(j != NULL);
+    assert(final_atual(j) == FINAL_NENHUM);
+    assert(quantidade_ecos(j) == 0);
+    assert(mensagem_escolhida(j, SORAYA) == MSG_PENDENTE);
+    assert(!anexo_soraya(j));
+    assert(!registros_transmitidos(j));
+
+    liberar_jogo(j);
+
+    printf("Todos os testes de decisoes e finais passaram!\n");
+}

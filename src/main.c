@@ -6,6 +6,7 @@
 
 // Funcao implementada em testes_puzzles.c
 void testar_puzzles(void);
+void testar_finais(void);
 
 void testar_jogo(void) {
     Jogo *j = criar_jogo();
@@ -220,6 +221,7 @@ int main(void) {
     testar_historico();
     testar_jogo();
     testar_puzzles();
+    testar_finais();
 
     return 0;
 }
