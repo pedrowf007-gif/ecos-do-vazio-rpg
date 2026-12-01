@@ -2,6 +2,98 @@
 #include <assert.h>
 #include "inventario.h"
 #include "historico.h"
+#include "jogo.h"
+
+
+void testar_jogo(void) {
+    Jogo *j = criar_jogo();
+
+    assert(j != NULL);
+
+    // Verifica o estado inicial
+    assert(sala_atual(j) == CRIOGENIA);
+    assert(quantidade_itens(j) == 0);
+
+    // Testa porta trancada e acoes invalidas
+    assert(!mover_jogador(j, CORREDOR_CENTRAL));
+    assert(!coletar_item(j, BATERIA));
+    assert(!usar_item(j, CHAVE));
+    assert(!coletar_item(j, -1));
+    assert(!coletar_item(j, 8));
+    assert(local_item(j, MODULO) == BLOQUEADO);
+
+    // Resolve o primeiro puzzle
+    assert(coletar_item(j, CHAVE));
+    assert(!coletar_item(j, CHAVE));
+    assert(usar_item(j, CHAVE));
+    assert(local_item(j, CHAVE) == NO_INVENTARIO);
+
+    // Testa movimentacao
+    assert(mover_jogador(j, CORREDOR_CENTRAL));
+    assert(!mover_jogador(j, CORREDOR_INFERIOR));
+    assert(!mover_jogador(j, COMANDO));
+    assert(mover_jogador(j, ALOJAMENTOS));
+
+    // Coleta objetos dos alojamentos
+    assert(coletar_item(j, FUSIVEL));
+    assert(coletar_item(j, CREDENCIAL));
+
+    // Vai ate a engenharia
+    assert(mover_jogador(j, CORREDOR_CENTRAL));
+    assert(mover_jogador(j, ENGENHARIA));
+    assert(coletar_item(j, LEITOR));
+
+    // Testa inventario cheio
+    assert(quantidade_itens(j) == 4);
+    assert(!coletar_item(j, BATERIA));
+    assert(local_item(j, BATERIA) == ENGENHARIA);
+
+    // Larga o fusivel na engenharia
+    assert(largar_item(j, FUSIVEL));
+    assert(local_item(j, FUSIVEL) == ENGENHARIA);
+    assert(!largar_item(j, FUSIVEL));
+    assert(quantidade_itens(j) == 3);
+    assert(item_do_inventario(j, 1) == CREDENCIAL);
+
+    // Coleta a bateria
+    assert(coletar_item(j, BATERIA));
+
+    // Sai da engenharia
+    assert(mover_jogador(j, CORREDOR_CENTRAL));
+
+    // Nao pode coletar o fusivel de outra sala
+    assert(!coletar_item(j, FUSIVEL));
+
+    // Larga a bateria nos alojamentos
+    assert(mover_jogador(j, ALOJAMENTOS));
+    assert(largar_item(j, BATERIA));
+    assert(local_item(j, BATERIA) == ALOJAMENTOS);
+
+    // Retorna para recuperar o fusivel
+    assert(mover_jogador(j, CORREDOR_CENTRAL));
+    assert(mover_jogador(j, ENGENHARIA));
+    assert(coletar_item(j, FUSIVEL));
+
+    assert(local_item(j, FUSIVEL) == NO_INVENTARIO);
+    assert(quantidade_itens(j) == 4);
+
+    // Encerra a partida
+    liberar_jogo(j);
+
+    // Testa uma nova partida
+    j = criar_jogo();
+
+    assert(j != NULL);
+    assert(quantidade_itens(j) == 0);
+    assert(local_item(j, FUSIVEL) == ALOJAMENTOS);
+    assert(local_item(j, BATERIA) == ENGENHARIA);
+    assert(!mover_jogador(j, CORREDOR_CENTRAL));
+
+    liberar_jogo(j);
+
+    printf("Todos os testes de salas e objetos passaram!\n");
+}
+
 
 
 void testar_historico(void) {
@@ -121,9 +213,10 @@ int main(void) {
     // Libera a memoria
     liberar_inventario(inv);
 
-       printf("Todos os testes do inventario passaram!\n");
+    printf("Todos os testes do inventario passaram!\n");
 
     testar_historico();
+    testar_jogo();
 
     return 0;
 }
