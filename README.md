@@ -1,24 +1,24 @@
 # Ecos do Vazio — RPG textual
 
-Projeto da **Prova Prática 02 — Estrutura de Dados Aplicada**.
+Projeto da **Prova Prática 02 — Estrutura de Dados Aplicada**, do professor Jean Nunes.
 
 ## Proposta
 
-RPG textual de investigação e horror cósmico ambientado em uma estação espacial aparentemente abandonada. O jogador investiga registros e terminais, resolve enigmas e conversa com a inteligência artificial da estação.
+RPG textual curto de investigação, enigmas e horror cósmico, ambientado em uma nave de exploração espacial aparentemente abandonada. O jogador desperta sem memória, administra seu inventário, consulta registros e conversa com a IA de bordo, Ixan.
 
 ## Estruturas de dados planejadas
 
-- **Lista encadeada dinâmica em C:** inventário com limite de slots, consulta, inserção e remoção de itens.
-- **Pilha dinâmica em C:** histórico de decisões e recuperação de estados anteriores.
+- **Lista encadeada dinâmica em C:** inventário limitado, consulta, inserção e remoção de qualquer item.
+- **Pilha dinâmica em C:** Ecos, histórico LIFO de decisões narrativas reversíveis.
 
-O uso das duas estruturas foi autorizado pelo professor. As implementações ainda serão desenvolvidas.
+O uso de ambas as estruturas foi autorizado pelo professor. A lógica e o estado do jogo serão mantidos em C. A interface web deverá utilizar Python (Flask) e ctypes para chamar uma biblioteca compartilhada em C.
 
-## Organização do repositório
+## Organização
 
-- [`src/`](src/README.md): núcleo e estruturas de dados em C.
-- [`web/`](web/README.md): futura interface web em Python com integração ao C (`ctypes`).
-- [`docs/`](docs/README.md): roteiro, regras, enigmas e planejamento narrativo.
+- [docs/](docs/README.md): planejamento narrativo e técnico (contém spoilers).
+- [src/](src/README.md): futuro núcleo em C, incluindo testes de terminal.
+- [web/](web/README.md): futura interface web.
 
 ## Status
 
-**Em planejamento.** Por enquanto, o repositório contém apenas a estrutura inicial e a documentação das pastas. Os comandos de compilação e execução serão acrescentados quando existir uma versão funcional.
+Em planejamento. Ainda não existem código executável nem comandos de compilação validados. O nome do aluno e as instruções completas de execução serão incluídos antes da entrega.

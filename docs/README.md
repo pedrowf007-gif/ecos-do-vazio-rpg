@@ -1,16 +1,19 @@
-# Documentação do jogo
+# Documentação de Ecos do Vazio
 
-Aqui serão definidos o roteiro, os diálogos, os enigmas e as regras do jogo.
+**Atenção: documentação interna de desenvolvimento, com spoilers. Não disponibilizar estes arquivos como conteúdo jogável.**
 
-## Premissa inicial
+Versão 0.1 — planejamento consolidado. A premissa, Ixan, os três finais, o uso de lista e pilha e a estrutura geral foram acordados. Nomes da nave e da tripulação, designação da entidade, soluções dos puzzles e textos abaixo são propostas de primeira versão, revisáveis.
 
-Um membro da tripulação desperta em uma estação espacial aparentemente vazia, num futuro distante. A investigação ocorre por meio de registros, terminais e conversas com a IA da estação, enquanto eventos de horror cósmico revelam o que aconteceu.
+| Documento | Conteúdo |
+| --- | --- |
+| [01 — Conceito](01-conceito.md) | Identidade, escopo e expedição |
+| [02 — História](02-historia.md) | Cronologia interna e progressão |
+| [03 — Personagens](03-personagens.md) | Tripulação, Ixan e O Coro |
+| [04 — Ambientes](04-ambientes.md) | Mapa e interações |
+| [05 — Mecânicas](05-mecanicas.md) | Inventário, escolhas e Ecos |
+| [06 — Puzzles](06-puzzles.md) | Dependências, itens e soluções |
+| [07 — Documentos](07-documentos.md) | Registros, mensagens e diálogos |
+| [08 — Finais](08-finais.md) | Condições e narrações |
+| [09 — Planejamento técnico](09-planejamento-tecnico.md) | C, Python, testes e avaliação |
 
-## Documentos a desenvolver
-
-- Roteiro e finais possíveis
-- Locais e eventos da estação
-- Inventário, itens e enigmas
-- Histórico de decisões e mecânica de retorno
-
-> Essas ideias são iniciais e podem mudar durante o planejamento.
+Alterações de cânone devem ser refletidas nos documentos afetados. Não colocar respostas de puzzles ou lista completa da tripulação na interface inicial.
