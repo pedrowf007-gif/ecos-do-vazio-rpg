@@ -1,0 +1,269 @@
+#include <assert.h>
+#include <stdio.h>
+#include "jogo.h"
+
+// Movimentacao auxiliar para os testes
+static void mover_teste(Jogo *j, int sala, int evento) {
+    assert(mover_jogador(j, sala));
+    assert(sala_atual(j) == sala);
+    assert(evento_atual(j) == evento);
+
+    if (evento != 0) {
+        assert(evento_visto(j, evento));
+        assert(!mover_jogador(j, CORREDOR_CENTRAL));
+        assert(continuar_evento(j));
+        assert(evento_atual(j) == 0);
+        assert(!continuar_evento(j));
+    }
+}
+
+// Testa todos os puzzles obrigatorios
+static Jogo *testar_rota_principal(void) {
+    Jogo *j = criar_jogo();
+
+    assert(j != NULL);
+    assert(ano_atual(j) == 0);
+    assert(!documento_disponivel(j, 16));
+    assert(!ler_documento(j, 17));
+
+    assert(!resolver_sequencia(j, P_ENERGIA, 1, 2, 3));
+    assert(!resolver_sequencia(j, P_CAPSULA, 1, 2, 3));
+    assert(!examinar_janela(j));
+    assert(!identificar_jogador(j, 1, 1));
+    assert(!ler_documento(j, -1));
+    assert(!ler_documento(j, 22));
+
+    // P1: despertar
+    assert(ler_documento(j, 1));
+    assert(examinar_plaqueta(j));
+    assert(coletar_item(j, CHAVE));
+    assert(usar_item(j, CHAVE));
+    assert(puzzle_concluido(j, P_DESPERTAR));
+
+    mover_teste(j, CORREDOR_CENTRAL, 0);
+    mover_teste(j, ALOJAMENTOS, 0);
+
+    // Documentos pessoais
+    for (int id = 2; id <= 8; id++)
+        assert(ler_documento(j, id));
+
+    assert(coletar_item(j, FUSIVEL));
+    assert(coletar_item(j, CREDENCIAL));
+    assert(!usar_item(j, FUSIVEL));
+
+    mover_teste(j, CORREDOR_CENTRAL, 0);
+    mover_teste(j, ENGENHARIA, 0);
+
+    // P2: restauracao da energia
+    assert(ler_documento(j, 9));
+    assert(!resolver_sequencia(j, P_ENERGIA, 1, 2, 3));
+    assert(usar_item(j, FUSIVEL));
+    assert(local_item(j, FUSIVEL) == INSTALADO);
+
+    // Testa uma sequencia incorreta
+    assert(!resolver_sequencia(j, P_ENERGIA, 2, 1, 3));
+    assert(!puzzle_concluido(j, P_ENERGIA));
+    assert(local_item(j, FUSIVEL) == INSTALADO);
+
+    assert(resolver_sequencia(j, P_ENERGIA, 1, 2, 3));
+    assert(!resolver_sequencia(j, P_ENERGIA, 1, 2, 3));
+
+    assert(coletar_item(j, LEITOR));
+    assert(coletar_item(j, BATERIA));
+    assert(quantidade_itens(j) == 4);
+
+    // Testa os primeiros eventos de terror
+    mover_teste(j, CORREDOR_CENTRAL, 1);
+    mover_teste(j, ENGENHARIA, 2);
+
+    // Eventos nao devem se repetir
+    mover_teste(j, CORREDOR_CENTRAL, 0);
+    mover_teste(j, ENGENHARIA, 0);
+    mover_teste(j, CORREDOR_CENTRAL, 0);
+
+    mover_teste(j, CORREDOR_INFERIOR, 0);
+    mover_teste(j, COMANDO, 0);
+
+    assert(ler_documento(j, 18));
+
+    assert(!mover_jogador(j, LABORATORIO));
+    assert(!mover_jogador(j, CONTENCAO));
+    assert(!autorizar_contencao(j));
+
+    // P3: laboratorio e quarentena
+    assert(usar_item(j, CREDENCIAL));
+    mover_teste(j, LABORATORIO, 0);
+
+    for (int id = 10; id <= 12; id++)
+        assert(ler_documento(j, id));
+
+    assert(!ler_documento(j, 13));
+
+    // Testa inventario cheio
+    assert(!coletar_item(j, UNIDADE_DADOS));
+    assert(local_item(j, UNIDADE_DADOS) == LABORATORIO);
+
+    assert(largar_item(j, CREDENCIAL));
+    assert(coletar_item(j, UNIDADE_DADOS));
+
+    assert(!usar_item(j, LEITOR));
+    assert(!resolver_sequencia(j, P_QUARENTENA, 3, 2, 1));
+    assert(resolver_sequencia(j, P_QUARENTENA, 1, 2, 3));
+
+    assert(protocolo_concluido(j));
+    assert(!puzzle_concluido(j, P_QUARENTENA));
+
+    assert(usar_item(j, LEITOR));
+    assert(dados_carregados(j));
+    assert(puzzle_concluido(j, P_QUARENTENA));
+
+    // Os dados permanecem mesmo ao largar o item
+    assert(largar_item(j, UNIDADE_DADOS));
+    assert(dados_carregados(j));
+    assert(coletar_item(j, UNIDADE_DADOS));
+
+    assert(largar_item(j, LEITOR));
+
+    mover_teste(j, COMANDO, 0);
+
+    assert(!resolver_sequencia(j, P_CAIXA_PRETA, 1, 2, 3));
+
+    // Testa evento no laboratorio
+    mover_teste(j, LABORATORIO, 4);
+    mover_teste(j, COMANDO, 0);
+    mover_teste(j, LABORATORIO, 0);
+    mover_teste(j, COMANDO, 0);
+
+    // P4: caixa-preta
+    assert(usar_item(j, UNIDADE_DADOS));
+    assert(local_item(j, UNIDADE_DADOS) == INSTALADO);
+    assert(ler_documento(j, 14));
+    assert(!ler_documento(j, 15));
+
+    assert(!resolver_sequencia(j, P_CAIXA_PRETA, 3, 1, 2));
+    assert(local_item(j, MODULO) == BLOQUEADO);
+
+    assert(resolver_sequencia(j, P_CAIXA_PRETA, 1, 2, 3));
+    assert(ano_atual(j) == 2150);
+    assert(local_item(j, MODULO) == COMANDO);
+    assert(ler_documento(j, 15));
+
+    // Contencao exige o registro de Samir
+    assert(!autorizar_contencao(j));
+
+    mover_teste(j, LABORATORIO, 0);
+    assert(ler_documento(j, 13));
+    mover_teste(j, COMANDO, 0);
+
+    assert(autorizar_contencao(j));
+
+    // Identidade e capsula nao sao obrigatorias
+    assert(!puzzle_concluido(j, P_IDENTIDADE));
+    assert(!puzzle_concluido(j, P_CAPSULA));
+
+    assert(!ler_documento(j, 16));
+    assert(!ler_documento(j, 17));
+
+    mover_teste(j, CONTENCAO, 0);
+
+    assert(ler_documento(j, 20));
+    assert(ler_documento(j, 21));
+
+    mover_teste(j, COMANDO, 0);
+
+    return j;
+}
+
+// Testa os puzzles opcionais e demais eventos
+void testar_puzzles(void) {
+    Jogo *j = testar_rota_principal();
+
+    printf("Rota obrigatoria sem identidade e capsula: OK!\n");
+
+    // Descoberta da identidade
+    assert(puzzle_disponivel(j, P_IDENTIDADE));
+    assert(!identificar_jogador(j, 2, 1));
+    assert(!identificar_jogador(j, 1, 2));
+
+    assert(identificar_jogador(j, 1, 1));
+    assert(documento_lido(j, 16));
+    assert(ler_documento(j, 17));
+    assert(puzzle_concluido(j, P_IDENTIDADE));
+
+    // Evento de terror na janela do comando
+    assert(examinar_janela(j));
+    assert(evento_atual(j) == 6);
+    assert(continuar_evento(j));
+
+    assert(examinar_janela(j));
+    assert(evento_atual(j) == 0);
+
+    // P5: preparacao da capsula
+    assert(coletar_item(j, MODULO));
+
+    mover_teste(j, CAPSULA, 0);
+
+    assert(ler_documento(j, 19));
+    assert(!usar_item(j, BATERIA));
+    assert(usar_item(j, CHAVE));
+    assert(painel_capsula_aberto(j));
+
+    assert(usar_item(j, MODULO));
+    assert(!resolver_sequencia(j, P_CAPSULA, 1, 2, 3));
+
+    assert(usar_item(j, BATERIA));
+    assert(!resolver_sequencia(j, P_CAPSULA, 1, 3, 2));
+
+    assert(local_item(j, MODULO) == INSTALADO);
+    assert(local_item(j, BATERIA) == INSTALADO);
+
+    assert(resolver_sequencia(j, P_CAPSULA, 1, 2, 3));
+    assert(puzzle_concluido(j, P_CAPSULA));
+    assert(!coletar_item(j, BATERIA));
+
+    printf("Identidade e preparacao da capsula: OK!\n");
+
+    // Testa eventos restantes
+    mover_teste(j, COMANDO, 0);
+    mover_teste(j, CORREDOR_INFERIOR, 0);
+    mover_teste(j, CORREDOR_CENTRAL, 0);
+
+    mover_teste(j, ALOJAMENTOS, 3);
+    mover_teste(j, CORREDOR_CENTRAL, 0);
+    mover_teste(j, ALOJAMENTOS, 0);
+    mover_teste(j, CORREDOR_CENTRAL, 0);
+
+    mover_teste(j, CRIOGENIA, 5);
+    mover_teste(j, CORREDOR_CENTRAL, 0);
+    mover_teste(j, CRIOGENIA, 0);
+
+    for (int id = 1; id <= TOTAL_EVENTOS; id++)
+        assert(evento_visto(j, id));
+
+    assert(!evento_visto(j, 0));
+    assert(!evento_visto(j, 7));
+
+    // Releitura de documento longe do comando
+    assert(ler_documento(j, 17));
+
+    liberar_jogo(j);
+
+    // Testa reinicio completo da partida
+    j = criar_jogo();
+
+    assert(j != NULL);
+    assert(!puzzle_concluido(j, P_IDENTIDADE));
+    assert(!puzzle_concluido(j, P_CAPSULA));
+    assert(!documento_lido(j, 16));
+    assert(!documento_disponivel(j, 17));
+    assert(ano_atual(j) == 0);
+    assert(local_item(j, MODULO) == BLOQUEADO);
+
+    for (int id = 1; id <= TOTAL_EVENTOS; id++)
+        assert(!evento_visto(j, id));
+
+    liberar_jogo(j);
+
+    printf("Documentos, seis eventos unicos e reinicio: OK!\n");
+    printf("Todos os testes de puzzles passaram!\n");
+}

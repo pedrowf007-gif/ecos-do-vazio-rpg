@@ -28,6 +28,17 @@
 #define BLOQUEADO -2
 #define LOCAL_INVALIDO -3
 
+// Identificadores dos puzzles
+#define P_DESPERTAR 1
+#define P_ENERGIA 2
+#define P_QUARENTENA 3
+#define P_CAIXA_PRETA 4
+#define P_CAPSULA 5
+#define P_IDENTIDADE 6
+
+#define TOTAL_DOCUMENTOS 21
+#define TOTAL_EVENTOS 6
+
 typedef struct jogo Jogo;
 
 // Gerenciamento da partida
@@ -48,5 +59,33 @@ int mover_jogador(Jogo *j, int destino);
 int coletar_item(Jogo *j, int id);
 int largar_item(Jogo *j, int id);
 int usar_item(Jogo *j, int id);
+
+// Puzzles
+int puzzle_disponivel(Jogo *j, int puzzle);
+int puzzle_concluido(Jogo *j, int puzzle);
+int resolver_sequencia(Jogo *j, int puzzle,
+                       int a, int b, int c);
+
+int protocolo_concluido(Jogo *j);
+int dados_carregados(Jogo *j);
+int painel_capsula_aberto(Jogo *j);
+int autorizar_contencao(Jogo *j);
+
+// Identidade do protagonista
+int examinar_plaqueta(Jogo *j);
+int plaqueta_examinada(Jogo *j);
+int identificar_jogador(Jogo *j, int camara, int cargo);
+int ano_atual(Jogo *j);
+
+// Documentos
+int documento_disponivel(Jogo *j, int id);
+int ler_documento(Jogo *j, int id);
+int documento_lido(Jogo *j, int id);
+
+// Eventos de terror
+int evento_atual(Jogo *j);
+int evento_visto(Jogo *j, int id);
+int continuar_evento(Jogo *j);
+int examinar_janela(Jogo *j);
 
 #endif
