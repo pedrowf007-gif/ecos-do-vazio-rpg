@@ -27,5 +27,6 @@ O que quer de mim? Somos muitas consciências sem um centro. Você pode nos dar 
 Por que eu? Sua mente conseguiu ouvir sem se despedaçar. Não foi fraqueza.
 Isso não justifica o que fez. Vocês passam a existência procurando quem os compreenda por inteiro. Oferecemos isso. Nenhuma distância. Nenhum segredo. Nenhuma despedida.
 Se identidade conhecida: Darlan, recorda a filha que prometeu reencontrar? Podemos eliminar a distância entre vocês. Senão: Você carrega a ausência de alguém que nem recorda.
-O Coro: Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante. Qual de nós verdadeiramente os abandonou?
+O Coro (identidade conhecida): Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante. Diga-me, Darlan: qual de nós verdadeiramente os abandonou?
+O Coro (identidade desconhecida): Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante. Qual de nós verdadeiramente os abandonou?
 D21 — Ishaan: Estar junto não é o mesmo que deixar de existir. Eles escolheram amar pessoas diferentes deles. Não creio que essa diferença tenha sido um erro. Com identidade: Não posso absolver você, Darlan. Mas o que escolhe agora ainda importa. Sem identidade: Não sei quem você era. Sei que ainda pode escolher quem deseja ser.
