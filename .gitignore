@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# C: arquivos gerados na compilação
+*.o
+*.a
+*.dll
+*.dylib
+*.exe
+*.out
+
+# Binários locais do projeto
+/bin/
