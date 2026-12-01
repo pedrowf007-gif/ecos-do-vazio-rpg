@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template, redirect, url_for
 import atexit
 
 from motor import lib, criar_partida, obter_estado
@@ -31,7 +31,34 @@ ACOES = {
 
 
 # Retorna o estado atual da partida
+# Exibe a interface do jogo
 @app.get("/")
+
+# Menu principal
+@app.get("/")
+def inicio():
+    return render_template("index.html", estado=None)
+
+
+# Tela da partida
+@app.get("/jogar")
+def jogar():
+    return render_template(
+        "index.html",
+        estado=obter_estado(jogo)
+    )
+
+
+# Inicia uma nova partida
+@app.post("/nova-partida")
+def nova_partida():
+    reiniciar()
+
+    return redirect(url_for("jogar"))
+    return render_template("index.html")
+
+
+# Retorna o estado atual da partida
 @app.get("/estado")
 def estado():
     return jsonify(obter_estado(jogo))

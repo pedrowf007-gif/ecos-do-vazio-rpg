@@ -1,0 +1,329 @@
+
+:root {
+    --fundo: #080d12;
+    --painel: #10191e;
+    --verde: #75c9b3;
+    --texto: #dce5e8;
+    --secundario: #84949e;
+    --borda: #29403f;
+    --erro: #e18a8a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: radial-gradient(
+        ellipse at 50% 15%,
+        #14232c 0%,
+        var(--fundo) 65%
+    );
+
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* BARRA SUPERIOR */
+
+.barra-sistema {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 18px 35px;
+    border-bottom: 1px solid var(--borda);
+
+    color: var(--secundario);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.online {
+    color: var(--verde);
+}
+
+/* MENU PRINCIPAL */
+
+.menu {
+    flex: 1;
+
+    width: min(760px, 100%);
+    margin: auto;
+    padding: 45px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.identificacao {
+    color: var(--verde);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+.menu .identificacao {
+    margin-bottom: 35px;
+    word-spacing: 5px;
+}
+
+/* TITULO PRINCIPAL */
+
+.titulo-jogo {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 300;
+
+    letter-spacing: 14px;
+    word-spacing: 12px;
+    line-height: 1.15;
+
+    margin: 0 0 30px;
+
+    text-shadow: 0 0 35px #75c9b333;
+}
+
+.titulo-jogo span {
+    display: block;
+    padding-left: 14px;
+}
+
+.subtitulo {
+    color: var(--secundario);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+.linha {
+    width: 100%;
+    height: 1px;
+    background: var(--borda);
+    margin: 30px 0;
+}
+
+.menu .linha {
+    max-width: 500px;
+}
+
+/* BOTOES E LINKS */
+
+button,
+.botao {
+    display: inline-block;
+
+    background: var(--painel);
+    color: var(--texto);
+
+    border: 1px solid var(--borda);
+    padding: 16px 22px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    line-height: 1.5;
+
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover,
+.botao:hover {
+    background: #162728;
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+button:focus-visible,
+.botao:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.botoes-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    width: min(340px, 100%);
+}
+
+.botoes-menu form {
+    width: 100%;
+    margin: 0;
+}
+
+.botoes-menu button,
+.botoes-menu .botao {
+    display: block;
+    width: 100%;
+    min-height: 55px;
+}
+
+/* SOBRE O PROJETO */
+
+#sobre {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+}
+
+#sobre summary {
+    list-style: none;
+}
+
+#sobre summary::-webkit-details-marker {
+    display: none;
+}
+
+.conteudo-sobre {
+    background: var(--painel);
+    border: 1px solid var(--borda);
+
+    margin-top: 12px;
+    padding: 20px;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.aviso-menu {
+    color: var(--secundario);
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+/* TELA DA PARTIDA */
+
+.partida {
+    flex: 1;
+    width: min(900px, 100%);
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.partida h2 {
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+article {
+    font-size: 18px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.comunicacao {
+    margin: 30px 0;
+    padding: 22px;
+
+    background: #101d20;
+    border-left: 3px solid var(--verde);
+
+    line-height: 1.7;
+}
+
+h3 {
+    color: var(--verde);
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.painel {
+    background: var(--painel);
+    border: 1px solid var(--borda);
+
+    margin: 25px 0;
+    padding: 24px;
+
+    line-height: 1.7;
+}
+
+.erro {
+    color: var(--erro);
+}
+
+/* RODAPE */
+
+footer {
+    padding: 18px;
+
+    border-top: 1px solid var(--borda);
+
+    color: var(--secundario);
+    text-align: center;
+    font-family: monospace;
+    font-size: 10px;
+    line-height: 1.8;
+    letter-spacing: 2px;
+}
+
+/* TELAS MENORES */
+
+@media (max-width: 600px) {
+
+    .barra-sistema {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .menu {
+        padding: 35px 20px;
+    }
+
+    .titulo-jogo {
+        font-size: clamp(32px, 9vw, 48px);
+        letter-spacing: 6px;
+        word-spacing: 5px;
+        gap: 10px;
+    }
+
+    .titulo-jogo span {
+        padding-left: 6px;
+    }
+
+    .menu .identificacao {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    article {
+        font-size: 16px;
+    }
+}

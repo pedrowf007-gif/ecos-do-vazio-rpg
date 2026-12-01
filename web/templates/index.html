@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ecos do Vazio</title>
+
+   <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/estilo.css', v=4) }}">
+</head>
+
+<body>
+
+    <header class="barra-sistema">
+        <span>N.E. ORPHEUS // PROJETO HORIZONTE</span>
+        <span class="online">ISHAAN ● ONLINE</span>
+    </header>
+
+    {% if estado is none %}
+
+    <!-- MENU PRINCIPAL -->
+
+    <main class="menu">
+
+        <div class="identificacao">
+            REGISTRO DE MISSÃO // ACESSO RESTRITO
+        </div>
+
+        <h1 class="titulo-jogo">
+            <span>ECOS DO</span>
+            <span>VAZIO</span>
+        </h1>
+
+        <div class="subtitulo">
+            Há coisas que deveriam permanecer em silêncio.
+        </div>
+
+        <div class="linha"></div>
+
+        <div class="botoes-menu">
+
+            <form action="{{ url_for('nova_partida') }}"
+                  method="POST">
+
+                <button type="submit">
+                    Iniciar expedição
+                </button>
+
+            </form>
+
+            <a class="botao"
+               href="{{ url_for('jogar') }}">
+                Retomar sessão
+            </a>
+
+            <details id="sobre">
+
+                <summary class="botao">
+                    Sobre o projeto
+                </summary>
+
+                <div class="conteudo-sobre">
+
+                    <h2>Sobre o projeto</h2>
+
+                    <p>
+                        Ecos do Vazio é um RPG textual de
+                        investigação, ficção científica
+                        e horror cósmico.
+                    </p>
+
+                    <p>
+                        Desenvolvido para a Prova Prática 02
+                        de Estrutura de Dados Aplicada.
+                    </p>
+
+                    <p>
+                        Motor em linguagem C, utilizando
+                        lista encadeada e pilha dinâmica.
+                    </p>
+
+                    <p>
+                        Interface web desenvolvida em Python
+                        com Flask, HTML e CSS.
+                    </p>
+
+                </div>
+
+            </details>
+
+        </div>
+
+        <p class="aviso-menu">
+            Iniciar uma expedição reinicia a sessão atual.
+        </p>
+
+    </main>
+
+    {% else %}
+
+    <!-- TELA DA PARTIDA -->
+
+    {% set salas = {
+        1: "Criogenia",
+        2: "Corredor central",
+        3: "Alojamentos",
+        4: "Engenharia",
+        5: "Corredor inferior",
+        6: "Centro de comando",
+        7: "Laboratório",
+        8: "Cápsula de fuga",
+        9: "Contenção"
+    } %}
+
+    <main class="partida">
+
+        <div class="identificacao">
+            N.E. ORPHEUS // EXPLORAÇÃO
+        </div>
+
+        <h2>{{ salas[estado.sala] }}</h2>
+
+        <div class="linha"></div>
+
+        {% if estado.sala == 1 %}
+
+        <article>
+
+            <p>O frio chega antes da consciência.</p>
+
+            <p>
+                Uma película de gelo se parte sobre
+                o vidro. Você inspira profundamente,
+                mas o ar parece ferir seus pulmões.
+            </p>
+
+            <p>
+                Em algum lugar, uma máquina emite
+                um aviso intermitente.
+            </p>
+
+            <p>
+                As outras câmaras estão apagadas.
+                O silêncio é interrompido apenas
+                pelo ruído distante da ventilação.
+            </p>
+
+            <p>
+                Você tenta recordar como chegou até ali.
+            </p>
+
+            <p>Tenta recordar seu próprio nome.</p>
+
+            <p>Nada.</p>
+
+        </article>
+
+        <div class="comunicacao">
+
+            <h3>ISHAAN // COMUNICAÇÃO</h3>
+
+            <p>
+                Sistema de suporte vital operacional.
+                Identificação indisponível.
+            </p>
+
+        </div>
+
+        {% else %}
+
+        <article>
+            Você está na Orpheus.
+        </article>
+
+        {% endif %}
+
+        <section class="painel">
+
+            <h3>Estado da partida</h3>
+
+            <p>
+                Inventário: {{ estado.inventario | length }}/4
+            </p>
+
+            <p>Ecos: {{ estado.ecos }}</p>
+
+            <p>
+                Data:
+
+                {% if estado.ano == 0 %}
+                    Desconhecida
+                {% else %}
+                    {{ estado.ano }}
+                {% endif %}
+            </p>
+
+        </section>
+
+        <a class="botao" href="{{ url_for('inicio') }}">
+            Retornar ao menu
+        </a>
+
+    </main>
+
+    {% endif %}
+
+    <footer>
+        PROJETO HORIZONTE — N.E. ORPHEUS
+        <br>
+        ECOS DO VAZIO // VERSÃO 1.0
+    </footer>
+
+</body>
+</html>
