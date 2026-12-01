@@ -305,35 +305,107 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
 
                         <!-- QUADRO DE DISTRIBUICAO -->
 
-                        {% if cena == "quadro" %}
+                       
+<!-- QUADRO DE DISTRIBUICAO -->
 
-                            {% if 2 in estado.puzzles_concluidos %}
+{% if cena == "quadro" %}
 
-                                <p class="texto-secundario">
-                                    Sistema operacional.
-                                </p>
 
-                            {% elif 2 in estado.inventario %}
+    <!-- INSTRUCOES DE MANUTENCAO -->
 
-                                {{ acao(
-                                    "usar",
-                                    [2],
-                                    "Instalar fusível reserva"
-                                ) }}
+    {% if 9 in estado.documentos_lidos %}
 
-                            {% elif 2 in estado.instalados %}
+        <div class="registro-encontrado">
 
-                                <p class="texto-secundario">
-                                    Fusível instalado.
-                                </p>
+            <span class="registro-origem">
+                {{ documentos[9].autor }}
+            </span>
 
-                            {% else %}
+            <h3>{{ documentos[9].titulo }}</h3>
 
-                                <p class="texto-secundario">
-                                    Falta um componente no circuito.
-                                </p>
+            <p>{{ documentos[9].texto }}</p>
 
-                            {% endif %}
+            <small>
+                Registro adicionado ao diário de bordo.
+            </small>
+
+        </div>
+
+    {% elif 9 in estado.documentos_disponiveis %}
+
+        {{ acao(
+            "ler",
+            [9],
+            "Ler instruções de manutenção"
+        ) }}
+
+    {% endif %}
+
+
+    <!-- ENERGIA RESTAURADA -->
+
+    {% if 2 in estado.puzzles_concluidos %}
+
+        <article class="texto-narrativo">O ruído dos ventiladores se espalha pela nave.
+
+As luzes deixam de oscilar. Em algum lugar, além das paredes da engenharia, mecanismos começam a se movimentar.
+
+Pela primeira vez desde que acordou, você percebe a Orpheus funcionando ao seu redor.</article>
+
+        <div class="fala-ishaan">
+
+            <span>Ishaan</span>
+
+            <p>
+                — Samir dizia que toda máquina precisava
+                de alguém disposto a escutá-la.
+                Nunca soube se falava das máquinas
+                ou de mim.
+            </p>
+
+        </div>
+
+        <p class="sistema-operacional">
+
+            Distribuição de energia restaurada.
+
+        </p>
+
+
+    <!-- FUSIVEL NO INVENTARIO -->
+
+    {% elif 2 in estado.inventario %}
+
+        {{ acao(
+            "usar",
+            [2],
+            "Instalar fusível reserva"
+        ) }}
+
+
+    <!-- PAINEL DISPONIVEL -->
+
+    {% elif 2 in estado.puzzles_disponiveis %}
+
+        {% set puzzle_id = 2 %}
+
+        {% include "sequencia.html" %}
+
+
+    <!-- FUSIVEL AUSENTE -->
+
+    {% else %}
+
+        <p class="texto-secundario">
+
+            Falta um componente no circuito.
+
+        </p>
+
+    {% endif %}
+
+{% endif %}
+
 
                         {% endif %}
 

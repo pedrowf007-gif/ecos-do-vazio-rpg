@@ -321,3 +321,50 @@ AVISOS = {
     "cheio": "Seu inventário está cheio.",
     "erro": "Não é possível realizar essa ação agora."
 }
+
+
+# Documentos encontrados durante a exploracao
+
+DOCUMENTOS = {
+    9: {
+        "titulo": "Instruções de manutenção",
+        "autor": "Engenharia",
+        "texto": """Reativar suporte vital antes da distribuição.
+
+Terminais dependem da distribuição."""
+    }
+}
+
+
+# Informacoes visuais dos puzzles
+# A resposta correta permanece no motor C
+
+PUZZLES = {
+    2: {
+        "titulo": "Reativação dos sistemas",
+
+        "instrucao": (
+            "Determine a ordem de reativação "
+            "dos três sistemas."
+        ),
+
+        "opcoes": [
+            (3, "Terminais de bordo"),
+            (1, "Suporte vital"),
+            (2, "Distribuição elétrica")
+        ],
+
+        "botao": "Iniciar reativação"
+    }
+}
+
+
+# Mensagens relacionadas aos puzzles
+
+AVISOS["sequencia"] = ""
+
+AVISOS["sequencia-incorreta"] = (
+    "O painel emite um aviso sonoro. "
+    "A sequência foi rejeitada."
+)
+

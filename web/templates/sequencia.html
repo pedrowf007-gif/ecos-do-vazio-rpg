@@ -1,0 +1,71 @@
+{% set puzzle = puzzles[puzzle_id] %}
+
+<section class="puzzle">
+
+    <h3>{{ puzzle.titulo }}</h3>
+
+    <p class="texto-secundario">
+        {{ puzzle.instrucao }}
+    </p>
+
+    <form action="{{ url_for('acao_pagina') }}"
+          method="POST">
+
+        <input type="hidden"
+               name="acao"
+               value="sequencia">
+
+        <input type="hidden"
+               name="cena"
+               value="{{ cena }}">
+
+        <input type="hidden"
+               name="argumentos"
+               value="{{ puzzle_id }}">
+
+
+        {% for i in range(1, 4) %}
+
+            <div class="campo-puzzle">
+
+                <label for="ordem-{{ i }}">
+                    {{ i }}ª etapa
+                </label>
+
+                <select id="ordem-{{ i }}"
+                        name="argumentos"
+                        required>
+
+                    <option value="" disabled selected>
+
+                        Selecionar
+
+                    </option>
+
+                    {% for valor, nome in puzzle.opcoes %}
+
+                        <option value="{{ valor }}">
+
+                            {{ nome }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        {% endfor %}
+
+
+        <button type="submit"
+                class="confirmar-puzzle">
+
+            {{ puzzle.botao }}
+
+        </button>
+
+    </form>
+
+</section>

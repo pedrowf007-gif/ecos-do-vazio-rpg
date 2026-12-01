@@ -1,4 +1,3 @@
-
 /* ========================================
    CORES E CONFIGURACOES GERAIS
    ======================================== */
@@ -333,9 +332,9 @@ button:disabled {
 
 /* TEXTOS NARRATIVOS */
 
-
 .texto-narrativo {
     font-family: Georgia, "Times New Roman", serif;
+
     font-size: 18px;
     line-height: 1.6;
 
@@ -703,6 +702,140 @@ button:disabled {
 
 
 /* ========================================
+   DOCUMENTOS ENCONTRADOS
+   ======================================== */
+
+.registro-encontrado {
+    margin: 25px 0;
+    padding: 22px;
+
+    background: #131c20;
+
+    border-left: 2px solid #536d68;
+}
+
+.registro-origem {
+    color: var(--secundario);
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.registro-encontrado h3 {
+    color: var(--texto);
+
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: normal;
+
+    letter-spacing: 0;
+}
+
+.registro-encontrado p {
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.8;
+
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+.registro-encontrado small {
+    color: var(--verde);
+
+    font-size: 11px;
+}
+
+
+/* ========================================
+   INTERFACE DOS PUZZLES
+   ======================================== */
+
+.puzzle {
+    margin: 25px 0;
+    padding: 24px;
+
+    background: #10181d;
+
+    border: 1px solid var(--borda);
+}
+
+.puzzle h3 {
+    margin-top: 0;
+
+    color: var(--texto);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: normal;
+
+    letter-spacing: 0;
+}
+
+.campo-puzzle {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.campo-puzzle label {
+    color: var(--secundario);
+
+    font-size: 12px;
+}
+
+.campo-puzzle select {
+    width: 100%;
+    padding: 12px;
+
+    background: #0b1015;
+    color: var(--texto);
+
+    border: 1px solid var(--borda);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+.campo-puzzle select:focus {
+    outline: 1px solid var(--verde);
+}
+
+.confirmar-puzzle {
+    width: 100%;
+
+    margin-top: 10px;
+    padding: 13px;
+
+    color: var(--verde);
+
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+
+/* ========================================
+   SISTEMAS RESTAURADOS
+   ======================================== */
+
+.sistema-operacional {
+    color: var(--verde);
+
+    font-size: 13px;
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+
+/* ========================================
    MENSAGENS DE INTERACAO
    ======================================== */
 
@@ -799,6 +932,10 @@ footer {
     .inventario-lateral {
         padding: 20px;
     }
+
+    .puzzle {
+        padding: 20px;
+    }
 }
 
 
@@ -842,5 +979,13 @@ footer {
 
     .fala-ishaan p {
         font-size: 16px;
+    }
+
+    .registro-encontrado {
+        padding: 16px;
+    }
+
+    .puzzle {
+        padding: 16px;
     }
 }

@@ -2,19 +2,21 @@ from flask import Flask, jsonify, request, render_template, redirect, url_for
 import atexit
 
 from motor import lib, criar_partida, obter_estado
+
 from narrativa import SALAS, CONEXOES, DESCRICOES, ITENS
 from narrativa import PONTOS, PERGUNTAS, AVISOS
+from narrativa import DOCUMENTOS, PUZZLES
 
 
 app = Flask(__name__)
 
 
 # Ponteiro da partida armazenada em C
+
 jogo = criar_partida()
 
 
 # Acoes permitidas pelo servidor
-# Nome da acao: (funcao C, numero de argumentos)
 
 ACOES = {
     "mover": (lib.mover_jogador, 1),
@@ -42,12 +44,14 @@ ACOES = {
 
 
 # Menu principal
+
 @app.get("/")
 def inicio():
     return render_template("index.html", estado=None)
 
 
-# Apresenta a sala ou o ponto de interesse selecionado
+# Apresenta a sala ou ponto de interesse
+
 @app.get("/jogar")
 def jogar():
     estado_atual = obter_estado(jogo)
@@ -57,19 +61,20 @@ def jogar():
     cena = request.args.get("cena", "")
     ponto = pontos.get(cena)
 
-    # Verifica se a cena pertence a sala atual
     if ponto is None:
         cena = ""
 
     pergunta = None
 
-    # Consulta os dialogos de Ishaan
+    # Dialogos de Ishaan
+
     if cena == "ishaan":
         pergunta = PERGUNTAS.get(
             request.args.get("pergunta")
         )
 
-    # Objetos encontrados no ponto de interesse
+    # Objetos encontrados
+
     encontrados = []
 
     if ponto is not None:
@@ -79,7 +84,6 @@ def jogar():
             and id not in estado_atual["itens_largados"]
         ]
 
-    # Mensagem da ultima interacao
     aviso = request.args.get("aviso", "")
 
     return render_template(
@@ -95,22 +99,34 @@ def jogar():
         perguntas=PERGUNTAS,
         pergunta=pergunta,
         encontrados=encontrados,
+        documentos=DOCUMENTOS,
+        puzzles=PUZZLES,
         aviso=AVISOS.get(aviso, ""),
-        erro=aviso in ("erro", "cheio")
+        erro=aviso in (
+            "erro",
+            "cheio",
+            "sequencia-incorreta"
+        )
     )
 
 
 # Inicia uma nova partida
+
 @app.post("/nova-partida")
 def nova_partida():
     reiniciar()
 
-    return redirect(url_for("jogar"), code=303)
+    return redirect(
+        url_for("jogar"),
+        code=303
+    )
 
 
 # Recebe as interacoes dos formularios HTML
+
 @app.post("/interagir")
 def acao_pagina():
+
     nome = request.form.get("acao")
     cena = request.form.get("cena", "")
 
@@ -118,19 +134,26 @@ def acao_pagina():
     pontos = PONTOS.get(estado_atual["sala"], {})
 
     # Verifica se a cena pertence a sala atual
+
     if cena not in pontos:
         cena = ""
 
     # Verifica se a acao existe
+
     if nome not in ACOES:
         return redirect(
-            url_for("jogar", cena=cena, aviso="erro"),
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso="erro"
+            ),
             code=303
         )
 
     funcao, quantidade = ACOES[nome]
 
-    # Converte os argumentos recebidos em inteiros
+    # Converte os argumentos em inteiros
+
     try:
         argumentos = [
             int(valor)
@@ -139,11 +162,16 @@ def acao_pagina():
 
     except ValueError:
         return redirect(
-            url_for("jogar", cena=cena, aviso="erro"),
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso="erro"
+            ),
             code=303
         )
 
-    # Valida os argumentos antes de acessar o C
+    # Valida os argumentos
+
     if (
         len(argumentos) != quantidade
         or any(
@@ -152,13 +180,19 @@ def acao_pagina():
         )
     ):
         return redirect(
-            url_for("jogar", cena=cena, aviso="erro"),
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso="erro"
+            ),
             code=303
         )
 
-    # Objetos originais devem ser encontrados
-    # em seus respectivos pontos de interesse
+    # Objetos originais precisam ser encontrados
+    # nos pontos de interesse correspondentes
+
     if nome == "coletar":
+
         id = argumentos[0]
 
         objetos_ponto = pontos.get(
@@ -170,39 +204,74 @@ def acao_pagina():
             and id not in estado_atual["itens_largados"]
         ):
             return redirect(
-                url_for("jogar", cena=cena, aviso="erro"),
+                url_for(
+                    "jogar",
+                    cena=cena,
+                    aviso="erro"
+                ),
                 code=303
             )
 
     # Executa a acao diretamente no motor C
+
     resultado = funcao(jogo, *argumentos)
 
-    # Verifica se a acao foi realizada
+    # Acao realizada com sucesso
+
     if resultado:
 
-        # Ao mudar de sala, retorna para a visao geral
         if nome in ("mover", "continuar"):
             cena = ""
 
         return redirect(
-            url_for("jogar", cena=cena, aviso=nome),
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso=nome
+            ),
             code=303
         )
 
-    # Mensagem especifica de inventario cheio
+    # Sequencia incorreta de um puzzle disponivel
+
+    if (
+        nome == "sequencia"
+        and argumentos[0] in estado_atual["puzzles_disponiveis"]
+    ):
+        return redirect(
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso="sequencia-incorreta"
+            ),
+            code=303
+        )
+
+    # Inventario cheio
+
     if nome == "coletar":
+
         if (
             len(estado_atual["inventario"]) == 4
             and argumentos[0] in estado_atual["itens_sala"]
         ):
             return redirect(
-                url_for("jogar", cena=cena, aviso="cheio"),
+                url_for(
+                    "jogar",
+                    cena=cena,
+                    aviso="cheio"
+                ),
                 code=303
             )
 
-    # A acao nao foi permitida pelo motor
+    # Acao nao permitida pelo motor
+
     return redirect(
-        url_for("jogar", cena=cena, aviso="erro"),
+        url_for(
+            "jogar",
+            cena=cena,
+            aviso="erro"
+        ),
         code=303
     )
 
@@ -212,30 +281,35 @@ def acao_pagina():
 # ========================================
 
 
-# Retorna o estado atual da partida
 @app.get("/estado")
 def estado():
     return jsonify(obter_estado(jogo))
 
 
 # Recebe uma acao no formato JSON
+
 @app.post("/acao")
 def acao():
+
     dados = request.get_json(silent=True)
 
     if not isinstance(dados, dict):
-        return jsonify(erro="Pedido invalido."), 400
+        return jsonify(
+            erro="Pedido invalido."
+        ), 400
 
     nome = dados.get("acao")
     argumentos = dados.get("argumentos", [])
 
-    # Verifica se a acao existe
     if not isinstance(nome, str) or nome not in ACOES:
-        return jsonify(erro="Acao desconhecida."), 400
+        return jsonify(
+            erro="Acao desconhecida."
+        ), 400
 
     funcao, quantidade = ACOES[nome]
 
-    # Verifica os argumentos antes de chamar o C
+    # Valida os argumentos antes de acessar o C
+
     if (
         not isinstance(argumentos, list)
         or len(argumentos) != quantidade
@@ -245,9 +319,10 @@ def acao():
             for v in argumentos
         )
     ):
-        return jsonify(erro="Argumentos invalidos."), 400
+        return jsonify(
+            erro="Argumentos invalidos."
+        ), 400
 
-    # Executa a funcao diretamente no motor C
     resultado = funcao(jogo, *argumentos)
 
     return jsonify(
@@ -258,8 +333,10 @@ def acao():
 
 
 # Reinicia a partida
+
 @app.post("/reiniciar")
 def reiniciar():
+
     global jogo
 
     novo = criar_partida()
@@ -279,9 +356,11 @@ def reiniciar():
 # ========================================
 
 
-# Libera a memoria ao encerrar o servidor normalmente
+# Libera a memoria ao encerrar o servidor
+
 @atexit.register
 def encerrar():
+
     global jogo
 
     if jogo:
@@ -290,7 +369,9 @@ def encerrar():
 
 
 # Inicializa o servidor Flask
+
 if __name__ == "__main__":
+
     app.run(
         host="0.0.0.0",
         port=5000,
