@@ -1,4 +1,3 @@
-
 #include <stdlib.h>
 #include "jogo.h"
 #include "inventario.h"
@@ -14,6 +13,7 @@ struct jogo {
 
     int sala;
     int locais[TOTAL_ITENS + 1];
+    int largados[TOTAL_ITENS + 1];
 
     // Portas e sistemas
     int saida_aberta;
@@ -227,6 +227,7 @@ int mover_jogador(Jogo *j, int destino) {
 // INVENTARIO E OBJETOS
 // ==================================================
 
+
 // Coleta um objeto da sala atual
 int coletar_item(Jogo *j, int id) {
     if (j == NULL ||
@@ -239,6 +240,7 @@ int coletar_item(Jogo *j, int id) {
         return 0;
 
     j->locais[id] = NO_INVENTARIO;
+    j->largados[id] = 0;
 
     return 1;
 }
@@ -255,9 +257,11 @@ int largar_item(Jogo *j, int id) {
         return 0;
 
     j->locais[id] = j->sala;
+    j->largados[id] = 1;
 
     return 1;
 }
+
 
 // Instala um componente em um equipamento
 static int instalar_item(Jogo *j, int id) {
@@ -933,4 +937,10 @@ int registros_transmitidos(Jogo *j) {
 int confissao_transmitida(Jogo *j) {
     return final_atual(j) != FINAL_NENHUM &&
            confissao_escolhida(j) == CONF_ASSUMIR;
+}
+ int item_largado(Jogo *j, int id) {
+    if (j == NULL || id < 1 || id > TOTAL_ITENS)
+        return 0;
+
+    return j->largados[id];
 }

@@ -1,8 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -10,16 +10,27 @@
 
     <title>Ecos do Vazio</title>
 
-   <link rel="stylesheet"
-      href="{{ url_for('static', filename='css/estilo.css', v=4) }}">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/estilo.css', v=6) }}">
+
 </head>
 
 <body>
 
+    <!-- BARRA SUPERIOR -->
+
     <header class="barra-sistema">
-        <span>N.E. ORPHEUS // PROJETO HORIZONTE</span>
-        <span class="online">ISHAAN ● ONLINE</span>
+
+        <span class="marca-jogo">
+            Ecos do Vazio
+        </span>
+
+        <span class="online">
+            ● Ishaan online
+        </span>
+
     </header>
+
 
     {% if estado is none %}
 
@@ -32,15 +43,22 @@
         </div>
 
         <h1 class="titulo-jogo">
+
             <span>ECOS DO</span>
             <span>VAZIO</span>
+
         </h1>
 
         <div class="subtitulo">
+
             Há coisas que deveriam permanecer em silêncio.
+
         </div>
 
         <div class="linha"></div>
+
+
+        <!-- OPCOES DO MENU -->
 
         <div class="botoes-menu">
 
@@ -53,15 +71,23 @@
 
             </form>
 
+
             <a class="botao"
                href="{{ url_for('jogar') }}">
+
                 Retomar sessão
+
             </a>
+
+
+            <!-- INFORMACOES SOBRE O PROJETO -->
 
             <details id="sobre">
 
                 <summary class="botao">
+
                     Sobre o projeto
+
                 </summary>
 
                 <div class="conteudo-sobre">
@@ -80,8 +106,9 @@
                     </p>
 
                     <p>
-                        Motor em linguagem C, utilizando
-                        lista encadeada e pilha dinâmica.
+                        Motor desenvolvido em linguagem C,
+                        utilizando lista encadeada e pilha
+                        dinâmica.
                     </p>
 
                     <p>
@@ -95,125 +122,35 @@
 
         </div>
 
+
         <p class="aviso-menu">
+
             Iniciar uma expedição reinicia a sessão atual.
+
         </p>
 
     </main>
 
+
     {% else %}
 
-    <!-- TELA DA PARTIDA -->
 
-    {% set salas = {
-        1: "Criogenia",
-        2: "Corredor central",
-        3: "Alojamentos",
-        4: "Engenharia",
-        5: "Corredor inferior",
-        6: "Centro de comando",
-        7: "Laboratório",
-        8: "Cápsula de fuga",
-        9: "Contenção"
-    } %}
+    <!-- INTERFACE DA PARTIDA -->
 
-    <main class="partida">
+    {% include "partida.html" %}
 
-        <div class="identificacao">
-            N.E. ORPHEUS // EXPLORAÇÃO
-        </div>
-
-        <h2>{{ salas[estado.sala] }}</h2>
-
-        <div class="linha"></div>
-
-        {% if estado.sala == 1 %}
-
-        <article>
-
-            <p>O frio chega antes da consciência.</p>
-
-            <p>
-                Uma película de gelo se parte sobre
-                o vidro. Você inspira profundamente,
-                mas o ar parece ferir seus pulmões.
-            </p>
-
-            <p>
-                Em algum lugar, uma máquina emite
-                um aviso intermitente.
-            </p>
-
-            <p>
-                As outras câmaras estão apagadas.
-                O silêncio é interrompido apenas
-                pelo ruído distante da ventilação.
-            </p>
-
-            <p>
-                Você tenta recordar como chegou até ali.
-            </p>
-
-            <p>Tenta recordar seu próprio nome.</p>
-
-            <p>Nada.</p>
-
-        </article>
-
-        <div class="comunicacao">
-
-            <h3>ISHAAN // COMUNICAÇÃO</h3>
-
-            <p>
-                Sistema de suporte vital operacional.
-                Identificação indisponível.
-            </p>
-
-        </div>
-
-        {% else %}
-
-        <article>
-            Você está na Orpheus.
-        </article>
-
-        {% endif %}
-
-        <section class="painel">
-
-            <h3>Estado da partida</h3>
-
-            <p>
-                Inventário: {{ estado.inventario | length }}/4
-            </p>
-
-            <p>Ecos: {{ estado.ecos }}</p>
-
-            <p>
-                Data:
-
-                {% if estado.ano == 0 %}
-                    Desconhecida
-                {% else %}
-                    {{ estado.ano }}
-                {% endif %}
-            </p>
-
-        </section>
-
-        <a class="botao" href="{{ url_for('inicio') }}">
-            Retornar ao menu
-        </a>
-
-    </main>
 
     {% endif %}
 
+
+    <!-- RODAPE -->
+
     <footer>
-        PROJETO HORIZONTE — N.E. ORPHEUS
-        <br>
+
         ECOS DO VAZIO // VERSÃO 1.0
+
     </footer>
 
 </body>
+
 </html>

@@ -41,8 +41,9 @@ funcoes = {
         "confissao_transmitida"
     ],
 
-    1: [
+        1: [
         "local_item",
+        "item_largado",
         "item_do_inventario",
         "pode_mover",
         "mover_jogador",
@@ -114,6 +115,12 @@ def obter_estado(jogo):
         "itens_sala": [
             i for i in range(1, 8)
             if lib.local_item(jogo, i) == sala
+        ],
+
+                "itens_largados": [
+            i for i in range(1, 8)
+            if lib.local_item(jogo, i) == sala
+            and lib.item_largado(jogo, i)
         ],
 
         "saidas": [

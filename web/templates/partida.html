@@ -1,0 +1,658 @@
+
+<!-- Formulario reutilizavel para executar acoes -->
+
+{% macro acao(nome, argumentos, texto, destino=cena) %}
+
+<form class="form-acao"
+      action="{{ url_for('acao_pagina') }}"
+      method="POST">
+
+    <input type="hidden" name="acao" value="{{ nome }}">
+    <input type="hidden" name="cena" value="{{ destino }}">
+
+    {% for argumento in argumentos %}
+
+        <input type="hidden"
+               name="argumentos"
+               value="{{ argumento }}">
+
+    {% endfor %}
+
+    <button type="submit" class="acao-textual">
+        {{ texto }}
+    </button>
+
+</form>
+
+{% endmacro %}
+
+
+<main class="partida exploracao">
+
+    <!-- INFORMACOES DA LOCALIDADE -->
+
+    <div class="cabecalho-partida">
+
+        <span>
+            Setor {{ "%02d" | format(estado.sala) }}
+            · {{ salas[estado.sala] }}
+        </span>
+
+        <span>
+            {% if estado.ano %}
+                Ano {{ estado.ano }}
+            {% else %}
+                Data desconhecida
+            {% endif %}
+        </span>
+
+    </div>
+
+
+    <div class="layout-partida">
+
+        <!-- AREA PRINCIPAL DA NARRATIVA -->
+
+        <section class="area-narrativa">
+
+            {% if aviso %}
+
+                <p class="notificacao {% if erro %}falha{% endif %}"
+                   role="status">
+                    {{ aviso }}
+                </p>
+
+            {% endif %}
+
+
+            <!-- FINAL DA PARTIDA -->
+
+            {% if estado.final %}
+
+                <h2>Expedição encerrada</h2>
+
+                <p>
+                    A história chegou ao seu desfecho.
+                </p>
+
+
+            <!-- EVENTOS DE TERROR -->
+
+            {% elif estado.evento %}
+
+                <h2>Algo está errado.</h2>
+
+                <article class="texto-narrativo">Por um instante, o silêncio da nave parece assumir outra forma.</article>
+
+                <div class="escolhas">
+
+                    {{ acao("continuar", [], "Continuar", "") }}
+
+                </div>
+
+
+            <!-- CENA DE INVESTIGACAO -->
+
+            {% elif ponto %}
+
+                <p class="caminho-cena">
+                    {{ salas[estado.sala] }} / Investigando
+                </p>
+
+                <h2>{{ ponto.titulo }}</h2>
+
+
+                <!-- CONVERSAS COM ISHAAN -->
+
+                {% if cena == "ishaan" %}
+
+                    {% if pergunta %}
+
+                        <p class="pergunta-jogador">
+                            — {{ pergunta.pergunta }}
+                        </p>
+
+                        <div class="fala-ishaan">
+
+                            <span>Ishaan</span>
+
+                            <p>{{ pergunta.resposta }}</p>
+
+                        </div>
+
+                        <div class="escolhas">
+
+                            <a class="acao-textual"
+                               href="{{ url_for('jogar', cena='ishaan') }}">
+
+                                Continuar conversando
+
+                            </a>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="fala-ishaan">
+
+                            <span>Ishaan</span>
+
+                            <p>{{ ponto.texto }}</p>
+
+                        </div>
+
+                        <div class="escolhas">
+
+                            {% for chave, dados in perguntas.items() %}
+
+                                <a class="acao-textual"
+                                   href="{{ url_for('jogar',
+                                      cena='ishaan',
+                                      pergunta=chave) }}">
+
+                                    {{ dados.pergunta }}
+
+                                </a>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                <!-- DEMAIS PONTOS DE INTERESSE -->
+
+                {% else %}
+
+                    <article class="texto-narrativo">
+                        {%- if cena == "porta"
+                               and 1 in estado.puzzles_concluidos -%}
+
+A porta está aberta.
+
+Além dela, um corredor fracamente iluminado se estende em duas direções.
+
+                        {%- elif cena == "quadro"
+                                 and 2 in estado.puzzles_concluidos -%}
+
+O quadro de distribuição opera normalmente.
+
+A energia voltou a circular pelos demais setores da nave.
+
+                        {%- elif cena == "quadro"
+                                 and 2 in estado.instalados -%}
+
+O fusível está instalado.
+
+O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
+
+                        {%- else -%}
+
+                            {{ ponto.texto | trim }}
+
+                        {%- endif -%}
+                    </article>
+
+
+                    <!-- OBJETOS ENCONTRADOS -->
+
+                    {% if encontrados %}
+
+                        <section class="descobertas">
+
+                            {% for id in encontrados %}
+
+                                <div class="objeto-encontrado">
+
+                                    <strong>
+                                        {{ itens[id].nome }}
+                                    </strong>
+
+                                    <p>{{ itens[id].descricao }}</p>
+
+                                    {{ acao(
+                                        "coletar",
+                                        [id],
+                                        "Coletar objeto"
+                                    ) }}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </section>
+
+                    {% elif ponto.get("itens") %}
+
+                        <p class="texto-secundario">
+                            Não há mais nenhum objeto útil aqui.
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- ACOES ESPECIFICAS DA CENA -->
+
+                    <div class="escolhas">
+
+
+                        <!-- CAMARA CRIOGENICA -->
+
+                        {% if cena == "camara" %}
+
+                            {% if estado.plaqueta %}
+
+                                <div class="plaqueta">
+
+                                    <span>
+                                        Identificação do ocupante
+                                    </span>
+
+                                    <strong>C-01</strong>
+
+                                    <small>Nome indisponível</small>
+
+                                </div>
+
+                                <p class="texto-secundario">
+                                    Você memoriza a identificação.
+                                </p>
+
+                            {% else %}
+
+                                {{ acao(
+                                    "plaqueta",
+                                    [],
+                                    "Examinar a plaqueta"
+                                ) }}
+
+                            {% endif %}
+
+                        {% endif %}
+
+
+                        <!-- PORTA DA CRIOGENIA -->
+
+                        {% if cena == "porta" %}
+
+                            {% if 2 in estado.saidas %}
+
+                                {{ acao(
+                                    "mover",
+                                    [2],
+                                    "Atravessar a porta"
+                                ) }}
+
+                            {% elif 1 in estado.inventario %}
+
+                                {{ acao(
+                                    "usar",
+                                    [1],
+                                    "Utilizar chave de manutenção"
+                                ) }}
+
+                            {% else %}
+
+                                <p class="texto-secundario">
+                                    Você precisa de uma ferramenta adequada.
+                                </p>
+
+                            {% endif %}
+
+                        {% endif %}
+
+
+                        <!-- QUADRO DE DISTRIBUICAO -->
+
+                        {% if cena == "quadro" %}
+
+                            {% if 2 in estado.puzzles_concluidos %}
+
+                                <p class="texto-secundario">
+                                    Sistema operacional.
+                                </p>
+
+                            {% elif 2 in estado.inventario %}
+
+                                {{ acao(
+                                    "usar",
+                                    [2],
+                                    "Instalar fusível reserva"
+                                ) }}
+
+                            {% elif 2 in estado.instalados %}
+
+                                <p class="texto-secundario">
+                                    Fusível instalado.
+                                </p>
+
+                            {% else %}
+
+                                <p class="texto-secundario">
+                                    Falta um componente no circuito.
+                                </p>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- RETORNO PARA A SALA -->
+
+                <div class="retorno-cena">
+
+                    <a href="{{ url_for('jogar') }}">
+                        ← Retornar a {{ salas[estado.sala] }}
+                    </a>
+
+                </div>
+
+
+            <!-- VISAO GERAL DA SALA -->
+
+            {% else %}
+
+                <h2>{{ salas[estado.sala] }}</h2>
+
+                <article class="texto-narrativo">
+                    {%- if estado.sala == 1
+                           and 1 in estado.puzzles_concluidos -%}
+
+A névoa começa a se dissipar.
+
+As câmaras permanecem silenciosas. O ventilador produz um ruído constante, quase reconfortante.
+
+A porta de saída está aberta.
+
+                    {%- else -%}
+
+                        {{ descricoes[estado.sala] | trim }}
+
+                    {%- endif -%}
+                </article>
+
+
+                <!-- FALA INICIAL DE ISHAAN -->
+
+                {% if estado.sala == 1
+                      and 1 not in estado.puzzles_concluidos %}
+
+                    <div class="fala-ishaan">
+
+                        <span>Ishaan</span>
+
+                        <p>
+                            — Não consegui localizar outros sinais
+                            vitais. Entretanto, você está aqui.
+                            Considerando as circunstâncias,
+                            acredito que isso seja um bom começo.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- PONTOS DE INTERESSE -->
+
+                {% if pontos %}
+
+                    <section class="secao-cena">
+
+                        <h3>Pontos de interesse</h3>
+
+                        <div class="escolhas">
+
+                            {% for chave, dados in pontos.items() %}
+
+                                {% if chave == "ishaan"
+                                      and 1 not in estado.documentos_lidos %}
+
+                                    {{ acao(
+                                        "ler",
+                                        [1],
+                                        dados.titulo,
+                                        "ishaan"
+                                    ) }}
+
+                                {% elif chave == "janela" %}
+
+                                    {{ acao(
+                                        "janela",
+                                        [],
+                                        dados.titulo,
+                                        "janela"
+                                    ) }}
+
+                                {% else %}
+
+                                    <a class="acao-textual"
+                                       href="{{ url_for('jogar', cena=chave) }}">
+
+                                        {{ dados.titulo }}
+
+                                    </a>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- OBJETOS LARGADOS PELO JOGADOR -->
+
+                {% if estado.itens_largados %}
+
+                    <section class="secao-cena">
+
+                        <h3>Objetos deixados aqui</h3>
+
+                        {% for id in estado.itens_largados %}
+
+                            <div class="objeto-encontrado">
+
+                                <strong>{{ itens[id].nome }}</strong>
+
+                                <p>{{ itens[id].descricao }}</p>
+
+                                {{ acao(
+                                    "coletar",
+                                    [id],
+                                    "Recuperar objeto",
+                                    ""
+                                ) }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- SAIDAS DA SALA -->
+
+                <section class="secao-cena">
+
+                    <h3>Saídas</h3>
+
+                    <div class="escolhas">
+
+                        {% for destino in conexoes[estado.sala] %}
+
+                            {% if destino in estado.saidas %}
+
+                                {{ acao(
+                                    "mover",
+                                    [destino],
+                                    salas[destino],
+                                    ""
+                                ) }}
+
+                            {% else %}
+
+                                <div class="saida-trancada">
+
+                                    <span>{{ salas[destino] }}</span>
+
+                                    <small>Trancada</small>
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- INVENTARIO LATERAL -->
+
+        <aside class="inventario-lateral">
+
+            <h3>Inventário</h3>
+
+            <p class="texto-secundario">
+                {{ estado.inventario | length }} / 4 espaços
+            </p>
+
+
+            <!-- MEDIDOR DE CAPACIDADE -->
+
+            <div class="medidor">
+
+                {% for i in range(4) %}
+
+                    <span class="{% if i < estado.inventario | length %}ocupado{% endif %}">
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- ESPACOS DO INVENTARIO -->
+
+            {% for i in range(4) %}
+
+                <div class="slot">
+
+                    <span class="numero-slot">
+                        {{ "%02d" | format(i + 1) }}
+                    </span>
+
+                    {% if i < estado.inventario | length %}
+
+                        {% set id = estado.inventario[i] %}
+
+                        <strong>{{ itens[id].nome }}</strong>
+
+                        <p>{{ itens[id].descricao }}</p>
+
+                        {% if id == 5 and estado.dados %}
+
+                            <small>Dados recuperados</small>
+
+                        {% endif %}
+
+
+                        {% if not estado.evento and not estado.final %}
+
+                            <div class="acoes-item">
+
+
+                                <!-- USAR CHAVE -->
+
+                                {% if estado.sala == 1
+                                      and id == 1
+                                      and 1 not in estado.puzzles_concluidos %}
+
+                                    <a href="{{ url_for('jogar', cena='porta') }}">
+                                        Usar
+                                    </a>
+
+
+                                <!-- USAR FUSIVEL -->
+
+                                {% elif estado.sala == 4 and id == 2 %}
+
+                                    <a href="{{ url_for('jogar', cena='quadro') }}">
+                                        Usar
+                                    </a>
+
+                                {% endif %}
+
+
+                                <!-- LARGAR OBJETO -->
+
+                                {{ acao("largar", [id], "Largar") }}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <p class="slot-vazio">Vazio</p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- ECOS -->
+
+            <div class="informacao-lateral">
+
+                <span>Ecos</span>
+
+                <strong>{{ estado.ecos }}</strong>
+
+            </div>
+
+
+            <!-- DIARIO DE BORDO -->
+
+            <div class="informacao-lateral">
+
+                <span>Diário de bordo</span>
+
+                <strong>{{ estado.documentos_lidos | length }}</strong>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <!-- RETORNO AO MENU PRINCIPAL -->
+
+    <div class="rodape-partida">
+
+        <a href="{{ url_for('inicio') }}">
+            ← Menu principal
+        </a>
+
+    </div>
+
+</main>

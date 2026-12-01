@@ -1,4 +1,8 @@
 
+/* ========================================
+   CORES E CONFIGURACOES GERAIS
+   ======================================== */
+
 :root {
     --fundo: #080d12;
     --painel: #10191e;
@@ -34,14 +38,19 @@ body {
     flex-direction: column;
 }
 
-/* BARRA SUPERIOR */
+
+/* ========================================
+   BARRA SUPERIOR
+   ======================================== */
 
 .barra-sistema {
     display: flex;
     justify-content: space-between;
-    gap: 20px;
+    align-items: center;
 
+    gap: 20px;
     padding: 18px 35px;
+
     border-bottom: 1px solid var(--borda);
 
     color: var(--secundario);
@@ -50,11 +59,20 @@ body {
     letter-spacing: 2px;
 }
 
+.marca-jogo {
+    color: var(--texto);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
 .online {
     color: var(--verde);
 }
 
-/* MENU PRINCIPAL */
+
+/* ========================================
+   MENU PRINCIPAL
+   ======================================== */
 
 .menu {
     flex: 1;
@@ -73,6 +91,7 @@ body {
 
 .identificacao {
     color: var(--verde);
+
     font-family: monospace;
     font-size: 11px;
     letter-spacing: 3px;
@@ -85,6 +104,7 @@ body {
     margin-bottom: 35px;
     word-spacing: 5px;
 }
+
 
 /* TITULO PRINCIPAL */
 
@@ -112,6 +132,7 @@ body {
 
 .subtitulo {
     color: var(--secundario);
+
     font-size: 15px;
     font-style: italic;
     line-height: 1.8;
@@ -121,7 +142,9 @@ body {
 .linha {
     width: 100%;
     height: 1px;
+
     background: var(--borda);
+
     margin: 30px 0;
 }
 
@@ -129,7 +152,10 @@ body {
     max-width: 500px;
 }
 
-/* BOTOES E LINKS */
+
+/* ========================================
+   BOTOES E LINKS
+   ======================================== */
 
 button,
 .botao {
@@ -144,6 +170,7 @@ button,
     font-family: inherit;
     font-size: 14px;
     font-weight: normal;
+
     letter-spacing: 1px;
     line-height: 1.5;
 
@@ -162,7 +189,8 @@ button:hover,
 }
 
 button:focus-visible,
-.botao:focus-visible {
+a:focus-visible,
+summary:focus-visible {
     outline: 2px solid var(--verde);
     outline-offset: 3px;
 }
@@ -171,6 +199,9 @@ button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+
+/* BOTOES DO MENU PRINCIPAL */
 
 .botoes-menu {
     display: flex;
@@ -188,16 +219,22 @@ button:disabled {
 .botoes-menu button,
 .botoes-menu .botao {
     display: block;
+
     width: 100%;
     min-height: 55px;
 }
 
-/* SOBRE O PROJETO */
+
+/* ========================================
+   SOBRE O PROJETO
+   ======================================== */
 
 #sobre {
     width: 100%;
+
     padding: 0;
     margin: 0;
+
     border: none;
     background: transparent;
 }
@@ -224,62 +261,501 @@ button:disabled {
 .aviso-menu {
     color: var(--secundario);
     font-size: 11px;
+
     margin-top: 25px;
 }
 
-/* TELA DA PARTIDA */
+
+/* ========================================
+   TELA DA PARTIDA
+   ======================================== */
 
 .partida {
     flex: 1;
-    width: min(900px, 100%);
+
+    width: min(1120px, 100%);
     margin: auto;
-    padding: 50px 25px;
+    padding: 40px 30px;
 }
 
-.partida h2 {
-    font-size: 34px;
-    font-weight: 400;
-    letter-spacing: 2px;
+.exploracao {
+    width: min(1120px, 100%);
 }
 
-article {
+
+/* INFORMACOES DA LOCALIDADE */
+
+.cabecalho-partida {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding-bottom: 18px;
+    margin-bottom: 35px;
+
+    border-bottom: 1px solid var(--borda);
+
+    color: var(--secundario);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* ========================================
+   NARRATIVA E INVENTARIO
+   ======================================== */
+
+.layout-partida {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 270px;
+
+    align-items: start;
+    gap: 45px;
+}
+
+.area-narrativa {
+    min-width: 0;
+}
+
+.area-narrativa h2 {
+    font-family: Georgia, serif;
+
+    font-size: 38px;
+    font-weight: normal;
+    letter-spacing: 0;
+
+    margin: 0 0 30px;
+}
+
+
+/* TEXTOS NARRATIVOS */
+
+
+.texto-narrativo {
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 18px;
-    line-height: 1.9;
+    line-height: 1.6;
+
+    color: #d3d6d6;
+
     white-space: pre-line;
+    overflow-wrap: break-word;
 }
 
-.comunicacao {
+.caminho-cena {
+    color: var(--secundario);
+
+    font-size: 12px;
+
+    margin-bottom: 18px;
+}
+
+.texto-secundario {
+    color: var(--secundario);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   DIALOGOS COM ISHAAN
+   ======================================== */
+
+.fala-ishaan {
     margin: 30px 0;
+    padding: 5px 0 5px 20px;
+
+    border-left: 2px solid #477d73;
+}
+
+.fala-ishaan span {
+    color: var(--verde);
+
+    font-size: 13px;
+}
+
+.fala-ishaan p {
+    color: #b2c7c3;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+
+    margin-bottom: 5px;
+}
+
+.pergunta-jogador {
+    font-family: Georgia, serif;
+
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   PONTOS DE INTERESSE E ESCOLHAS
+   ======================================== */
+
+.secao-cena {
+    margin-top: 40px;
+}
+
+.secao-cena h3,
+.inventario-lateral h3 {
+    font-family: inherit;
+
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+
+    color: var(--texto);
+}
+
+.escolhas {
+    margin: 15px 0;
+}
+
+.form-acao {
+    margin: 0;
+}
+
+
+/* INTERACOES TEXTUAIS */
+
+.acao-textual {
+    display: block;
+
+    width: 100%;
+    padding: 13px 8px;
+
+    background: transparent;
+
+    border: none;
+    border-bottom: 1px solid #263237;
+
+    color: #cbd4d7;
+
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0;
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.acao-textual::before {
+    content: "›";
+
+    color: var(--verde);
+    margin-right: 12px;
+}
+
+.acao-textual:hover {
+    color: var(--verde);
+
+    background: #142024;
+    border-bottom-color: #477d73;
+}
+
+
+/* SAIDAS BLOQUEADAS */
+
+.saida-trancada {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+    padding: 14px 8px;
+
+    border-bottom: 1px solid #263237;
+
+    color: var(--secundario);
+    font-size: 13px;
+}
+
+.saida-trancada small {
+    color: #b3837c;
+}
+
+
+/* ========================================
+   OBJETOS DESCOBERTOS
+   ======================================== */
+
+.descobertas {
+    margin-top: 25px;
+}
+
+.objeto-encontrado {
+    margin: 20px 0;
+    padding: 18px 0;
+
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+}
+
+.objeto-encontrado strong {
+    color: var(--verde);
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.objeto-encontrado p {
+    color: var(--secundario);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.objeto-encontrado .acao-textual {
+    border: none;
+}
+
+
+/* ========================================
+   PLAQUETA CRIOGENICA
+   ======================================== */
+
+.plaqueta {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 20px;
+    margin: 20px 0;
+
+    background: #151f24;
+    border: 1px solid var(--borda);
+}
+
+.plaqueta span,
+.plaqueta small {
+    color: var(--secundario);
+
+    font-size: 12px;
+}
+
+.plaqueta strong {
+    color: var(--texto);
+
+    font-family: monospace;
+    font-size: 26px;
+    letter-spacing: 5px;
+}
+
+
+/* ========================================
+   INVENTARIO LATERAL
+   ======================================== */
+
+.inventario-lateral {
+    min-width: 0;
+
     padding: 22px;
 
-    background: #101d20;
-    border-left: 3px solid var(--verde);
-
-    line-height: 1.7;
+    background: #10181d;
 }
 
-h3 {
-    color: var(--verde);
+.inventario-lateral h3 {
+    margin: 0;
+}
+
+
+/* MEDIDOR DE CAPACIDADE */
+
+.medidor {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 5px;
+    margin: 20px 0;
+}
+
+.medidor span {
+    height: 3px;
+
+    background: #344044;
+}
+
+.medidor span.ocupado {
+    background: var(--verde);
+}
+
+
+/* ESPACOS DO INVENTARIO */
+
+.slot {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-height: 90px;
+    padding: 13px;
+    margin: 10px 0;
+
+    border: 1px solid #293438;
+    background: #0b1015;
+}
+
+.numero-slot {
+    color: #66767e;
+
     font-family: monospace;
-    font-size: 12px;
-    letter-spacing: 2px;
+    font-size: 11px;
 }
 
-.painel {
-    background: var(--painel);
-    border: 1px solid var(--borda);
+.slot strong {
+    font-size: 13px;
+    font-weight: 500;
+}
 
-    margin: 25px 0;
-    padding: 24px;
+.slot p {
+    margin: 0;
 
+    color: var(--secundario);
+    font-size: 12px;
     line-height: 1.7;
+}
+
+.slot small {
+    color: var(--verde);
+    font-size: 11px;
+}
+
+.slot .slot-vazio {
+    text-align: center;
+    font-style: italic;
+
+    padding: 10px 0;
+}
+
+
+/* ACOES DO INVENTARIO */
+
+.acoes-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.acoes-item a,
+.acoes-item button {
+    display: inline-block;
+
+    background: transparent;
+    color: var(--verde);
+
+    padding: 5px 0;
+
+    border: none;
+
+    font-size: 12px;
+    letter-spacing: 0;
+
+    text-decoration: none;
+}
+
+.acoes-item button::before {
+    content: none;
+}
+
+.acoes-item a:hover {
+    color: var(--texto);
+}
+
+.acoes-item button:hover {
+    color: var(--erro);
+}
+
+
+/* ECOS E DIARIO DE BORDO */
+
+.informacao-lateral {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 18px;
+    padding-top: 15px;
+
+    border-top: 1px solid #293438;
+
+    color: var(--secundario);
+    font-size: 13px;
+}
+
+.informacao-lateral strong {
+    color: var(--verde);
+    font-weight: normal;
+}
+
+
+/* ========================================
+   MENSAGENS DE INTERACAO
+   ======================================== */
+
+.notificacao {
+    color: var(--verde);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    padding: 12px 0;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+.notificacao.falha {
+    color: var(--erro);
 }
 
 .erro {
     color: var(--erro);
 }
 
-/* RODAPE */
+
+/* ========================================
+   RETORNO E NAVEGACAO
+   ======================================== */
+
+.retorno-cena,
+.rodape-partida {
+    margin-top: 35px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--borda);
+}
+
+.retorno-cena a,
+.rodape-partida a {
+    color: var(--secundario);
+
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.retorno-cena a:hover,
+.rodape-partida a:hover {
+    color: var(--verde);
+}
+
+
+/* ========================================
+   RODAPE
+   ======================================== */
 
 footer {
     padding: 18px;
@@ -287,6 +763,7 @@ footer {
     border-top: 1px solid var(--borda);
 
     color: var(--secundario);
+
     text-align: center;
     font-family: monospace;
     font-size: 10px;
@@ -294,13 +771,48 @@ footer {
     letter-spacing: 2px;
 }
 
-/* TELAS MENORES */
+
+/* ========================================
+   ADAPTACAO PARA TELAS MENORES
+   ======================================== */
+
+@media (max-width: 800px) {
+
+    .partida {
+        padding: 25px 20px;
+    }
+
+    .layout-partida {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+    }
+
+    .area-narrativa h2 {
+        font-size: 30px;
+    }
+
+    .texto-narrativo {
+        font-size: 17px;
+    }
+
+    .inventario-lateral {
+        padding: 20px;
+    }
+}
+
 
 @media (max-width: 600px) {
 
     .barra-sistema {
-        flex-direction: column;
+        flex-wrap: wrap;
+
+        gap: 10px;
         padding: 15px;
+    }
+
+    .marca-jogo {
+        letter-spacing: 2px;
     }
 
     .menu {
@@ -309,6 +821,7 @@ footer {
 
     .titulo-jogo {
         font-size: clamp(32px, 9vw, 48px);
+
         letter-spacing: 6px;
         word-spacing: 5px;
         gap: 10px;
@@ -323,7 +836,11 @@ footer {
         font-size: 10px;
     }
 
-    article {
+    .cabecalho-partida {
+        font-size: 11px;
+    }
+
+    .fala-ishaan p {
         font-size: 16px;
     }
 }

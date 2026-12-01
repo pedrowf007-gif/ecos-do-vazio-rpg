@@ -145,5 +145,7 @@ int mensagem_enviada(Jogo *j, int id);
 int registros_transmitidos(Jogo *j);
 int confissao_transmitida(Jogo *j);
 
+// Verifica se um objeto foi largado pelo jogador
+int item_largado(Jogo *j, int id);
 
 #endif
