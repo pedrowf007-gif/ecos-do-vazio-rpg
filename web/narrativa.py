@@ -1246,3 +1246,94 @@ Você prefere concentrar sua atenção nos terminais."""
     }
 
 }
+
+# ========================================
+# COMUNICACOES E ECOS
+# ========================================
+
+DESTINATARIOS = {
+    1: {
+        "nome": "Peter Wagner",
+        "relacao": "Marido de Jadir Peixes"
+    },
+
+    2: {
+        "nome": "Daniel",
+        "relacao": "Filho de Branco Miguelos"
+    },
+
+    3: {
+        "nome": "Soraya",
+        "relacao": "Filha de Samir Astaris"
+    },
+
+    4: {
+        "nome": "Nádia",
+        "relacao": "Irmã de Samir Astaris"
+    },
+
+    5: {
+        "nome": "Akemi",
+        "relacao": "Mãe de Naomi Sato"
+    },
+
+    6: {
+        "nome": "Adrian",
+        "relacao": "Seu irmão"
+    },
+
+    7: {
+        "nome": "Evelyn",
+        "relacao": "Sua filha"
+    }
+}
+
+
+# Descricoes das escolhas realizadas
+
+ESCOLHAS_MENSAGEM = {
+    0: "Pendente",
+    1: "Revelar a verdade",
+    2: "Mensagem sóbria",
+    3: "Permanecer em silêncio"
+}
+
+ESCOLHAS_REGISTROS = {
+    0: "Pendente",
+    1: "Transmitir os registros",
+    2: "Apagar os registros"
+}
+
+ESCOLHAS_CONFISSAO = {
+    0: "Pendente",
+    1: "Assumir a responsabilidade",
+    2: "Preservar o anonimato"
+}
+
+
+# Terminal remoto na contencao
+
+PONTOS[9]["comunicacoes"] = {
+    "titulo": "Terminal de comunicações",
+
+    "texto": """O terminal de emergência está conectado aos sistemas do centro de comando.
+
+Ishaan ainda consegue acessar as transmissões preparadas.
+
+Nenhuma mensagem foi enviada.
+
+Mesmo aqui, ainda existe tempo para reconsiderar suas decisões."""
+}
+
+
+# Mensagens de retorno das interacoes
+
+AVISOS.update({
+    "mensagem": "Mensagem configurada. A transmissão permanece pendente.",
+
+    "registros": "Destino dos registros científicos configurado.",
+
+    "confissao": "Decisão registrada. Nenhuma confissão foi transmitida.",
+
+    "eco": "A última decisão foi desfeita."
+})

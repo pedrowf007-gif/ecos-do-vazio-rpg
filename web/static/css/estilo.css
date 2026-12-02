@@ -1113,3 +1113,118 @@ footer {
         padding: 16px 8px;
     }
 }
+
+/* ========================================
+   TERMINAL DE COMUNICACOES
+   ======================================== */
+
+.contato-comunicacao {
+    margin: 12px 0;
+    padding: 18px;
+
+    background: #10181d;
+
+    border: 1px solid var(--borda);
+}
+
+.contato-comunicacao summary {
+    cursor: pointer;
+
+    color: var(--texto);
+}
+
+.contato-comunicacao summary:hover {
+    color: var(--verde);
+}
+
+.contato-comunicacao summary strong {
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.contato-comunicacao summary small {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--secundario);
+
+    font-size: 12px;
+}
+
+.estado-mensagem {
+    display: block;
+
+    margin-top: 10px;
+
+    color: var(--verde);
+
+    font-size: 12px;
+}
+
+.contato-comunicacao[open] summary {
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+
+/* PREVIAS DAS TRANSMISSOES */
+
+.previa-mensagem {
+    margin: 20px 0;
+    padding: 16px;
+
+    background: #131c20;
+
+    border-left: 2px solid #536d68;
+}
+
+.previa-mensagem small {
+    color: var(--secundario);
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.previa-mensagem p {
+    color: #d3d6d6;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.estado-decisao {
+    color: var(--secundario);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin: 20px 0;
+}
+
+.estado-decisao strong {
+    color: var(--verde);
+    font-weight: normal;
+}
+
+
+@media (max-width: 600px) {
+
+    .contato-comunicacao {
+        padding: 14px;
+    }
+
+    .previa-mensagem {
+        padding: 12px;
+    }
+
+    .previa-mensagem p {
+        font-size: 15px;
+    }
+}

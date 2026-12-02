@@ -917,18 +917,36 @@ A porta de saída está aberta.
 
             {% endfor %}
 
+<!-- ECOS -->
 
-            <!-- ECOS -->
+{% if estado.sala in (6, 9)
+      and 2 in estado.puzzles_concluidos
+      and not estado.evento
+      and not estado.final %}
 
-            <div class="informacao-lateral">
+    <a class="informacao-lateral link-lateral"
+       href="{{ url_for(
+           'jogar',
+           cena='comunicacoes'
+       ) }}">
 
-                <span>Ecos</span>
+        <span>Ecos ›</span>
 
-                <strong>
-                    {{ estado.ecos }}
-                </strong>
+        <strong>{{ estado.ecos }}</strong>
 
-            </div>
+    </a>
+
+{% else %}
+
+    <div class="informacao-lateral">
+
+        <span>Ecos</span>
+
+        <strong>{{ estado.ecos }}</strong>
+
+    </div>
+
+{% endif %}
 
 
             <!-- DIARIO DE BORDO -->

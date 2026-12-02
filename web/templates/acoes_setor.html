@@ -460,3 +460,15 @@ Pela primeira vez, existe uma possibilidade concreta de abandonar a Orpheus.</ar
 
 
 {% endif %}
+
+<!-- ======================================
+     COMUNICACOES E ECOS
+     ====================================== -->
+
+{% if estado.sala in (6, 9)
+      and cena == "comunicacoes"
+      and 2 in estado.puzzles_concluidos %}
+
+    {% include "comunicacoes.html" %}
+
+{% endif %}

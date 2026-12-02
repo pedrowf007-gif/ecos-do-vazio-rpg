@@ -2,7 +2,10 @@ from flask import Flask, jsonify, request, render_template, redirect, url_for
 import atexit
 from narrativa import EVENTOS
 from motor import lib, criar_partida, obter_estado
-
+from narrativa import DESTINATARIOS
+from narrativa import ESCOLHAS_MENSAGEM
+from narrativa import ESCOLHAS_REGISTROS
+from narrativa import ESCOLHAS_CONFISSAO
 from narrativa import SALAS, CONEXOES, DESCRICOES, ITENS
 from narrativa import PONTOS, PERGUNTAS, AVISOS
 from narrativa import DOCUMENTOS, PUZZLES
@@ -134,6 +137,10 @@ def jogar():
         documento=documento,
         evento=evento,
         descricao_extra=descricao_extra,
+        destinatarios=DESTINATARIOS,
+        escolhas_mensagem=ESCOLHAS_MENSAGEM,
+        escolhas_registros=ESCOLHAS_REGISTROS,
+        escolhas_confissao=ESCOLHAS_CONFISSAO,
         aviso=AVISOS.get(aviso, ""),
         erro=aviso in (
             "erro",
