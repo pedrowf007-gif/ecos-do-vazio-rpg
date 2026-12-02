@@ -8,7 +8,11 @@ RPG textual de investigação, enigmas e horror cósmico, ambientado na nave Orp
 
 ## Identificação acadêmica
 
-Autor no GitHub: `pedrowf007-gif`. Completar o nome acadêmico e os integrantes, se houver, antes da entrega.
+- Aluno: Pedro Freitas.
+- Disciplina: Estrutura de Dados Aplicada.
+- Professor: Jean Nunes.
+- Avaliação: Prova Prática 02.
+- GitHub: `pedrowf007-gif`.
 
 ## Estruturas e arquitetura
 
@@ -77,4 +81,4 @@ O main.c executa testes, não uma CLI jogável. A avaliação manual e instalaç
 - [x] Testes automatizados registrados e aprovados no ambiente de desenvolvimento.
 - [ ] Playtest manual e registro de ocorrências.
 - [ ] Correções, melhorias selecionadas e regressão.
-- [ ] Validação em ambiente limpo, identificação acadêmica e apresentação.
+- [ ] Validação em ambiente limpo e apresentação.
