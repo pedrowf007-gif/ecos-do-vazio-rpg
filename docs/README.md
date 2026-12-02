@@ -1,6 +1,7 @@
-# Documentação interna — versão 0.2
-Contém spoilers. Não exibir ao jogador.
-Nomes e familiares da tripulação, Ishaan, Orpheus, Projeto Horizonte, Kepler-186f, X-01/O Coro e três finais aprovados. Cronologia mantida 2140–2150. Puzzles, textos e roteiro são propostas revisáveis.
+# Documentação interna — Beta 0.9
+
+**Contém spoilers.** Os documentos 01–10 preservam o planejamento original; podem conter textos preliminares. O código é a referência para o comportamento implementado. Discrepâncias devem ser avaliadas no playtest.
+
 - [Conceito](01-conceito.md)
 - [História](02-historia.md)
 - [Personagens](03-personagens.md)
@@ -11,3 +12,6 @@ Nomes e familiares da tripulação, Ishaan, Orpheus, Projeto Horizonte, Kepler-1
 - [Finais](08-finais.md)
 - [Planejamento técnico](09-planejamento-tecnico.md)
 - [Eventos de terror](10-eventos-de-terror.md)
+- [Playtest e refinamento](11-playtest.md)
+
+Motor e interface implementados. Testes automatizados aprovados pelo desenvolvedor. Jogatina manual e refinamento pendentes. Consulte o [histórico](../CHANGELOG.md).
