@@ -28,7 +28,11 @@ Crítica: impede continuar ou perde progresso indevidamente. Alta: prejudica uma
 
 ## Registro atual
 
-Nenhuma ocorrência manual registrada até o momento. A clareza dos puzzles, o ritmo de deslocamento, a legibilidade da interface e a força dos finais são hipóteses de avaliação, não bugs confirmados.
+Playtest manual iniciado pelo desenvolvedor. Nenhuma ocorrência foi registrada neste arquivo até o momento. A clareza dos puzzles, o ritmo de deslocamento, a legibilidade da interface e a força dos finais são hipóteses de avaliação, não bugs confirmados.
+
+## Critério de conclusão
+
+Registrar ocorrências, priorizar problemas que comprometem a entrega, selecionar melhorias e repetir as rotas afetadas. A versão 1.0 não foi publicada.
 
 ## Após as correções
 

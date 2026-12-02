@@ -1,3 +1,14 @@
-# História — spoilers
+# História — Beta 0.9 (spoilers)
+
+## Cronologia e contexto narrativo
 Em 2140 a Orpheus parte no Projeto Horizonte, rumo a Kepler-186f. Uma nebulosa energética torna a rota alternativa indisponível. A travessia danifica a nave; uma criatura cefalópode presa ao casco é recolhida e isolada como X-01. Sonhos compartilhados, vozes e distorções se intensificam. O Coro escolhe Darlan Voss como mente compatível. Ele abre as travas principais; Samir mantém selos auxiliares; Jadir lidera a resistência e Naomi prepara a criogenia C-01. Darlan é preso, os demais assimilados e mortos. O Coro fica parcialmente contido, sem hospedeiro. Dez anos à deriva deterioram Ishaan e seus registros. Em 2150 Darlan desperta amnésico. Ishaan não o reconhece.
-Progressão: despertar → energia → laboratório → caixa-preta → contenção. Identidade e cápsula são opcionais. Não revelar lista completa, nome do protagonista ou ano atual no início. O Coro sugere familiaridade mas não confirma identidade se arquivo opcional não aberto. A decisão final é rejeitar e destruir a nave ou aceitar a união.
+
+## Progressão implementada
+
+Despertar (P1) → energia (P2) → laboratório e dados (P3) → caixa-preta (P4) → autorização da contenção (P4 + D13) → leitura de D20 e D21 → confronto.
+
+A identidade é opcional (P6): plaqueta C-01, D12, D15. A cápsula também é opcional (P5). O ano atual aparece após P4. Os diálogos do Coro e de Ishaan variam conforme a identidade.
+
+O jogador pode configurar mensagens, registros e confissão no comando ou na contenção e reconsiderá-los por Ecos. Rejeitar o Coro sem cápsula leva à Redenção; com cápsula, à Fuga; aceitar, à Ascensão. A confirmação encerra a partida.
+
+A cronologia é o contexto de roteiro; nem todos os fatos são explicitamente revelados durante a partida. Textos efetivos em [07 — Registros e diálogos](07-documentos.md) e [08 — Finais](08-finais.md).

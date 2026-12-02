@@ -1,2 +1,33 @@
-# Conceito
-RPG textual individual de investigação, puzzles e horror cósmico, sem combate, duração-alvo 20–40 minutos. N.E. Orpheus, Projeto Horizonte, destino Kepler-186f. Partida e incidente 2140; despertar 2150, após dez anos à deriva. Cinco tripulantes e IA Ishaan. Revelar data e nomes gradualmente. Inventário de quatro slots, Ecos, decisões morais e três finais: Redenção, Fuga, Ascensão. Interface web textual com botões.
+# Conceito — Beta 0.9
+
+## Proposta
+
+Ecos do Vazio é um RPG textual individual de investigação, enigmas, ficção científica e horror cósmico. O jogador desperta amnésico a bordo da N.E. Orpheus e investiga uma expedição desaparecida, acompanhado por Ishaan. Não há combate nem cronômetro.
+
+- Projeto Horizonte; destino original: Kepler-186f.
+- Partida e incidente: 2140. Despertar: 2150, após dez anos à deriva.
+- Cinco tripulantes e a inteligência artificial Ishaan.
+- Duração-alvo original: 20–40 minutos, ainda a avaliar no playtest.
+
+## Implementação atual
+
+| Elemento | Quantidade |
+|---|---:|
+| Localidades | 9 |
+| Objetos | 7 |
+| Espaços do inventário | 4 |
+| Puzzles | 6 (4 obrigatórios, 2 opcionais) |
+| Registros | 21 |
+| Eventos de horror | 6 |
+| Destinatários | 7 |
+| Finais | 3 |
+
+A exploração ocorre por pontos de interesse, ações contextuais e saídas entre salas. O diário guarda documentos sem consumir inventário. Os Ecos permitem revisar decisões de comunicação antes da escolha final. As regras ficam no motor C; a interface web usa Python/Flask, ctypes, HTML e CSS, sem JavaScript.
+
+## Direção narrativa
+
+O horror cresce da ausência da tripulação à descoberta da entidade. A história é revelada por ambientes, documentos e diálogos. A identidade do protagonista e a preparação da cápsula são opcionais. As comunicações dão consequências às decisões sem criar um sistema de moralidade.
+
+## Estado
+
+Implementação principal concluída, testes técnicos aprovados no Codespace do desenvolvedor e playtest manual iniciado. Duração real, dificuldade, clareza e impacto narrativo permanecem em avaliação. Consulte [11 — Playtest](11-playtest.md).

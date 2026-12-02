@@ -1,21 +1,119 @@
-# Ambientes e roteiro
-Mapa: criogenia ↔ corredor central ↔ alojamentos/engenharia; corredor central ↔ corredor inferior ↔ comando; comando ↔ laboratório/cápsula/contenção. Conexões bidirecionais. P1 abre saída, P2 libera setor inferior, P3 abre laboratório, P4 e registro de contenção liberam sala final. Cápsula acessível após P2.
-## Criogenia
-O frio chega antes da consciência. Uma película de gelo se parte sobre o vidro. O ar cheira a plástico queimado e desinfetante. Outras câmaras estão apagadas. Você tenta lembrar seu nome. Nada.
-Ações: examinar plaqueta C-01 sem nome; terminal D01; armário I1; porta P1. Revisita: névoa dissipada, ventilador. H05 após P4.
-## Corredor central
-Metal branco amarelado, faixas rubras no piso, uma caneca abandonada. Placa Orpheus/Projeto Horizonte, janela, saídas. Revisita: zumbido familiar. H01 após P2.
-## Alojamentos
-Quatro portas pequenas, mesa coletiva, pratos abandonados, fotografias viradas, roupa dobrada. O silêncio parece inadequado. Examinar mesa D02; armário Samir I2/D03–05; pertences Jadir D06; Branco I3/D07; Naomi D08. Sem lista inicial. Compartimento do capitão selado; arquivo no comando. Revisita: mesa ainda posta. H03 após P3.
-## Engenharia
-Calor abafado, cabos pendentes, relé estalando. Quadro P2/D09; bancada I4/I6. Revisita: ventiladores ativos após P2. H02 primeira reentrada após P2.
-## Corredor inferior
-Marcas atravessam junções metálicas como se o material tivesse sido dobrado sólido. Examinar marcas; Ishaan não explica. Revisita: ventilação, nenhum passo. Saídas central/comando.
-## Laboratório
-Divisória de vidro, câmara vazia, película escura ressecada. Recipientes numerados e fita ISOLAMENTO BIOLÓGICO. Leitor externo I3; terminal D10–13, protocolo P3; bandeja I5; usar I4 com I5 para copiar. Revisita: película parece diferente conforme luz. H04 após recuperação dos dados.
-## Comando
-Telas apagadas, cadeira vazia, janela panorâmica e mapa sem rota. Caixa-preta P4/D14–15, diagnóstico 2150; identidade P4b/D16–17; comunicações D18; I7 após P4; autorização de contenção após ler D13. Janela H06 após P4. Revisita: mapa mostra isolamento.
-## Cápsula
-Assento único, correias, janela empoeirada. Falhas de alimentação e navegação. Abrir painel I1, instalar I6/I7, manual D19, teste P5. Revisita mostra estado de prontidão. Pode sair livremente.
-## Contenção
-Chão frio, estrutura circular, organismo pequeno contra vidro rachado. Reflexo parece grande demais para a sala; pressão atrás dos olhos. Examinar selos, diálogo D20 e Ishaan D21; rejeitar, aceitar ou voltar. Confirmar irreversibilidade; finais em 08.
+# Ambientes e roteiro — Beta 0.9
+
+## Mapa funcional
+
+```text
+Criogenia (1)
+    |
+Corredor central (2) --- Alojamentos (3)
+    |              +---- Engenharia (4)
+Corredor inferior (5)
+    |
+Centro de comando (6) -- Laboratório (7)
+    |              +---- Cápsula de fuga (8)
+    +------------------- Contenção (9)
+```
+
+Conexões reais bidirecionais: 1–2, 2–3, 2–4, 2–5, 5–6, 6–7, 6–8, 6–9. P1 abre 1–2; P2 libera 2–5, 5–6 e 6–8; a credencial abre 6–7; P4 e D13 permitem autorizar 6–9.
+
+## Localidades
+
+Descrições iniciais de DESCRICOES em `web/narrativa.py`. Ações, pontos de interesse e revisitas podem modificar o texto.
+
+### 1. Criogenia
+
+O frio chega antes da consciência.
+
+Uma película de gelo se parte sobre o vidro. Você inspira profundamente, mas o ar parece ferir seus pulmões.
+
+As outras câmaras estão apagadas. O ambiente cheira a plástico queimado e desinfetante.
+
+Você tenta recordar como chegou até ali.
+
+Tenta recordar seu próprio nome.
+
+Nada.
+
+**Pontos de interesse e progressão:** Câmara criogênica (plaqueta C-01), armário de manutenção (I1), câmaras desativadas, porta (P1), Ishaan (D01 e perguntas). P1 abre a saída; a plaqueta é necessária para P6.
+
+### 2. Corredor central
+
+O metal das paredes adquiriu uma tonalidade amarelada. Faixas vermelhas atravessam o piso, indicando diferentes setores.
+
+Uma caneca abandonada repousa junto à parede.
+
+Além da janela, as estrelas permanecem imóveis.
+
+Você espera ouvir algum som que não venha da ventilação.
+
+**Pontos de interesse e progressão:** Placa da Orpheus, janela e caneca. Conecta criogenia, alojamentos, engenharia e corredor inferior. H01 após P2.
+
+### 3. Alojamentos
+
+A primeira coisa que chama sua atenção é a mesa.
+
+Os pratos ainda estão dispostos sobre ela. Uma cadeira permanece afastada, como se alguém tivesse se levantado há poucos instantes.
+
+Ao redor, pequenos compartimentos guardam os pertences de pessoas que você não consegue recordar.
+
+Este lugar deveria estar cheio de vozes.
+
+**Pontos de interesse e progressão:** Mesa (D02), armário de Samir (I2, D03–05), pertences de Jadir (D06), Branco (I3, D07) e Naomi (D08). Registros pessoais liberam contatos. H03 após P3.
+
+### 4. Engenharia
+
+Uma onda de calor abafado recebe você.
+
+Cabos pendem do teto. Um relé estala em intervalos irregulares.
+
+Sobre uma bancada, ferramentas repousam ao lado de componentes eletrônicos parcialmente desmontados.
+
+Quem trabalhava aqui aparentemente não teve tempo de terminar o serviço.
+
+**Pontos de interesse e progressão:** Quadro de manutenção (D09, P2), bancada (I4 e I6), ventilação. Instalar I2 e resolver P2. H02 após P2.
+
+### 5. Corredor inferior
+
+A iluminação é fraca.
+
+Marcas atravessam as junções metálicas das paredes. O próprio metal parece ter sido dobrado enquanto ainda estava sólido.
+
+**Pontos de interesse e progressão:** Marcas nas paredes e sinalização. Passagem entre corredor central e comando, após P2.
+
+### 6. Centro de comando
+
+Uma cadeira vazia está voltada para a janela panorâmica.
+
+Os terminais exibem informações incompletas. Nenhuma rota está traçada.
+
+**Pontos de interesse e progressão:** Cadeira, janela panorâmica (H06), acesso ao laboratório (I3), caixa-preta (I5, D14–15, P4), equipamentos (I7 após P4), manifesto (P6, D16–17), comunicações (D18), acesso à contenção. Autorizar contenção após P4 e D13.
+
+### 7. Laboratório
+
+Uma divisória de vidro separa a área de pesquisa de uma pequena câmara de observação.
+
+Uma película escura cobre parte da superfície interna.
+
+ISOLAMENTO BIOLÓGICO.
+
+**Pontos de interesse e progressão:** Estação de pesquisa (D10–11), estação médica (D12), observação, quarentena (I5, P3, D13). Cumprir protocolo e copiar dados usando I4. H04 após P3.
+
+### 8. Cápsula de fuga
+
+A cápsula possui apenas um assento.
+
+Correias de segurança pendem sobre ele. Uma pequena janela permite observar o espaço além do casco.
+
+**Pontos de interesse e progressão:** Assento, janela, painel (I1, I6, I7), computador de navegação (D19, P5). Acessível após P2. Preparação opcional; lançamento ocorre na narrativa da Fuga.
+
+### 9. Contenção
+
+Uma estrutura circular ocupa o centro da sala.
+
+No interior de uma câmara de vidro rachado, alguma coisa se move lentamente.
+
+Seu reflexo parece grande demais para caber naquele lugar.
+
+**Pontos de interesse e progressão:** Câmara, selos auxiliares, voz (D20), Ishaan (D21), terminal remoto de comunicações, decisão final. D20 e D21 são necessários para escolher; é possível voltar antes da confirmação.
+
+Consulte [06 — Puzzles](06-puzzles.md), [07 — Registros](07-documentos.md) e [10 — Eventos](10-eventos-de-terror.md).

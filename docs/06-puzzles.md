@@ -1,18 +1,67 @@
-# Puzzles — versão 0.2
-Erros recuperáveis, dicas de Ishaan, sem cronômetro. Sequências de botões verificadas em C.
-|ID|Item|Origem|Descrição/uso|
+# Puzzles e objetos — Beta 0.9 (soluções)
+
+## Objetos
+
+| ID | Item | Origem | Uso |
 |---|---|---|---|
-|I1|Chave de manutenção|Criogenia|Metal, encaixe triangular; reutilizável P1/P5|
-|I2|Fusível reserva|Alojamentos|Cilindro cerâmico lacrado; instala P2|
-|I3|Credencial científica|Alojamentos|Cartão branco, nome gasto; abre laboratório|
-|I4|Leitor portátil|Engenharia|Visor e cabo curto; copia dados|
-|I5|Unidade de dados|Laboratório|Mídia blindada, vazia/carregada; instala P4|
-|I6|Bateria auxiliar|Engenharia|Bloco compacto de emergência; instala P5|
-|I7|Módulo de navegação|Comando após P4|Placa reserva de fuga; instala P5|
-P1: examinar porta triangular, coletar I1, usar; chave permanece.
-P2: D03 indica I2 no armário. Instalar no quadro; D09 indica SUPORTE VITAL → DISTRIBUIÇÃO → TERMINAIS. Erro reinicia sequência sem remover fusível. Libera setor inferior, comando, comunicações e cápsula.
-P3: I3 abre laboratório permanentemente; D10 indica ISOLAR → OBSERVAR → REGISTRAR. Coletar I5, usar I4 no terminal com I5 no inventário após protocolo; I5 carregada. Ler D13. Erro informa falta de ferramenta, mídia ou protocolo. Exemplo: I1/I3/I4/I6 ocupam quatro slots; largar um para coletar I5.
-P4: instalar I5 carregada no comando. Fragmentos apresentados C,A,B; ordenar A (capitão abre travas), B (Samir mantém selos após abertura), C (Jadir confina capitão com selos ativos). Erro reinicia ordem sem perder mídia. Sucesso libera D15, ano, navegação e I7. D13 + P4 autorizam contenção.
-P4b opcional: cruzar plaqueta C-01, D12 e D15; selecionar C-01 entre C-01/C-02/C-03 e CAPITÃO entre capitão/médica/engenheiro. Revela D16/D17; pode ignorar sem bloquear final.
-P5 opcional: abrir painel com I1; instalar I6 e I7 em qualquer ordem; D19 indica BALIZA → ROTA → SIMULAÇÃO DE SEPARAÇÃO. Erro reinicia tentativa, peças permanecem. Sucesso marca cápsula pronta.
-Dicas: primeiro apontar ambiente/documento, depois indicar ação concreta. Nunca perder item essencial definitivamente. Sem dead ends. Dependência P1→P2→P3→P4; P4b/P5 opcionais.
+| I1 | Chave de manutenção | Criogenia, armário | Porta P1 e painel P5; reutilizável |
+| I2 | Fusível reserva | Alojamentos, armário de Samir | Quadro P2 |
+| I3 | Credencial científica | Alojamentos, pertences de Branco | Acesso ao laboratório; reutilizável |
+| I4 | Leitor portátil | Engenharia, bancada | Copiar dados para I5; reutilizável |
+| I5 | Unidade de dados | Laboratório, quarentena | Recebe dados P3; instala em P4 |
+| I6 | Bateria auxiliar | Engenharia, bancada | Instalação na cápsula |
+| I7 | Módulo de navegação | Comando, após P4 | Instalação na cápsula |
+
+## P1 — Despertar
+
+Coletar I1 e usar na porta. A chave permanece no inventário. Examinar a plaqueta é opcional.
+
+## P2 — Reativação dos sistemas
+
+D03 indica onde está o fusível; D09 contém a pista. Instalar I2 no quadro e selecionar:
+
+1. Suporte vital
+2. Distribuição elétrica
+3. Terminais de bordo
+
+Libera o setor inferior, comando e cápsula, além das comunicações. O fusível permanece instalado em caso de erro.
+
+## P3 — Quarentena e dados
+
+Usar I3 no controle de acesso do comando. No laboratório, consultar D10 e executar:
+
+1. Isolar a amostra
+2. Observar a amostra
+3. Registrar os resultados
+
+Coletar I5 e usar I4 no laboratório com I5 no inventário e protocolo concluído. Isso conclui P3. Ler D13. Se o inventário estiver cheio, largar um item e recuperá-lo depois.
+
+## P4 — Reconstrução da caixa-preta
+
+Instalar I5 carregada no comando. D14 apresenta C, A, B. Ordenar:
+
+1. Fragmento A — abertura das travas pelo capitão
+2. Fragmento B — manutenção dos selos por Samir
+3. Fragmento C — Jadir leva o capitão à criogenia
+
+Libera D15, ano 2150 e I7. P4 e D13 permitem autorizar a contenção; a autorização é uma ação separada.
+
+## P5 — Preparação da cápsula (opcional)
+
+Abrir painel com I1; instalar I6 e I7 em qualquer ordem. D19 orienta:
+
+1. Calibrar baliza
+2. Calcular rota
+3. Simular separação
+
+A cápsula fica pronta, mas não é lançada. Se o jogador rejeitar o Coro, o motor usa essa condição para determinar Fuga ou Redenção.
+
+## P6 — Recuperação de identidade (opcional)
+
+Chamado P4b no planejamento original; ID 6 no código. Exige P4, plaqueta examinada, D12 e D15 lidos. Selecionar C-01 e Capitão entre cinco câmaras e cinco funções.
+
+D16 é recuperado automaticamente, D17 fica disponível, e a confissão é desbloqueada. D17 libera Adrian e Evelyn.
+
+## Validação
+
+Puzzles 2–5 usam valores internos 1, 2, 3; a identidade usa 1, 1. As opções são apresentadas fora de ordem. O C valida disponibilidade, itens e respostas. Erros não consomem componentes nem exigem reiniciar. A rota obrigatória não depende de P5 ou P6. A clareza das pistas permanece em avaliação.

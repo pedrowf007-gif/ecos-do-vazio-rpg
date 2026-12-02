@@ -2,7 +2,7 @@
 
 Projeto da Prova Prática 02 — Estrutura de Dados Aplicada (professor Jean Nunes).
 
-**Status:** Beta 0.9 — implementação concluída, testes automatizados aprovados no Codespace do desenvolvedor. Playtest e refinamento pendentes.
+**Status:** Beta 0.9 — implementação concluída, testes automatizados aprovados no Codespace do desenvolvedor. Playtest manual em andamento; refinamento pendente.
 
 RPG textual de investigação, enigmas e horror cósmico, ambientado na nave Orpheus, com a IA Ishaan.
 
@@ -64,7 +64,7 @@ python teste_integracao.py
 python teste_web.py
 ```
 
-O main.c executa testes, não uma CLI jogável. A avaliação manual e instalação em ambiente limpo permanecem pendentes.
+O main.c executa testes, não uma CLI jogável. A avaliação manual está em andamento e a instalação em ambiente limpo permanece pendente.
 
 ## Documentação
 
@@ -79,6 +79,6 @@ O main.c executa testes, não uma CLI jogável. A avaliação manual e instalaç
 - [x] Motor, estruturas de dados e interface.
 - [x] Conteúdo principal e finais.
 - [x] Testes automatizados registrados e aprovados no ambiente de desenvolvimento.
-- [ ] Playtest manual e registro de ocorrências.
+- [ ] Playtest manual e registro de ocorrências (em andamento).
 - [ ] Correções, melhorias selecionadas e regressão.
 - [ ] Validação em ambiente limpo e apresentação.

@@ -1,5 +1,43 @@
-# Mecânicas
-Inventário: lista encadeada dinâmica em C, quatro slots, sete itens. Coletar, consultar, largar qualquer posição, recuperar na mesma sala e usar. Item único em sala, lista ou instalado; falhas não consomem; mídia conserva estado. Documentos não ocupam espaço. Ferramentas reutilizáveis.
-Ecos: pilha dinâmica C; nó guarda tipo, destinatário e valor anterior completo da escolha. Push ao mudar, top para consultar, pop restaura última escolha; vazio e destruição. Apenas decisões pendentes, não inventário, movimento, puzzles ou eventos. Confirmar final sela decisões e transmite mensagens programadas; nada já enviado pode ser desfeito.
-Escolhas: por familiar descoberto, verdade, aviso sóbrio ou silêncio; Adrian/Evelyn só após identidade e recebem mensagem de Darlan vivo, não aviso falso de morte. Soraya pode receber rascunho de Samir. Preservar/transmitir cópia científica ou apagar; confissão ou anonimato após identidade. Sem pontos de moralidade. Pequenas variações do epílogo, sem novos finais. Se final confirmado, transmitir pendências antes do desfecho, inclusive Ascensão. Sem confirmação de recebimento.
-Eventos de terror únicos por flags, sem dano, tempo real ou bloqueio.
+# Mecânicas — Beta 0.9
+
+## Inventário — lista encadeada dinâmica
+
+Capacidade de quatro espaços e sete objetos únicos. A coleta insere um nó ao final; consultar percorre a lista; remover permite qualquer posição. Um objeto largado permanece na sala e pode ser recuperado. Documentos não ocupam espaço.
+
+Estados de localização no motor: sala 1–9, 0 no inventário, -1 instalado, -2 bloqueado e -3 inválido. O indicador de item largado diferencia objetos abandonados pelo jogador. Chave, credencial e leitor são reutilizáveis; fusível, unidade de dados, bateria e módulo são instalados. A mídia mantém seu estado ao ser largada e recuperada.
+
+## Ecos — pilha dinâmica
+
+Cada nó guarda tipo, destinatário, valor anterior e anexo anterior. Uma alteração válida insere o estado anterior no topo; pop restaura a alteração mais recente, em LIFO. Escolhas idênticas não criam Eco. A consulta do topo não altera a pilha. A contagem percorre os nós; a limpeza libera todos.
+
+Os Ecos desfazem apenas mensagens, destino dos registros e confissão, não movimento, itens, puzzles, documentos ou eventos. Disponíveis no comando ou na contenção com energia restaurada, sem evento pendente e antes do final.
+
+## Comunicações
+
+| ID | Destinatário | Requisito após restaurar energia |
+|---:|---|---|
+| 1 | Peter Wagner | D06 |
+| 2 | Daniel | D07 |
+| 3 | Soraya | D04 |
+| 4 | Nádia | D05 |
+| 5 | Akemi | D08 |
+| 6 | Adrian | P6 e D17 |
+| 7 | Evelyn | P6 e D17 |
+
+Mensagens: 0 pendente, 1 verdade, 2 sóbria, 3 silêncio. Verdade e sóbria exigem D15; silêncio pode ser escolhido antes. Só Soraya pode receber D04 como anexo, desde que a escolha não seja silêncio. Adrian e Evelyn recebem mensagem de alguém vivo.
+
+Registros: 0 pendente, 1 transmitir, 2 destinar ao descarte; exige dados recuperados. Confissão: 0 pendente, 1 assumir responsabilidade, 2 preservar anonimato; exige identidade.
+
+Nenhum envio ocorre durante a exploração. Na confirmação de qualquer final, as mensagens verdadeiras ou sóbrias preparadas, os registros escolhidos para transmissão e a confissão escolhida são considerados transmitidos. São indicadores fictícios, sem envio externo, descarte real de arquivos ou confirmação de recebimento.
+
+## Puzzles e eventos
+
+Puzzles 2–5 usam três seletores HTML, validados pelo C. Tentativas incorretas não consomem os componentes. P5 e P6 são opcionais.
+
+Há seis eventos de terror únicos, sem dano, combate, sorteio ou temporizador. Enquanto um evento está pendente, o motor bloqueia ações de exploração e decisão até Continuar. Recarregar não repete o gatilho.
+
+## Encerramento e sessão
+
+D20 e D21 desbloqueiam o confronto na contenção. Consultar um final possível não modifica o estado. A interface oferece confirmação antes de encerrar; o C bloqueia ações posteriores e limpa os Ecos. O relatório final exibe documentos, puzzles, eventos, identidade, cápsula, correspondências e decisões. Não há pontuação moral.
+
+Uma única partida permanece na memória enquanto o servidor está ativo. Iniciar nova expedição libera a anterior. Não há salvamento persistente nem multiplayer.

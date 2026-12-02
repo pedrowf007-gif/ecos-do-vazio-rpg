@@ -9,11 +9,12 @@ Numeração de planejamento, não tags ou releases publicadas.
 - Nove localidades, sete objetos, seis puzzles, 21 documentos e seis eventos de horror.
 - Comunicações, anexos, registros, confissão, decisões reversíveis e três finais.
 - Testes C, integração e web registrados e aprovados pelo desenvolvedor no Codespace.
-- Playtest manual e validação em ambiente limpo pendentes.
+- Documentação de conceito, história, personagens, ambientes, mecânicas, puzzles, registros, finais, arquitetura e eventos sincronizada com a Beta 0.9.
+- Playtest manual em andamento; validação em ambiente limpo pendente.
 
 ## Planejamento inicial
 
-Conceito, roteiro, personagens, arquitetura e mecânicas registrados em docs/01 a 10.
+Conceito, roteiro, personagens, arquitetura e mecânicas inicialmente registrados em docs/01 a 10. As versões preliminares permanecem no histórico de commits.
 
 ## Versão 1.0 — planejada
 
