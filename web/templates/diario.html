@@ -1,0 +1,58 @@
+<p class="caminho-cena">
+    {{ salas[estado.sala] }} / Arquivos recuperados
+</p>
+
+<h2>Diário de bordo</h2>
+
+<article class="texto-narrativo">Todos os registros recuperados durante a exploração da nave estão armazenados aqui.</article>
+
+<p class="texto-secundario">
+    {{ estado.documentos_lidos | length }}
+    registros recuperados.
+</p>
+
+<section class="lista-documentos">
+
+    {% for id in estado.documentos_lidos %}
+
+        <a class="documento-diario"
+           href="{{ url_for(
+               'jogar',
+               diario=1,
+               documento=id,
+               cena=cena
+           ) }}">
+
+            <span class="codigo-documento">
+                REGISTRO {{ "%02d" | format(id) }}
+            </span>
+
+            <strong>
+                {{ documentos[id].titulo }}
+            </strong>
+
+            <small>
+                {{ documentos[id].autor }}
+            </small>
+
+        </a>
+
+    {% else %}
+
+        <p class="texto-secundario">
+            Nenhum registro recuperado até o momento.
+        </p>
+
+    {% endfor %}
+
+</section>
+
+<div class="retorno-cena">
+
+    <a href="{{ url_for('jogar', cena=cena) }}">
+
+        ← Retornar à exploração
+
+    </a>
+
+</div>

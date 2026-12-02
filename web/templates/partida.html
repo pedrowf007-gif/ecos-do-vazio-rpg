@@ -1,4 +1,3 @@
-
 <!-- Formulario reutilizavel para executar acoes -->
 
 {% macro acao(nome, argumentos, texto, destino=cena) %}
@@ -11,11 +10,9 @@
     <input type="hidden" name="cena" value="{{ destino }}">
 
     {% for argumento in argumentos %}
-
         <input type="hidden"
                name="argumentos"
                value="{{ argumento }}">
-
     {% endfor %}
 
     <button type="submit" class="acao-textual">
@@ -91,6 +88,20 @@
                 </div>
 
 
+            <!-- LEITURA DE DOCUMENTOS -->
+
+            {% elif documento %}
+
+                {% include "documento.html" %}
+
+
+            <!-- DIARIO DE BORDO -->
+
+            {% elif diario %}
+
+                {% include "diario.html" %}
+
+
             <!-- CENA DE INVESTIGACAO -->
 
             {% elif ponto %}
@@ -123,7 +134,10 @@
                         <div class="escolhas">
 
                             <a class="acao-textual"
-                               href="{{ url_for('jogar', cena='ishaan') }}">
+                               href="{{ url_for(
+                                   'jogar',
+                                   cena='ishaan'
+                               ) }}">
 
                                 Continuar conversando
 
@@ -146,9 +160,11 @@
                             {% for chave, dados in perguntas.items() %}
 
                                 <a class="acao-textual"
-                                   href="{{ url_for('jogar',
-                                      cena='ishaan',
-                                      pergunta=chave) }}">
+                                   href="{{ url_for(
+                                       'jogar',
+                                       cena='ishaan',
+                                       pergunta=chave
+                                   ) }}">
 
                                     {{ dados.pergunta }}
 
@@ -209,7 +225,9 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
                                         {{ itens[id].nome }}
                                     </strong>
 
-                                    <p>{{ itens[id].descricao }}</p>
+                                    <p>
+                                        {{ itens[id].descricao }}
+                                    </p>
 
                                     {{ acao(
                                         "coletar",
@@ -232,10 +250,47 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
                     {% endif %}
 
 
+                    <!-- DOCUMENTOS DO PONTO DE INTERESSE -->
+
+                    {% if cena != "quadro" %}
+
+                        <div class="escolhas">
+
+                            {% for id in ponto.get("documentos", []) %}
+
+                                {% if id in estado.documentos_lidos %}
+
+                                    <a class="acao-textual"
+                                       href="{{ url_for(
+                                           'jogar',
+                                           cena=cena,
+                                           documento=id
+                                       ) }}">
+
+                                        Reler: {{ documentos[id].titulo }}
+
+                                    </a>
+
+                                {% elif id in estado.documentos_disponiveis %}
+
+                                    {{ acao(
+                                        "ler",
+                                        [id],
+                                        "Ler: " + documentos[id].titulo
+                                    ) }}
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
                     <!-- ACOES ESPECIFICAS DA CENA -->
 
                     <div class="escolhas">
-
 
                         <!-- CAMARA CRIOGENICA -->
 
@@ -305,107 +360,83 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
 
                         <!-- QUADRO DE DISTRIBUICAO -->
 
-                       
-<!-- QUADRO DE DISTRIBUICAO -->
+                        {% if cena == "quadro" %}
 
-{% if cena == "quadro" %}
+                            {% if 9 in estado.documentos_lidos %}
 
+                                <div class="registro-encontrado">
 
-    <!-- INSTRUCOES DE MANUTENCAO -->
+                                    <span class="registro-origem">
+                                        {{ documentos[9].autor }}
+                                    </span>
 
-    {% if 9 in estado.documentos_lidos %}
+                                    <h3>{{ documentos[9].titulo }}</h3>
 
-        <div class="registro-encontrado">
+                                    <p>{{ documentos[9].texto }}</p>
 
-            <span class="registro-origem">
-                {{ documentos[9].autor }}
-            </span>
+                                    <small>
+                                        Registro adicionado ao diário de bordo.
+                                    </small>
 
-            <h3>{{ documentos[9].titulo }}</h3>
+                                </div>
 
-            <p>{{ documentos[9].texto }}</p>
+                            {% elif 9 in estado.documentos_disponiveis %}
 
-            <small>
-                Registro adicionado ao diário de bordo.
-            </small>
+                                {{ acao(
+                                    "ler",
+                                    [9],
+                                    "Ler instruções de manutenção"
+                                ) }}
 
-        </div>
-
-    {% elif 9 in estado.documentos_disponiveis %}
-
-        {{ acao(
-            "ler",
-            [9],
-            "Ler instruções de manutenção"
-        ) }}
-
-    {% endif %}
+                            {% endif %}
 
 
-    <!-- ENERGIA RESTAURADA -->
+                            {% if 2 in estado.puzzles_concluidos %}
 
-    {% if 2 in estado.puzzles_concluidos %}
-
-        <article class="texto-narrativo">O ruído dos ventiladores se espalha pela nave.
+                                <article class="texto-narrativo">O ruído dos ventiladores se espalha pela nave.
 
 As luzes deixam de oscilar. Em algum lugar, além das paredes da engenharia, mecanismos começam a se movimentar.
 
 Pela primeira vez desde que acordou, você percebe a Orpheus funcionando ao seu redor.</article>
 
-        <div class="fala-ishaan">
+                                <div class="fala-ishaan">
 
-            <span>Ishaan</span>
+                                    <span>Ishaan</span>
 
-            <p>
-                — Samir dizia que toda máquina precisava
-                de alguém disposto a escutá-la.
-                Nunca soube se falava das máquinas
-                ou de mim.
-            </p>
+                                    <p>
+                                        — Samir dizia que toda máquina precisava
+                                        de alguém disposto a escutá-la.
+                                        Nunca soube se falava das máquinas
+                                        ou de mim.
+                                    </p>
 
-        </div>
+                                </div>
 
-        <p class="sistema-operacional">
+                                <p class="sistema-operacional">
+                                    Distribuição de energia restaurada.
+                                </p>
 
-            Distribuição de energia restaurada.
+                            {% elif 2 in estado.inventario %}
 
-        </p>
+                                {{ acao(
+                                    "usar",
+                                    [2],
+                                    "Instalar fusível reserva"
+                                ) }}
 
+                            {% elif 2 in estado.puzzles_disponiveis %}
 
-    <!-- FUSIVEL NO INVENTARIO -->
+                                {% set puzzle_id = 2 %}
 
-    {% elif 2 in estado.inventario %}
+                                {% include "sequencia.html" %}
 
-        {{ acao(
-            "usar",
-            [2],
-            "Instalar fusível reserva"
-        ) }}
+                            {% else %}
 
+                                <p class="texto-secundario">
+                                    Falta um componente no circuito.
+                                </p>
 
-    <!-- PAINEL DISPONIVEL -->
-
-    {% elif 2 in estado.puzzles_disponiveis %}
-
-        {% set puzzle_id = 2 %}
-
-        {% include "sequencia.html" %}
-
-
-    <!-- FUSIVEL AUSENTE -->
-
-    {% else %}
-
-        <p class="texto-secundario">
-
-            Falta um componente no circuito.
-
-        </p>
-
-    {% endif %}
-
-{% endif %}
-
+                            {% endif %}
 
                         {% endif %}
 
@@ -504,7 +535,10 @@ A porta de saída está aberta.
                                 {% else %}
 
                                     <a class="acao-textual"
-                                       href="{{ url_for('jogar', cena=chave) }}">
+                                       href="{{ url_for(
+                                           'jogar',
+                                           cena=chave
+                                       ) }}">
 
                                         {{ dados.titulo }}
 
@@ -533,9 +567,13 @@ A porta de saída está aberta.
 
                             <div class="objeto-encontrado">
 
-                                <strong>{{ itens[id].nome }}</strong>
+                                <strong>
+                                    {{ itens[id].nome }}
+                                </strong>
 
-                                <p>{{ itens[id].descricao }}</p>
+                                <p>
+                                    {{ itens[id].descricao }}
+                                </p>
 
                                 {{ acao(
                                     "coletar",
@@ -649,15 +687,19 @@ A porta de saída está aberta.
 
                             <div class="acoes-item">
 
-
                                 <!-- USAR CHAVE -->
 
                                 {% if estado.sala == 1
                                       and id == 1
                                       and 1 not in estado.puzzles_concluidos %}
 
-                                    <a href="{{ url_for('jogar', cena='porta') }}">
+                                    <a href="{{ url_for(
+                                        'jogar',
+                                        cena='porta'
+                                    ) }}">
+
                                         Usar
+
                                     </a>
 
 
@@ -665,8 +707,13 @@ A porta de saída está aberta.
 
                                 {% elif estado.sala == 4 and id == 2 %}
 
-                                    <a href="{{ url_for('jogar', cena='quadro') }}">
+                                    <a href="{{ url_for(
+                                        'jogar',
+                                        cena='quadro'
+                                    ) }}">
+
                                         Usar
+
                                     </a>
 
                                 {% endif %}
@@ -704,13 +751,36 @@ A porta de saída está aberta.
 
             <!-- DIARIO DE BORDO -->
 
-            <div class="informacao-lateral">
+            {% if not estado.evento and not estado.final %}
 
-                <span>Diário de bordo</span>
+                <a class="informacao-lateral link-lateral"
+                   href="{{ url_for(
+                       'jogar',
+                       diario=1,
+                       cena=cena
+                   ) }}">
 
-                <strong>{{ estado.documentos_lidos | length }}</strong>
+                    <span>Diário de bordo ›</span>
 
-            </div>
+                    <strong>
+                        {{ estado.documentos_lidos | length }}
+                    </strong>
+
+                </a>
+
+            {% else %}
+
+                <div class="informacao-lateral">
+
+                    <span>Diário de bordo</span>
+
+                    <strong>
+                        {{ estado.documentos_lidos | length }}
+                    </strong>
+
+                </div>
+
+            {% endif %}
 
         </aside>
 

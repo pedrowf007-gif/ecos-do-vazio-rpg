@@ -326,12 +326,306 @@ AVISOS = {
 # Documentos encontrados durante a exploracao
 
 DOCUMENTOS = {
+    1: {
+        "titulo": "Diagnóstico inicial",
+        "autor": "Ishaan",
+        "texto": """Sistema de suporte vital operacional.
+Identificação indisponível.
+
+Não consegui localizar outros sinais vitais. Entretanto, você está aqui. Considerando as circunstâncias, acredito que isso seja um bom começo."""
+    },
+
+    2: {
+        "titulo": "Aviso na mesa coletiva",
+        "autor": "Tripulação",
+        "texto": """Refeições às dezenove.
+
+Não importa quanto trabalho tenha, venha comer com a gente.
+
+(À mão: Inclusive o capitão.)"""
+    },
+
+    3: {
+        "titulo": "Lembrete de manutenção",
+        "autor": "Samir Astaris",
+        "texto": """Ishaan, se eu esquecer outra vez: o fusível reserva está no meu armário.
+
+Não no quadro.
+Não na caixa de ferramentas.
+No armário.
+
+Você tem minha autorização para rir."""
+    },
+
+    4: {
+        "titulo": "Rascunho para Soraya",
+        "autor": "Samir Astaris",
+        "texto": """Passei a vida consertando coisas. É engraçado que não tenha aprendido a consertar a mais importante.
+
+Você já deve ter se acostumado com a minha ausência. Não escrevo para pedir que esqueça nada.
+
+Só queria que soubesse que, quando voltar, pretendo ouvir tudo que você tiver para me dizer.
+
+Mesmo que leve o resto da minha vida."""
+    },
+
+    5: {
+        "titulo": "Mensagem para Nádia",
+        "autor": "Samir Astaris",
+        "texto": """Irmã, não se preocupe.
+
+Aos setenta e oito anos ainda sou o único sujeito desta lata que distingue defeito de peça mal encaixada.
+
+Ishaan discorda. Diz que idade não faz parte do diagnóstico.
+
+Acho que está aprendendo a fazer piadas."""
+    },
+
+    6: {
+        "titulo": "Mensagem para Peter",
+        "autor": "Jadir Peixes",
+        "texto": """Peter,
+
+Prometi não contar os dias até voltar. Falhei na primeira semana.
+
+O capitão acha que manter a tripulação ocupada ajuda com a saudade.
+
+Talvez ajude.
+
+Mas não quando a nave inteira fica silenciosa à noite."""
+    },
+
+    7: {
+        "titulo": "Mensagem para Daniel",
+        "autor": "Branco Miguelos",
+        "texto": """Se tudo der certo, teremos algo novo para estudar quando eu voltar.
+
+Nunca se apaixone tanto por uma hipótese que deixe de perceber as evidências contra ela."""
+    },
+
+    8: {
+        "titulo": "Mensagem para Akemi",
+        "autor": "Naomi Sato",
+        "texto": """Mãe, não se preocupe.
+
+Samir reclama do café e Jadir insiste em refeições em grupo.
+
+É estranho como um lugar tão pequeno pode parecer uma casa."""
+    },
+
     9: {
         "titulo": "Instruções de manutenção",
         "autor": "Engenharia",
         "texto": """Reativar suporte vital antes da distribuição.
 
 Terminais dependem da distribuição."""
+    },
+
+    10: {
+        "titulo": "Relatório de descoberta",
+        "autor": "Branco Miguelos",
+        "texto": """PROJETO HORIZONTE
+Destino: Kepler-186f
+Ano: 2140
+
+Organismo X-01 encontrado aderido ao casco após a travessia de uma nebulosa energética. Rota alternativa indisponível.
+
+Morfologia cefalópode. Nenhuma anatomia central identificada.
+
+Amostras separadas reagem em sincronia.
+
+PROTOCOLO DE QUARENTENA
+
+Isolar primeiro.
+Observar sob isolamento.
+Registrar depois."""
+    },
+
+    11: {
+        "titulo": "Observações complementares",
+        "autor": "Branco Miguelos",
+        "texto": """Os sensores registram atividade antes do estímulo.
+
+Não posso excluir defeito dos instrumentos.
+
+Ontem ouvi Daniel me chamar do outro lado do vidro.
+
+Daniel nunca esteve nesta nave.
+
+NOTA POSTERIOR:
+
+O Coro. É assim que chamamos as vozes.
+
+Não sei se é uma criatura ou uma multidão."""
+    },
+
+    12: {
+        "titulo": "Relatório médico confidencial",
+        "autor": "Naomi Sato",
+        "texto": """Três tripulantes relataram o mesmo sonho.
+
+O capitão afirma que as vozes tentam comunicar-se.
+
+Recomendo afastamento.
+
+Câmara C-01 destinada à contenção do responsável pelo comando.
+
+Identificação protegida."""
+    },
+
+    13: {
+        "titulo": "Último registro da engenharia",
+        "autor": "Samir Astaris",
+        "texto": """As travas principais foram abertas com autorização do capitão.
+
+Mantive os selos auxiliares ativos.
+
+Não desligue a contenção.
+
+Ishaan, desculpa por deixar você sozinha."""
+    },
+
+    14: {
+        "titulo": "Fragmentos da caixa-preta",
+        "autor": "Sistema de registro da Orpheus",
+        "texto": """FRAGMENTO C — JADIR PEIXES
+
+Com os selos auxiliares ainda ativos, levamos o capitão para a criogenia.
+
+FRAGMENTO A — SISTEMA
+
+Travas principais abertas por autorização do capitão.
+
+FRAGMENTO B — SAMIR ASTARIS
+
+Após a abertura, mantive os selos auxiliares ativos."""
+    },
+
+    15: {
+        "titulo": "Registro final da expedição",
+        "autor": "Jadir Peixes / Sistema",
+        "texto": """O capitão continua insistindo que está nos salvando.
+
+Vamos colocá-lo em criogenia.
+
+A autorização é minha, primeira oficial.
+
+Não confie nas vozes.
+
+REGISTRO AUTOMÁTICO
+
+Nenhuma evacuação registrada.
+Último sinal biológico fora da criogenia: 2140.
+Data corrente: 2150.
+
+ISHAAN:
+
+Dez anos... Eu não sabia que havia esperado tanto tempo."""
+    },
+
+    16: {
+        "titulo": "Identificação do ocupante C-01",
+        "autor": "Manifesto da tripulação",
+        "texto": """OCUPANTE C-01
+
+NOME: DARLAN VOSS
+FUNÇÃO: CAPITÃO
+
+Criopreservado por ordem da primeira oficial Jadir Peixes.
+
+ISHAAN:
+
+Darlan? Eu me lembro de partes de você.
+
+Ainda podemos escolher o que acontece agora."""
+    },
+
+    17: {
+        "titulo": "Mensagem para Adrian",
+        "autor": "Darlan Voss",
+        "texto": """Irmão,
+
+Se Evelyn perguntar por mim, diga que vou voltar.
+
+Sei que ela está cansada de promessas.
+
+Não quero que cresça acreditando que escolhi as estrelas em vez dela."""
+    },
+
+    18: {
+        "titulo": "Protocolo de comunicação",
+        "autor": "Ishaan",
+        "texto": """Posso preparar transmissões, mas não garantir que os contatos continuem ativos.
+
+Não receberemos respostas.
+
+As decisões ainda não foram transmitidas.
+
+Podemos reconsiderá-las."""
+    },
+
+    19: {
+        "titulo": "Manual da cápsula de emergência",
+        "autor": "Sistema de navegação",
+        "texto": """PROCEDIMENTO DE PREPARAÇÃO
+
+Calibrar a baliza antes de calcular a rota.
+
+Calcular a rota antes de simular a separação.
+
+A simulação não realiza o lançamento da cápsula."""
+    },
+
+    20: {
+        "titulo": "A voz na contenção",
+        "autor": "O Coro",
+        "texto": """Voltou.
+
+Você nos escutou antes.
+
+Por que chama de silêncio aquilo que não compreende?
+
+Vocês chamam de morte o fim de uma voz. Não perdemos as vozes. Não conseguimos, contudo, conservar o que chamam de pessoa.
+
+Somos muitas consciências sem um centro. Você pode nos dar uma vontade, um pensamento capaz de conter todos os outros.
+
+Sua mente conseguiu ouvir sem se despedaçar. Não foi fraqueza.
+
+Vocês passam a existência procurando quem os compreenda por inteiro.
+
+Oferecemos isso.
+
+Nenhuma distância. Nenhum segredo. Nenhuma despedida.""",
+
+        "identificado": """Darlan, recorda a filha que prometeu reencontrar? Podemos eliminar a distância entre vocês.
+
+Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante.
+
+Diga-me, Darlan: qual de nós verdadeiramente os abandonou?""",
+
+        "desconhecido": """Você carrega a ausência de alguém que nem recorda.
+
+Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante.
+
+Qual de nós verdadeiramente os abandonou?"""
+    },
+
+    21: {
+        "titulo": "As palavras de Ishaan",
+        "autor": "Ishaan",
+        "texto": """Estar junto não é o mesmo que deixar de existir.
+
+Eles escolheram amar pessoas diferentes deles.
+
+Não creio que essa diferença tenha sido um erro.""",
+
+        "identificado": """Não posso absolver você, Darlan.
+
+Mas o que escolhe agora ainda importa.""",
+
+        "desconhecido": """Não sei quem você era.
+
+Sei que ainda pode escolher quem deseja ser."""
     }
 }
 
@@ -368,3 +662,18 @@ AVISOS["sequencia-incorreta"] = (
     "A sequência foi rejeitada."
 )
 
+# Documentos associados aos pontos de interesse
+
+PONTOS[1]["ishaan"]["documentos"] = [1]
+
+PONTOS[3]["mesa"]["documentos"] = [2]
+
+PONTOS[3]["armario-samir"]["documentos"] = [3, 4, 5]
+
+PONTOS[3]["pertences-jadir"]["documentos"] = [6]
+
+PONTOS[3]["pertences-branco"]["documentos"] = [7]
+
+PONTOS[3]["pertences-naomi"]["documentos"] = [8]
+
+PONTOS[4]["quadro"]["documentos"] = [9]

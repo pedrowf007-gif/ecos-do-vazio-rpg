@@ -1,0 +1,67 @@
+{% set registro = documentos[documento] %}
+
+<p class="caminho-cena">
+    Arquivos recuperados /
+    Registro {{ "%02d" | format(documento) }}
+</p>
+
+<h2>{{ registro.titulo }}</h2>
+
+<div class="cabecalho-documento">
+
+    <span>ORIGEM</span>
+
+    <strong>{{ registro.autor }}</strong>
+
+</div>
+
+<article class="texto-documento">{{ registro.texto | trim }}</article>
+
+
+<!-- Trechos que dependem da identidade descoberta -->
+
+{% if registro.get("identificado") %}
+
+    {% if 6 in estado.puzzles_concluidos %}
+
+        <article class="texto-documento">{{ registro.identificado | trim }}</article>
+
+    {% else %}
+
+        <article class="texto-documento">{{ registro.desconhecido | trim }}</article>
+
+    {% endif %}
+
+{% endif %}
+
+
+<p class="registro-salvo">
+    Registro armazenado no diário de bordo.
+</p>
+
+
+<div class="retorno-cena">
+
+    {% if diario %}
+
+        <a href="{{ url_for(
+            'jogar',
+            diario=1,
+            cena=cena
+        ) }}">
+
+            ← Retornar ao diário de bordo
+
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('jogar', cena=cena) }}">
+
+            ← Retornar à investigação
+
+        </a>
+
+    {% endif %}
+
+</div>

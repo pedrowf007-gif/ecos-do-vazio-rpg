@@ -989,3 +989,127 @@ footer {
         padding: 16px;
     }
 }
+
+/* ========================================
+   DIARIO DE BORDO
+   ======================================== */
+
+.link-lateral {
+    color: var(--secundario);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.link-lateral:hover {
+    color: var(--verde);
+    border-top-color: var(--verde);
+}
+
+.lista-documentos {
+    margin-top: 30px;
+}
+
+.documento-diario {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+    padding: 20px 12px;
+
+    border-bottom: 1px solid var(--borda);
+
+    color: var(--texto);
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.documento-diario:hover {
+    background: #142024;
+    border-bottom-color: var(--verde);
+}
+
+.codigo-documento {
+    color: var(--verde);
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.documento-diario strong {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.documento-diario small {
+    color: var(--secundario);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   LEITURA DE DOCUMENTOS
+   ======================================== */
+
+.cabecalho-documento {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+.cabecalho-documento span {
+    color: var(--secundario);
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.cabecalho-documento strong {
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.texto-documento {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: #d3d6d6;
+
+    white-space: pre-line;
+    overflow-wrap: break-word;
+
+    margin-bottom: 25px;
+}
+
+.registro-salvo {
+    color: var(--verde);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    padding-top: 15px;
+    margin-top: 30px;
+
+    border-top: 1px solid var(--borda);
+}
+
+@media (max-width: 600px) {
+
+    .texto-documento {
+        font-size: 16px;
+    }
+
+    .documento-diario {
+        padding: 16px 8px;
+    }
+}

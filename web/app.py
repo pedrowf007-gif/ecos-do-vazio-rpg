@@ -10,9 +10,7 @@ from narrativa import DOCUMENTOS, PUZZLES
 
 app = Flask(__name__)
 
-
 # Ponteiro da partida armazenada em C
-
 jogo = criar_partida()
 
 
@@ -42,18 +40,14 @@ ACOES = {
 # INTERFACE WEB
 # ========================================
 
-
-# Menu principal
-
 @app.get("/")
 def inicio():
     return render_template("index.html", estado=None)
 
 
-# Apresenta a sala ou ponto de interesse
-
 @app.get("/jogar")
 def jogar():
+
     estado_atual = obter_estado(jogo)
     sala = estado_atual["sala"]
 
@@ -84,6 +78,23 @@ def jogar():
             and id not in estado_atual["itens_largados"]
         ]
 
+    # Navegacao pelo diario de bordo
+
+    diario = request.args.get("diario") == "1"
+
+    documento = request.args.get(
+        "documento",
+        type=int
+    )
+
+    # Impede a leitura de documentos nao descobertos
+
+    if (
+        documento not in DOCUMENTOS
+        or documento not in estado_atual["documentos_lidos"]
+    ):
+        documento = None
+
     aviso = request.args.get("aviso", "")
 
     return render_template(
@@ -101,6 +112,8 @@ def jogar():
         encontrados=encontrados,
         documentos=DOCUMENTOS,
         puzzles=PUZZLES,
+        diario=diario,
+        documento=documento,
         aviso=AVISOS.get(aviso, ""),
         erro=aviso in (
             "erro",
@@ -114,6 +127,7 @@ def jogar():
 
 @app.post("/nova-partida")
 def nova_partida():
+
     reiniciar()
 
     return redirect(
@@ -133,8 +147,6 @@ def acao_pagina():
     estado_atual = obter_estado(jogo)
     pontos = PONTOS.get(estado_atual["sala"], {})
 
-    # Verifica se a cena pertence a sala atual
-
     if cena not in pontos:
         cena = ""
 
@@ -142,11 +154,7 @@ def acao_pagina():
 
     if nome not in ACOES:
         return redirect(
-            url_for(
-                "jogar",
-                cena=cena,
-                aviso="erro"
-            ),
+            url_for("jogar", cena=cena, aviso="erro"),
             code=303
         )
 
@@ -162,11 +170,7 @@ def acao_pagina():
 
     except ValueError:
         return redirect(
-            url_for(
-                "jogar",
-                cena=cena,
-                aviso="erro"
-            ),
+            url_for("jogar", cena=cena, aviso="erro"),
             code=303
         )
 
@@ -180,15 +184,11 @@ def acao_pagina():
         )
     ):
         return redirect(
-            url_for(
-                "jogar",
-                cena=cena,
-                aviso="erro"
-            ),
+            url_for("jogar", cena=cena, aviso="erro"),
             code=303
         )
 
-    # Objetos originais precisam ser encontrados
+    # Objetos precisam ser encontrados
     # nos pontos de interesse correspondentes
 
     if nome == "coletar":
@@ -204,11 +204,27 @@ def acao_pagina():
             and id not in estado_atual["itens_largados"]
         ):
             return redirect(
-                url_for(
-                    "jogar",
-                    cena=cena,
-                    aviso="erro"
-                ),
+                url_for("jogar", cena=cena, aviso="erro"),
+                code=303
+            )
+
+    # Documentos precisam ser descobertos
+    # nos pontos de interesse correspondentes
+
+    if nome == "ler":
+
+        id = argumentos[0]
+
+        documentos_ponto = pontos.get(
+            cena, {}
+        ).get("documentos", [])
+
+        if (
+            id not in documentos_ponto
+            and id not in estado_atual["documentos_lidos"]
+        ):
+            return redirect(
+                url_for("jogar", cena=cena, aviso="erro"),
                 code=303
             )
 
@@ -222,6 +238,20 @@ def acao_pagina():
 
         if nome in ("mover", "continuar"):
             cena = ""
+
+        # Abre a pagina do documento encontrado.
+        # D01 e D09 permanecem em suas cenas originais.
+
+        if nome == "ler" and argumentos[0] not in (1, 9):
+
+            return redirect(
+                url_for(
+                    "jogar",
+                    cena=cena,
+                    documento=argumentos[0]
+                ),
+                code=303
+            )
 
         return redirect(
             url_for(
@@ -256,22 +286,14 @@ def acao_pagina():
             and argumentos[0] in estado_atual["itens_sala"]
         ):
             return redirect(
-                url_for(
-                    "jogar",
-                    cena=cena,
-                    aviso="cheio"
-                ),
+                url_for("jogar", cena=cena, aviso="cheio"),
                 code=303
             )
 
     # Acao nao permitida pelo motor
 
     return redirect(
-        url_for(
-            "jogar",
-            cena=cena,
-            aviso="erro"
-        ),
+        url_for("jogar", cena=cena, aviso="erro"),
         code=303
     )
 
@@ -280,13 +302,10 @@ def acao_pagina():
 # ROTAS DE INTEGRACAO E TESTES
 # ========================================
 
-
 @app.get("/estado")
 def estado():
     return jsonify(obter_estado(jogo))
 
-
-# Recebe uma acao no formato JSON
 
 @app.post("/acao")
 def acao():
@@ -307,8 +326,6 @@ def acao():
         ), 400
 
     funcao, quantidade = ACOES[nome]
-
-    # Valida os argumentos antes de acessar o C
 
     if (
         not isinstance(argumentos, list)
@@ -332,8 +349,6 @@ def acao():
     ), 200 if resultado else 409
 
 
-# Reinicia a partida
-
 @app.post("/reiniciar")
 def reiniciar():
 
@@ -355,9 +370,6 @@ def reiniciar():
 # GERENCIAMENTO DO SERVIDOR
 # ========================================
 
-
-# Libera a memoria ao encerrar o servidor
-
 @atexit.register
 def encerrar():
 
@@ -367,8 +379,6 @@ def encerrar():
         lib.liberar_jogo(jogo)
         jogo = None
 
-
-# Inicializa o servidor Flask
 
 if __name__ == "__main__":
 
