@@ -677,3 +677,331 @@ PONTOS[3]["pertences-branco"]["documentos"] = [7]
 PONTOS[3]["pertences-naomi"]["documentos"] = [8]
 
 PONTOS[4]["quadro"]["documentos"] = [9]
+
+# ========================================
+# PONTOS DE INTERESSE DO SETOR INFERIOR
+# ========================================
+
+PONTOS.update({
+
+    # CORREDOR INFERIOR
+
+    5: {
+        "marcas": {
+            "titulo": "Marcas nas paredes",
+            "texto": """Você aproxima a mão de uma das deformações.
+
+Não parecem marcas de impacto. O metal foi deslocado sem apresentar qualquer sinal de ruptura.
+
+É como se, durante algum instante, aquela parede tivesse deixado de ser sólida."""
+        },
+
+        "sinalizacao": {
+            "titulo": "Sinalização de emergência",
+            "texto": """Uma faixa luminosa indica o caminho até o centro de comando.
+
+Sob ela, uma inscrição permanece parcialmente legível:
+
+EM CASO DE EMERGÊNCIA, AGUARDE INSTRUÇÕES DO RESPONSÁVEL PELA EXPEDIÇÃO.
+
+Não há ninguém esperando."""
+        }
+    },
+
+
+    # CENTRO DE COMANDO
+
+    6: {
+        "cadeira": {
+            "titulo": "Cadeira do capitão",
+            "texto": """A cadeira está voltada para a imensidão do espaço.
+
+Você apoia a mão sobre um dos braços do assento.
+
+Durante um instante, sente uma estranha familiaridade com aquele lugar.
+
+A sensação desaparece antes que consiga compreendê-la."""
+        },
+
+        "janela": {
+            "titulo": "Janela panorâmica",
+            "texto": """As estrelas ocupam quase toda a extensão da janela.
+
+A Orpheus parece imóvel diante delas.
+
+Você não consegue distinguir se a nave está realmente parada ou se simplesmente não existe nada próximo o suficiente para servir de referência."""
+        },
+
+        "acesso-laboratorio": {
+            "titulo": "Controle de acesso ao laboratório",
+            "texto": """Um pequeno terminal controla a passagem para o setor científico.
+
+O sistema solicita uma credencial de identificação.
+
+ACESSO RESTRITO À EQUIPE AUTORIZADA."""
+        },
+
+        "caixa-preta": {
+            "titulo": "Terminal da caixa-preta",
+            "texto": """O terminal possui um leitor de armazenamento conectado ao sistema central.
+
+Diversos registros da expedição estão corrompidos.
+
+Talvez uma cópia dos dados científicos permita reconstruir os acontecimentos que antecederam a falha da nave.""",
+
+            "documentos": [14, 15]
+        },
+
+        "compartimento": {
+            "titulo": "Compartimento de equipamentos",
+            "texto": """Um compartimento de segurança está instalado sob os terminais de navegação.
+
+Seu mecanismo está conectado ao sistema de recuperação da caixa-preta.
+
+O visor apresenta o estado dos equipamentos de emergência.""",
+
+            "itens": [7]
+        },
+
+        "manifesto": {
+            "titulo": "Manifesto da tripulação",
+            "texto": """O sistema de identificação da tripulação foi parcialmente danificado.
+
+Os registros pessoais permanecem protegidos.
+
+Para recuperar a identidade de um ocupante, o terminal exige a identificação de sua câmara criogênica e a função que exercia a bordo.""",
+
+            "documentos": [16, 17]
+        },
+
+        "comunicacoes": {
+            "titulo": "Terminal de comunicações",
+            "texto": """Uma lista incompleta de contatos está armazenada no terminal.
+
+As antenas respondem aos comandos de Ishaan, embora não seja possível estabelecer uma comunicação direta.
+
+Ainda existe a possibilidade de preparar transmissões.""",
+
+            "documentos": [18]
+        },
+
+        "acesso-contencao": {
+            "titulo": "Controle de acesso à contenção",
+            "texto": """O terminal está separado dos demais sistemas.
+
+Uma advertência ocupa quase toda a extensão do visor:
+
+ACESSO RESTRITO.
+SELOS AUXILIARES ATIVOS.
+
+O sistema exige autorização antes de liberar a passagem."""
+        }
+    },
+
+
+    # LABORATORIO
+
+    7: {
+        "estacao-pesquisa": {
+            "titulo": "Estação de pesquisa",
+            "texto": """Fotografias de estruturas microscópicas permanecem abertas em um dos monitores.
+
+Algumas apresentam padrões semelhantes aos de organismos terrestres. Outras não parecem corresponder a nenhuma estrutura biológica conhecida.
+
+Branco deixou seus últimos relatórios armazenados aqui.""",
+
+            "documentos": [10, 11]
+        },
+
+        "estacao-medica": {
+            "titulo": "Estação médica",
+            "texto": """Instrumentos de diagnóstico repousam sobre uma superfície esterilizada.
+
+Uma cadeira foi abandonada diante do terminal.
+
+Entre os arquivos disponíveis, você encontra registros de avaliações psicológicas realizadas durante a expedição.""",
+
+            "documentos": [12]
+        },
+
+        "observacao": {
+            "titulo": "Câmara de observação",
+            "texto": """O vidro que separa a câmara do laboratório está coberto por uma película escura.
+
+Pequenos recipientes de coleta foram abandonados em seu interior.
+
+A câmara parece vazia.
+
+Você demora alguns segundos para perceber que estava esperando encontrar alguma coisa ali."""
+        },
+
+        "quarentena": {
+            "titulo": "Terminal de quarentena",
+            "texto": """Os dados científicos estão protegidos por um protocolo de segurança.
+
+O sistema exige que os procedimentos de isolamento sejam executados antes de permitir a recuperação dos registros.
+
+Uma pequena unidade de armazenamento está conectada ao terminal.""",
+
+            "itens": [5],
+
+            "documentos": [13]
+        }
+    },
+
+
+    # CAPSULA DE FUGA
+
+    8: {
+        "assento": {
+            "titulo": "Assento de emergência",
+            "texto": """O assento parece desconfortável.
+
+Você examina as correias e percebe que foram projetadas para manter uma única pessoa imóvel durante o lançamento.
+
+Uma única pessoa.
+
+A cápsula nunca foi projetada para salvar toda a tripulação."""
+        },
+
+        "janela-capsula": {
+            "titulo": "Janela da cápsula",
+            "texto": """Através do pequeno vidro, você consegue observar parte do casco da Orpheus.
+
+Do lado de fora, a nave parece silenciosa e perfeitamente intacta.
+
+É difícil acreditar que algo terrível tenha acontecido dentro dela."""
+        },
+
+        "painel-capsula": {
+            "titulo": "Painel de manutenção",
+            "texto": """Uma tampa metálica protege os circuitos responsáveis pelo lançamento.
+
+O mecanismo possui um encaixe triangular.
+
+Do outro lado, dois componentes precisam ser conectados para que o sistema volte a funcionar."""
+        },
+
+        "navegacao": {
+            "titulo": "Computador de navegação",
+            "texto": """O computador permanece em modo de emergência.
+
+Sua função é calcular uma trajetória segura para a cápsula e testar os mecanismos de separação.
+
+Um manual de operação está armazenado na memória auxiliar.""",
+
+            "documentos": [19]
+        }
+    },
+
+
+    # CONTENCAO
+
+    9: {
+        "camara-contencao": {
+            "titulo": "Câmara de contenção",
+            "texto": """Você se aproxima do vidro.
+
+A criatura possui uma forma vagamente familiar. Pequenos apêndices se movimentam no interior da câmara.
+
+Entretanto, sua sombra não acompanha seus movimentos.
+
+Por um instante, você tem a impressão de que algo do outro lado reconheceu sua presença."""
+        },
+
+        "selos": {
+            "titulo": "Selos auxiliares",
+            "texto": """Os mecanismos de contenção continuam operacionais.
+
+Diversos componentes foram improvisados para compensar as falhas nos sistemas principais.
+
+Alguém dedicou seus últimos momentos a garantir que aquela coisa permanecesse aqui."""
+        },
+
+        "coro": {
+            "titulo": "Escutar a voz",
+            "texto": """Você ouve algo.
+
+Não através dos alto-falantes.
+
+Não através do vidro.
+
+A voz parece surgir em um lugar que não deveria ser acessível a mais ninguém.""",
+
+            "documentos": [20]
+        },
+
+        "ishaan-contencao": {
+            "titulo": "Conversar com Ishaan",
+            "texto": """Uma pequena luz verde permanece acesa no terminal de emergência.
+
+Mesmo aqui, diante daquela coisa, Ishaan ainda está presente.
+
+— Estou aqui. Não precisa escutá-la sozinho.""",
+
+            "documentos": [21]
+        }
+    }
+})
+
+
+# ========================================
+# DEMAIS PUZZLES DE SEQUENCIA
+# ========================================
+
+PUZZLES.update({
+
+    3: {
+        "titulo": "Protocolo de quarentena",
+
+        "instrucao": (
+            "Organize os procedimentos de "
+            "segurança científica."
+        ),
+
+        "opcoes": [
+            (2, "Observar a amostra"),
+            (3, "Registrar os resultados"),
+            (1, "Isolar a amostra")
+        ],
+
+        "botao": "Executar protocolo"
+    },
+
+
+    4: {
+        "titulo": "Reconstrução da caixa-preta",
+
+        "instrucao": (
+            "Organize os fragmentos na ordem "
+            "em que os acontecimentos ocorreram."
+        ),
+
+        "opcoes": [
+            (3, "Fragmento C"),
+            (1, "Fragmento A"),
+            (2, "Fragmento B")
+        ],
+
+        "botao": "Reconstruir registro"
+    },
+
+
+    5: {
+        "titulo": "Preparação da cápsula",
+
+        "instrucao": (
+            "Determine a ordem correta dos "
+            "procedimentos de emergência."
+        ),
+
+        "opcoes": [
+            (3, "Simular separação"),
+            (2, "Calcular rota"),
+            (1, "Calibrar baliza")
+        ],
+
+        "botao": "Executar preparação"
+    }
+
+})

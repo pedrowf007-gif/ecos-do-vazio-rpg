@@ -10,9 +10,11 @@
     <input type="hidden" name="cena" value="{{ destino }}">
 
     {% for argumento in argumentos %}
+
         <input type="hidden"
                name="argumentos"
                value="{{ argumento }}">
+
     {% endfor %}
 
     <button type="submit" class="acao-textual">
@@ -36,11 +38,17 @@
         </span>
 
         <span>
+
             {% if estado.ano %}
+
                 Ano {{ estado.ano }}
+
             {% else %}
+
                 Data desconhecida
+
             {% endif %}
+
         </span>
 
     </div>
@@ -56,7 +64,9 @@
 
                 <p class="notificacao {% if erro %}falha{% endif %}"
                    role="status">
+
                     {{ aviso }}
+
                 </p>
 
             {% endif %}
@@ -83,7 +93,12 @@
 
                 <div class="escolhas">
 
-                    {{ acao("continuar", [], "Continuar", "") }}
+                    {{ acao(
+                        "continuar",
+                        [],
+                        "Continuar",
+                        ""
+                    ) }}
 
                 </div>
 
@@ -120,7 +135,9 @@
                     {% if pergunta %}
 
                         <p class="pergunta-jogador">
+
                             — {{ pergunta.pergunta }}
+
                         </p>
 
                         <div class="fala-ishaan">
@@ -244,7 +261,9 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
                     {% elif ponto.get("itens") %}
 
                         <p class="texto-secundario">
+
                             Não há mais nenhum objeto útil aqui.
+
                         </p>
 
                     {% endif %}
@@ -292,6 +311,12 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
 
                     <div class="escolhas">
 
+
+                        <!-- ACOES DOS SETORES INFERIORES -->
+
+                        {% include "acoes_setor.html" %}
+
+
                         <!-- CAMARA CRIOGENICA -->
 
                         {% if cena == "camara" %}
@@ -306,12 +331,26 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
 
                                     <strong>C-01</strong>
 
-                                    <small>Nome indisponível</small>
+                                    {% if 6 in estado.puzzles_concluidos %}
+
+                                        <small>
+                                            Darlan Voss — Capitão
+                                        </small>
+
+                                    {% else %}
+
+                                        <small>
+                                            Nome indisponível
+                                        </small>
+
+                                    {% endif %}
 
                                 </div>
 
                                 <p class="texto-secundario">
+
                                     Você memoriza a identificação.
+
                                 </p>
 
                             {% else %}
@@ -350,7 +389,9 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
                             {% else %}
 
                                 <p class="texto-secundario">
+
                                     Você precisa de uma ferramenta adequada.
+
                                 </p>
 
                             {% endif %}
@@ -362,12 +403,17 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
 
                         {% if cena == "quadro" %}
 
+
+                            <!-- INSTRUCOES DE MANUTENCAO -->
+
                             {% if 9 in estado.documentos_lidos %}
 
                                 <div class="registro-encontrado">
 
                                     <span class="registro-origem">
+
                                         {{ documentos[9].autor }}
+
                                     </span>
 
                                     <h3>{{ documentos[9].titulo }}</h3>
@@ -375,7 +421,9 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
                                     <p>{{ documentos[9].texto }}</p>
 
                                     <small>
+
                                         Registro adicionado ao diário de bordo.
+
                                     </small>
 
                                 </div>
@@ -391,6 +439,8 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
                             {% endif %}
 
 
+                            <!-- ENERGIA RESTAURADA -->
+
                             {% if 2 in estado.puzzles_concluidos %}
 
                                 <article class="texto-narrativo">O ruído dos ventiladores se espalha pela nave.
@@ -404,17 +454,24 @@ Pela primeira vez desde que acordou, você percebe a Orpheus funcionando ao seu 
                                     <span>Ishaan</span>
 
                                     <p>
+
                                         — Samir dizia que toda máquina precisava
                                         de alguém disposto a escutá-la.
                                         Nunca soube se falava das máquinas
                                         ou de mim.
+
                                     </p>
 
                                 </div>
 
                                 <p class="sistema-operacional">
+
                                     Distribuição de energia restaurada.
+
                                 </p>
+
+
+                            <!-- FUSIVEL NO INVENTARIO -->
 
                             {% elif 2 in estado.inventario %}
 
@@ -424,16 +481,24 @@ Pela primeira vez desde que acordou, você percebe a Orpheus funcionando ao seu 
                                     "Instalar fusível reserva"
                                 ) }}
 
+
+                            <!-- PAINEL DISPONIVEL -->
+
                             {% elif 2 in estado.puzzles_disponiveis %}
 
                                 {% set puzzle_id = 2 %}
 
                                 {% include "sequencia.html" %}
 
+
+                            <!-- FUSIVEL AUSENTE -->
+
                             {% else %}
 
                                 <p class="texto-secundario">
+
                                     Falta um componente no circuito.
+
                                 </p>
 
                             {% endif %}
@@ -450,7 +515,9 @@ Pela primeira vez desde que acordou, você percebe a Orpheus funcionando ao seu 
                 <div class="retorno-cena">
 
                     <a href="{{ url_for('jogar') }}">
+
                         ← Retornar a {{ salas[estado.sala] }}
+
                     </a>
 
                 </div>
@@ -490,10 +557,12 @@ A porta de saída está aberta.
                         <span>Ishaan</span>
 
                         <p>
+
                             — Não consegui localizar outros sinais
                             vitais. Entretanto, você está aqui.
                             Considerando as circunstâncias,
                             acredito que isso seja um bom começo.
+
                         </p>
 
                     </div>
@@ -513,6 +582,9 @@ A porta de saída está aberta.
 
                             {% for chave, dados in pontos.items() %}
 
+
+                                <!-- CONVERSA INICIAL COM ISHAAN -->
+
                                 {% if chave == "ishaan"
                                       and 1 not in estado.documentos_lidos %}
 
@@ -523,6 +595,9 @@ A porta de saída está aberta.
                                         "ishaan"
                                     ) }}
 
+
+                                <!-- JANELAS DA NAVE -->
+
                                 {% elif chave == "janela" %}
 
                                     {{ acao(
@@ -531,6 +606,9 @@ A porta de saída está aberta.
                                         dados.titulo,
                                         "janela"
                                     ) }}
+
+
+                                <!-- DEMAIS INVESTIGACOES -->
 
                                 {% else %}
 
@@ -614,7 +692,9 @@ A porta de saída está aberta.
 
                                 <div class="saida-trancada">
 
-                                    <span>{{ salas[destino] }}</span>
+                                    <span>
+                                        {{ salas[destino] }}
+                                    </span>
 
                                     <small>Trancada</small>
 
@@ -633,14 +713,18 @@ A porta de saída está aberta.
         </section>
 
 
-        <!-- INVENTARIO LATERAL -->
+        <!-- ========================================
+             INVENTARIO LATERAL
+             ======================================== -->
 
         <aside class="inventario-lateral">
 
             <h3>Inventário</h3>
 
             <p class="texto-secundario">
+
                 {{ estado.inventario | length }} / 4 espaços
+
             </p>
 
 
@@ -665,16 +749,26 @@ A porta de saída está aberta.
                 <div class="slot">
 
                     <span class="numero-slot">
+
                         {{ "%02d" | format(i + 1) }}
+
                     </span>
+
 
                     {% if i < estado.inventario | length %}
 
                         {% set id = estado.inventario[i] %}
 
-                        <strong>{{ itens[id].nome }}</strong>
+                        <strong>
+                            {{ itens[id].nome }}
+                        </strong>
 
-                        <p>{{ itens[id].descricao }}</p>
+                        <p>
+                            {{ itens[id].descricao }}
+                        </p>
+
+
+                        <!-- UNIDADE DE DADOS PREENCHIDA -->
 
                         {% if id == 5 and estado.dados %}
 
@@ -683,11 +777,14 @@ A porta de saída está aberta.
                         {% endif %}
 
 
+                        <!-- ACOES DOS OBJETOS -->
+
                         {% if not estado.evento and not estado.final %}
 
                             <div class="acoes-item">
 
-                                <!-- USAR CHAVE -->
+
+                                <!-- USAR CHAVE NA CRIOGENIA -->
 
                                 {% if estado.sala == 1
                                       and id == 1
@@ -705,11 +802,91 @@ A porta de saída está aberta.
 
                                 <!-- USAR FUSIVEL -->
 
-                                {% elif estado.sala == 4 and id == 2 %}
+                                {% elif estado.sala == 4
+                                        and id == 2 %}
 
                                     <a href="{{ url_for(
                                         'jogar',
                                         cena='quadro'
+                                    ) }}">
+
+                                        Usar
+
+                                    </a>
+
+
+                                <!-- USAR CREDENCIAL -->
+
+                                {% elif estado.sala == 6
+                                        and id == 3
+                                        and 7 not in estado.saidas %}
+
+                                    <a href="{{ url_for(
+                                        'jogar',
+                                        cena='acesso-laboratorio'
+                                    ) }}">
+
+                                        Usar
+
+                                    </a>
+
+
+                                <!-- USAR LEITOR PORTATIL -->
+
+                                {% elif estado.sala == 7
+                                        and id == 4
+                                        and not estado.dados %}
+
+                                    <a href="{{ url_for(
+                                        'jogar',
+                                        cena='quarentena'
+                                    ) }}">
+
+                                        Usar
+
+                                    </a>
+
+
+                                <!-- USAR UNIDADE DE DADOS -->
+
+                                {% elif estado.sala == 6
+                                        and id == 5
+                                        and estado.dados %}
+
+                                    <a href="{{ url_for(
+                                        'jogar',
+                                        cena='caixa-preta'
+                                    ) }}">
+
+                                        Usar
+
+                                    </a>
+
+
+                                <!-- USAR CHAVE NA CAPSULA -->
+
+                                {% elif estado.sala == 8
+                                        and id == 1
+                                        and not estado.painel %}
+
+                                    <a href="{{ url_for(
+                                        'jogar',
+                                        cena='painel-capsula'
+                                    ) }}">
+
+                                        Usar
+
+                                    </a>
+
+
+                                <!-- COMPONENTES DA CAPSULA -->
+
+                                {% elif estado.sala == 8
+                                        and id in (6, 7) %}
+
+                                    <a href="{{ url_for(
+                                        'jogar',
+                                        cena='painel-capsula'
                                     ) }}">
 
                                         Usar
@@ -721,11 +898,18 @@ A porta de saída está aberta.
 
                                 <!-- LARGAR OBJETO -->
 
-                                {{ acao("largar", [id], "Largar") }}
+                                {{ acao(
+                                    "largar",
+                                    [id],
+                                    "Largar"
+                                ) }}
 
                             </div>
 
                         {% endif %}
+
+
+                    <!-- ESPACO VAZIO -->
 
                     {% else %}
 
@@ -744,7 +928,9 @@ A porta de saída está aberta.
 
                 <span>Ecos</span>
 
-                <strong>{{ estado.ecos }}</strong>
+                <strong>
+                    {{ estado.ecos }}
+                </strong>
 
             </div>
 
@@ -792,7 +978,9 @@ A porta de saída está aberta.
     <div class="rodape-partida">
 
         <a href="{{ url_for('inicio') }}">
+
             ← Menu principal
+
         </a>
 
     </div>

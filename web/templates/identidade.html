@@ -1,0 +1,103 @@
+<section class="puzzle">
+
+    <h3>Recuperação de identidade</h3>
+
+    <p class="texto-secundario">
+        Consulte os registros recuperados e informe
+        os dados correspondentes ao ocupante.
+    </p>
+
+    <form action="{{ url_for('acao_pagina') }}"
+          method="POST">
+
+        <input type="hidden"
+               name="acao"
+               value="identificar">
+
+        <input type="hidden"
+               name="cena"
+               value="{{ cena }}">
+
+
+        <!-- CAMARA CRIOGENICA -->
+
+        <div class="campo-puzzle">
+
+            <label for="camara">
+                Identificação da câmara
+            </label>
+
+            <select id="camara"
+                    name="argumentos"
+                    required>
+
+                <option value="" disabled selected>
+                    Selecionar
+                </option>
+
+                <option value="3">C-03</option>
+
+                <option value="1">C-01</option>
+
+                <option value="2">C-02</option>
+
+                <option value="4">C-04</option>
+
+                <option value="5">C-05</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- FUNCAO NA TRIPULACAO -->
+
+        <div class="campo-puzzle">
+
+            <label for="cargo">
+                Função a bordo
+            </label>
+
+            <select id="cargo"
+                    name="argumentos"
+                    required>
+
+                <option value="" disabled selected>
+                    Selecionar
+                </option>
+
+                <option value="3">
+                    Xenobiólogo
+                </option>
+
+                <option value="2">
+                    Primeira oficial
+                </option>
+
+                <option value="5">
+                    Médico
+                </option>
+
+                <option value="1">
+                    Capitão
+                </option>
+
+                <option value="4">
+                    Engenheiro
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button type="submit"
+                class="confirmar-puzzle">
+
+            Recuperar identificação
+
+        </button>
+
+    </form>
+
+</section>

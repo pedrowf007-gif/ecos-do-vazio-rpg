@@ -1,0 +1,462 @@
+<!-- ======================================
+     CENTRO DE COMANDO
+     ====================================== -->
+
+{% if estado.sala == 6 %}
+
+
+    <!-- ACESSO AO LABORATORIO -->
+
+    {% if cena == "acesso-laboratorio" %}
+
+        {% if 7 in estado.saidas %}
+
+            <p class="sistema-operacional">
+                Acesso ao laboratório autorizado.
+            </p>
+
+            {{ acao(
+                "mover",
+                [7],
+                "Entrar no laboratório"
+            ) }}
+
+        {% elif 3 in estado.inventario %}
+
+            {{ acao(
+                "usar",
+                [3],
+                "Utilizar credencial científica"
+            ) }}
+
+        {% else %}
+
+            <p class="texto-secundario">
+                O sistema exige uma credencial científica.
+                Talvez algum tripulante tenha deixado
+                uma nos alojamentos.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+
+    <!-- CAIXA-PRETA -->
+
+    {% if cena == "caixa-preta" %}
+
+        {% if 4 in estado.puzzles_concluidos %}
+
+            <p class="sistema-operacional">
+                Caixa-preta reconstruída.
+            </p>
+
+            <article class="texto-narrativo">Os registros deixam de se sobrepor. Pela primeira vez, o terminal consegue organizar os acontecimentos da expedição.
+
+Uma nova informação aparece no visor.
+
+DATA CORRENTE: 2150.
+
+Dez anos se passaram.</article>
+
+            <div class="fala-ishaan">
+
+                <span>Ishaan</span>
+
+                <p>
+                    — Dez anos... Eu não sabia que havia
+                    esperado tanto tempo.
+                </p>
+
+            </div>
+
+            <p class="texto-secundario">
+                O compartimento de equipamentos
+                de emergência foi liberado.
+            </p>
+
+        {% elif 4 in estado.puzzles_disponiveis %}
+
+            {% set puzzle_id = 4 %}
+
+            {% include "sequencia.html" %}
+
+        {% elif 5 in estado.inventario and estado.dados %}
+
+            {{ acao(
+                "usar",
+                [5],
+                "Conectar unidade de dados recuperados"
+            ) }}
+
+        {% else %}
+
+            <p class="texto-secundario">
+                É necessário recuperar os registros
+                científicos do laboratório.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+
+    <!-- COMPARTIMENTO DE EQUIPAMENTOS -->
+
+    {% if cena == "compartimento" %}
+
+        {% if 4 in estado.puzzles_concluidos %}
+
+            <p class="sistema-operacional">
+                Compartimento desbloqueado.
+            </p>
+
+        {% else %}
+
+            <p class="texto-secundario">
+                Compartimento bloqueado.
+                A recuperação da caixa-preta
+                ainda não foi concluída.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+
+    <!-- IDENTIFICACAO DO PROTAGONISTA -->
+
+    {% if cena == "manifesto" %}
+
+        {% if 6 in estado.puzzles_concluidos %}
+
+            <div class="plaqueta">
+
+                <span>IDENTIFICAÇÃO RECUPERADA</span>
+
+                <strong>Darlan Voss</strong>
+
+                <small>Capitão da N.E. Orpheus</small>
+
+            </div>
+
+            <div class="fala-ishaan">
+
+                <span>Ishaan</span>
+
+                <p>
+                    — Darlan? Eu me lembro de partes de você.
+                    Ainda podemos escolher o que acontece agora.
+                </p>
+
+            </div>
+
+        {% elif 6 in estado.puzzles_disponiveis %}
+
+            {% include "identidade.html" %}
+
+        {% else %}
+
+            <p class="texto-secundario">
+                Informações insuficientes para
+                identificar o ocupante.
+            </p>
+
+            {% if not estado.plaqueta %}
+
+                <p class="texto-secundario">
+                    Examine a plaqueta da sua câmara
+                    na criogenia.
+                </p>
+
+            {% endif %}
+
+            {% if 12 not in estado.documentos_lidos %}
+
+                <p class="texto-secundario">
+                    Consulte os registros médicos
+                    do laboratório.
+                </p>
+
+            {% endif %}
+
+            {% if 15 not in estado.documentos_lidos %}
+
+                <p class="texto-secundario">
+                    Consulte o registro final da expedição.
+                </p>
+
+            {% endif %}
+
+        {% endif %}
+
+    {% endif %}
+
+
+    <!-- ACESSO A CONTENCAO -->
+
+    {% if cena == "acesso-contencao" %}
+
+        {% if 9 in estado.saidas %}
+
+            <p class="sistema-operacional">
+                Acesso à contenção autorizado.
+                Selos auxiliares preservados.
+            </p>
+
+            {{ acao(
+                "mover",
+                [9],
+                "Entrar na contenção"
+            ) }}
+
+        {% elif 4 in estado.puzzles_concluidos
+                 and 13 in estado.documentos_lidos %}
+
+            {{ acao(
+                "autorizar",
+                [],
+                "Autorizar passagem mantendo os selos ativos"
+            ) }}
+
+        {% else %}
+
+            <p class="texto-secundario">
+                O sistema exige a reconstrução da caixa-preta
+                e a confirmação do último registro de manutenção.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+
+{% endif %}
+
+
+<!-- ======================================
+     LABORATORIO
+     ====================================== -->
+
+{% if estado.sala == 7 %}
+
+
+    {% if cena == "quarentena" %}
+
+        {% if estado.dados %}
+
+            <p class="sistema-operacional">
+                Dados científicos recuperados.
+            </p>
+
+            <div class="fala-ishaan">
+
+                <span>Ishaan</span>
+
+                <p>
+                    — Conseguimos recuperar os arquivos.
+                    Podemos levá-los ao centro de comando
+                    e tentar reconstruir a caixa-preta.
+                </p>
+
+            </div>
+
+        {% elif estado.protocolo %}
+
+            <p class="sistema-operacional">
+                Protocolo de quarentena concluído.
+            </p>
+
+            {% if 4 in estado.inventario
+                  and 5 in estado.inventario %}
+
+                {{ acao(
+                    "usar",
+                    [4],
+                    "Copiar dados científicos com o leitor portátil"
+                ) }}
+
+            {% else %}
+
+                {% if 4 not in estado.inventario %}
+
+                    <p class="texto-secundario">
+                        É necessário um leitor portátil.
+                    </p>
+
+                {% endif %}
+
+                {% if 5 not in estado.inventario %}
+
+                    <p class="texto-secundario">
+                        É necessário carregar a unidade
+                        de armazenamento.
+                    </p>
+
+                {% endif %}
+
+            {% endif %}
+
+        {% elif 3 in estado.puzzles_disponiveis %}
+
+            {% set puzzle_id = 3 %}
+
+            {% include "sequencia.html" %}
+
+        {% endif %}
+
+        {% if not estado.dados
+              and 5 not in estado.inventario
+              and estado.inventario | length == 4 %}
+
+            <p class="texto-secundario">
+                Seu inventário está cheio.
+                Deixe temporariamente um objeto nesta sala
+                para carregar a unidade de dados.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+
+{% endif %}
+
+
+<!-- ======================================
+     CAPSULA DE FUGA
+     ====================================== -->
+
+{% if estado.sala == 8 %}
+
+
+    <!-- PAINEL DE MANUTENCAO -->
+
+    {% if cena == "painel-capsula" %}
+
+        {% if estado.painel %}
+
+            <p class="sistema-operacional">
+                Painel de manutenção aberto.
+            </p>
+
+            <!-- BATERIA -->
+
+            {% if 6 in estado.instalados %}
+
+                <p class="sistema-operacional">
+                    Bateria auxiliar instalada.
+                </p>
+
+            {% elif 6 in estado.inventario %}
+
+                {{ acao(
+                    "usar",
+                    [6],
+                    "Instalar bateria auxiliar"
+                ) }}
+
+            {% else %}
+
+                <p class="texto-secundario">
+                    Bateria auxiliar ausente.
+                    Verifique os equipamentos da engenharia.
+                </p>
+
+            {% endif %}
+
+
+            <!-- MODULO DE NAVEGACAO -->
+
+            {% if 7 in estado.instalados %}
+
+                <p class="sistema-operacional">
+                    Módulo de navegação instalado.
+                </p>
+
+            {% elif 7 in estado.inventario %}
+
+                {{ acao(
+                    "usar",
+                    [7],
+                    "Instalar módulo de navegação"
+                ) }}
+
+            {% else %}
+
+                <p class="texto-secundario">
+                    Módulo de navegação ausente.
+                    Verifique o compartimento de equipamentos
+                    do centro de comando.
+                </p>
+
+            {% endif %}
+
+
+        {% elif 1 in estado.inventario %}
+
+            {{ acao(
+                "usar",
+                [1],
+                "Abrir painel com a chave de manutenção"
+            ) }}
+
+        {% else %}
+
+            <p class="texto-secundario">
+                É necessária uma ferramenta
+                com encaixe triangular.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+
+    <!-- COMPUTADOR DE NAVEGACAO -->
+
+    {% if cena == "navegacao" %}
+
+        {% if 5 in estado.puzzles_concluidos %}
+
+            <article class="texto-narrativo">A simulação termina sem apresentar falhas.
+
+Uma luz verde substitui os indicadores de emergência.
+
+Pela primeira vez, existe uma possibilidade concreta de abandonar a Orpheus.</article>
+
+            <div class="fala-ishaan">
+
+                <span>Ishaan</span>
+
+                <p>
+                    — Há uma possibilidade de saída.
+                    Fico feliz por termos encontrado uma.
+                </p>
+
+            </div>
+
+            <p class="sistema-operacional">
+                Cápsula preparada para lançamento.
+            </p>
+
+        {% elif 5 in estado.puzzles_disponiveis %}
+
+            {% set puzzle_id = 5 %}
+
+            {% include "sequencia.html" %}
+
+        {% else %}
+
+            <p class="texto-secundario">
+                Os componentes necessários ainda não
+                foram instalados no painel de manutenção.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+
+{% endif %}
