@@ -1,0 +1,38 @@
+<!-- NARRACAO DO EVENTO DE HORROR -->
+
+<p class="caminho-cena">
+    {{ salas[estado.sala] }} / {{ evento.titulo }}
+</p>
+
+<h2>Algo está errado.</h2>
+
+<article class="texto-narrativo">{{ evento.texto | trim }}</article>
+
+
+<!-- REACAO DE ISHAAN -->
+
+{% if evento.ishaan %}
+
+    <div class="fala-ishaan">
+
+        <span>Ishaan</span>
+
+        <p>{{ evento.ishaan }}</p>
+
+    </div>
+
+{% endif %}
+
+
+<!-- RETORNO A EXPLORACAO -->
+
+<div class="escolhas">
+
+    {{ acao(
+        "continuar",
+        [],
+        "Continuar",
+        ""
+    ) }}
+
+</div>

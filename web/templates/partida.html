@@ -85,22 +85,9 @@
 
             <!-- EVENTOS DE TERROR -->
 
-            {% elif estado.evento %}
+          {% elif estado.evento %}
 
-                <h2>Algo está errado.</h2>
-
-                <article class="texto-narrativo">Por um instante, o silêncio da nave parece assumir outra forma.</article>
-
-                <div class="escolhas">
-
-                    {{ acao(
-                        "continuar",
-                        [],
-                        "Continuar",
-                        ""
-                    ) }}
-
-                </div>
+             {% include "evento.html" %}
 
 
             <!-- LEITURA DE DOCUMENTOS -->
@@ -545,6 +532,15 @@ A porta de saída está aberta.
 
                     {%- endif -%}
                 </article>
+
+
+                <!-- CONSEQUENCIAS DOS EVENTOS DE HORROR -->
+
+{% if descricao_extra %}
+
+    <article class="texto-narrativo">{{ descricao_extra | trim }}</article>
+
+{% endif %}
 
 
                 <!-- FALA INICIAL DE ISHAAN -->

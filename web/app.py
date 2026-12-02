@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request, render_template, redirect, url_for
 import atexit
-
+from narrativa import EVENTOS
 from motor import lib, criar_partida, obter_estado
 
 from narrativa import SALAS, CONEXOES, DESCRICOES, ITENS
@@ -94,6 +94,24 @@ def jogar():
         or documento not in estado_atual["documentos_lidos"]
     ):
         documento = None
+    # Consulta o evento de terror pendente
+
+    evento = EVENTOS.get(estado_atual["evento"])
+
+    # Verifica as consequencias narrativas
+    # dos eventos que ja aconteceram
+
+    descricao_extra = ""
+
+    for id in estado_atual["eventos_vistos"]:
+
+        dados_evento = EVENTOS.get(id)
+
+        if (
+            dados_evento is not None
+            and dados_evento["sala"] == sala
+        ):
+            descricao_extra = dados_evento["depois"]
 
     aviso = request.args.get("aviso", "")
 
@@ -114,6 +132,8 @@ def jogar():
         puzzles=PUZZLES,
         diario=diario,
         documento=documento,
+        evento=evento,
+        descricao_extra=descricao_extra,
         aviso=AVISOS.get(aviso, ""),
         erro=aviso in (
             "erro",
