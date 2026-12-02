@@ -1,0 +1,477 @@
+from app import app
+from narrativa import FINAIS, EVENTOS
+from werkzeug.datastructures import MultiDict
+
+
+app.testing = True
+cliente = app.test_client()
+
+
+# ========================================
+# FUNCOES AUXILIARES
+# ========================================
+
+def estado():
+    return cliente.get("/estado").get_json()
+
+
+def pagina(url="/jogar"):
+    resposta = cliente.get(url)
+
+    assert resposta.status_code == 200
+
+    return resposta.get_data(as_text=True)
+
+
+def agir(nome, argumentos=(), cena=""):
+
+    dados = MultiDict([
+        ("acao", nome),
+        ("cena", cena)
+    ])
+
+    for argumento in argumentos:
+        dados.add("argumentos", str(argumento))
+
+    resposta = cliente.post(
+        "/interagir",
+        data=dados,
+        follow_redirects=True
+    )
+
+    assert resposta.status_code == 200
+
+    return resposta.get_data(as_text=True)
+
+
+def verificar_evento():
+
+    id = estado()["evento"]
+
+    if id:
+
+        html = pagina()
+
+        assert EVENTOS[id]["titulo"] in html
+
+        antes = estado()
+
+        # Recarregar nao repete o evento
+        pagina()
+
+        assert estado() == antes
+
+        agir("continuar")
+
+        assert estado()["evento"] == 0
+
+        assert (
+            estado()["inventario"]
+            == antes["inventario"]
+        )
+
+        assert id in estado()["eventos_vistos"]
+
+
+def mover(sala):
+
+    agir("mover", [sala])
+
+    assert estado()["sala"] == sala
+
+    verificar_evento()
+
+
+def ler(id, cena):
+
+    agir("ler", [id], cena)
+
+    assert id in estado()["documentos_lidos"]
+
+
+def mensagem(id):
+
+    for registro in estado()["mensagens"]:
+
+        if registro["id"] == id:
+            return registro["escolha"]
+
+    return None
+
+
+# ========================================
+# PREPARACAO DA EXPEDICAO
+# ========================================
+
+def preparar_partida(identidade, capsula):
+
+    cliente.post(
+        "/nova-partida",
+        follow_redirects=True
+    )
+
+    assert estado()["sala"] == 1
+    assert estado()["inventario"] == []
+    assert estado()["ecos"] == 0
+    assert estado()["final"] == 0
+
+    # A porta comeca trancada
+    agir("mover", [2])
+
+    assert estado()["sala"] == 1
+
+    ler(1, "ishaan")
+
+    if identidade:
+        agir("plaqueta", [], "camara")
+
+    agir("coletar", [1], "armario")
+    agir("usar", [1], "porta")
+
+    mover(2)
+    mover(3)
+
+    # Documentos pessoais
+
+    ler(2, "mesa")
+    ler(3, "armario-samir")
+    ler(4, "armario-samir")
+    ler(5, "armario-samir")
+    ler(6, "pertences-jadir")
+    ler(7, "pertences-branco")
+    ler(8, "pertences-naomi")
+
+    agir("coletar", [2], "armario-samir")
+    agir("coletar", [3], "pertences-branco")
+
+    mover(2)
+    mover(4)
+
+    ler(9, "quadro")
+
+    agir("usar", [2], "quadro")
+
+    # Sequencia incorreta
+
+    agir("sequencia", [2, 3, 2, 1], "quadro")
+
+    assert 2 not in estado()["puzzles_concluidos"]
+
+    # Sequencia correta
+
+    agir("sequencia", [2, 1, 2, 3], "quadro")
+
+    assert 2 in estado()["puzzles_concluidos"]
+
+    agir("coletar", [4], "bancada")
+
+    if capsula:
+        agir("coletar", [6], "bancada")
+
+    # H01 e H02
+
+    mover(2)
+    mover(4)
+    mover(2)
+
+    assert 1 in estado()["eventos_vistos"]
+    assert 2 in estado()["eventos_vistos"]
+
+    mover(5)
+    mover(6)
+
+    ler(18, "comunicacoes")
+
+    # Mensagens antes da caixa-preta
+
+    agir("mensagem", [1, 1, 0], "comunicacoes")
+
+    assert mensagem(1) == 0
+
+    agir("usar", [3], "acesso-laboratorio")
+
+    # Libera espaco para a unidade de dados
+
+    agir("largar", [3])
+
+    assert 3 in estado()["itens_largados"]
+
+    mover(7)
+
+    ler(10, "estacao-pesquisa")
+    ler(11, "estacao-pesquisa")
+    ler(12, "estacao-medica")
+
+    agir("coletar", [5], "quarentena")
+
+    agir("sequencia", [3, 1, 2, 3], "quarentena")
+    agir("usar", [4], "quarentena")
+
+    assert estado()["dados"]
+
+    ler(13, "quarentena")
+
+    # H04
+
+    mover(6)
+    mover(7)
+    mover(6)
+
+    assert 4 in estado()["eventos_vistos"]
+
+    # Caixa-preta
+
+    agir("usar", [5], "caixa-preta")
+
+    ler(14, "caixa-preta")
+
+    agir("sequencia", [4, 1, 2, 3], "caixa-preta")
+
+    ler(15, "caixa-preta")
+
+    assert estado()["ano"] == 2150
+
+    # H06
+
+    agir("janela", [], "janela")
+
+    verificar_evento()
+
+    assert 6 in estado()["eventos_vistos"]
+
+    agir("janela", [], "janela")
+
+    assert estado()["evento"] == 0
+
+    # H03 e H05
+
+    mover(5)
+    mover(2)
+    mover(3)
+    mover(2)
+    mover(1)
+
+    assert 3 in estado()["eventos_vistos"]
+    assert 5 in estado()["eventos_vistos"]
+
+    assert estado()["eventos_vistos"] == [
+        1, 2, 3, 4, 5, 6
+    ]
+
+    mover(2)
+    mover(5)
+    mover(6)
+
+    # Identidade opcional
+
+    if identidade:
+
+        agir("identificar", [1, 1], "manifesto")
+
+        assert 6 in estado()["puzzles_concluidos"]
+
+        ler(17, "manifesto")
+
+    # Capsula opcional
+
+    if capsula:
+
+        agir("coletar", [7], "compartimento")
+
+        mover(8)
+
+        ler(19, "navegacao")
+
+        agir("usar", [1], "painel-capsula")
+        agir("usar", [6], "painel-capsula")
+        agir("usar", [7], "painel-capsula")
+
+        agir("sequencia", [5, 1, 2, 3], "navegacao")
+
+        assert 5 in estado()["puzzles_concluidos"]
+
+        mover(6)
+
+
+# ========================================
+# TESTE DOS ECOS
+# ========================================
+
+def testar_ecos():
+
+    agir("mensagem", [1, 2, 0], "comunicacoes")
+    agir("mensagem", [3, 1, 1], "comunicacoes")
+    agir("registros", [1], "comunicacoes")
+
+    assert estado()["ecos"] == 3
+
+    # Altera uma decisao existente
+
+    agir("mensagem", [3, 2, 0], "comunicacoes")
+
+    assert estado()["ecos"] == 4
+    assert mensagem(3) == 2
+    assert estado()["anexo_soraya"] == 0
+
+    # POP 1
+
+    agir("eco", [], "comunicacoes")
+
+    assert mensagem(3) == 1
+    assert estado()["anexo_soraya"] == 1
+    assert estado()["ecos"] == 3
+
+    # POP 2
+
+    agir("eco", [], "comunicacoes")
+
+    assert estado()["registros"] == 0
+    assert estado()["ecos"] == 2
+
+    # POP 3
+
+    agir("eco", [], "comunicacoes")
+
+    assert mensagem(3) == 0
+    assert estado()["anexo_soraya"] == 0
+    assert estado()["ecos"] == 1
+
+    # POP 4
+
+    agir("eco", [], "comunicacoes")
+
+    assert mensagem(1) == 0
+    assert estado()["ecos"] == 0
+
+    # Pilha vazia
+
+    agir("eco", [], "comunicacoes")
+
+    assert estado()["ecos"] == 0
+
+
+# ========================================
+# TESTE DOS FINAIS
+# ========================================
+
+def testar_final(escolha, esperado, identidade):
+
+    agir("mensagem", [3, 1, 1], "comunicacoes")
+    agir("registros", [1], "comunicacoes")
+
+    if identidade:
+        agir("confissao", [1], "comunicacoes")
+
+    agir("autorizar", [], "acesso-contencao")
+
+    mover(9)
+
+    # Final bloqueado antes dos dialogos
+
+    agir("final", [escolha], "confronto")
+
+    assert estado()["final"] == 0
+
+    ler(20, "coro")
+    ler(21, "ishaan-contencao")
+
+    antes = estado()
+
+    html = pagina(
+        f"/jogar?cena=confronto&confirmar={escolha}"
+    )
+
+    assert "Confirmar decisão definitiva" in html
+
+    # Consultar o final nao altera a partida
+
+    assert estado() == antes
+
+    html = agir("final", [escolha], "confronto")
+
+    depois = estado()
+
+    assert depois["final"] == esperado
+    assert depois["ecos"] == 0
+    assert depois["registros_transmitidos"] == 1
+
+    assert FINAIS[esperado]["titulo"] in html
+
+    assert "REGISTRO FINAL DA EXPEDIÇÃO" in html
+
+    if identidade:
+
+        assert "Darlan Voss" in html
+        assert depois["confissao_transmitida"] == 1
+
+    else:
+
+        assert "Darlan Voss" not in html
+
+    # O jogo nao pode mudar depois do final
+
+    agir("eco")
+    agir("mover", [6])
+    agir("final", [2])
+
+    assert estado() == depois
+
+    print(f"Final {FINAIS[esperado]['nome']}: OK!")
+
+
+# ========================================
+# EXECUCAO DOS TESTES
+# ========================================
+
+if __name__ == "__main__":
+
+    for arquivo in app.jinja_env.list_templates():
+        app.jinja_env.get_template(arquivo)
+
+    print("Templates: OK!")
+
+    # Final Redencao
+
+    preparar_partida(False, False)
+
+    testar_ecos()
+
+    print("Pilha de Ecos e ordem LIFO: OK!")
+
+    testar_final(1, 1, False)
+
+    # Final Fuga e exploracao completa
+
+    preparar_partida(True, True)
+
+    testar_final(1, 2, True)
+
+    assert len(estado()["documentos_lidos"]) == 21
+    assert len(estado()["puzzles_concluidos"]) == 6
+    assert len(estado()["eventos_vistos"]) == 6
+
+    print("Exploracao completa: OK!")
+
+    # Final Ascensao
+
+    preparar_partida(False, True)
+
+    testar_final(2, 3, False)
+
+    # Reinicio
+
+    cliente.post(
+        "/nova-partida",
+        follow_redirects=True
+    )
+
+    assert estado()["final"] == 0
+    assert estado()["ecos"] == 0
+    assert estado()["sala"] == 1
+    assert estado()["inventario"] == []
+    assert estado()["documentos_lidos"] == []
+    assert estado()["eventos_vistos"] == []
+
+    print("Reinicio: OK!")
+
+    print("\nTODOS OS TESTES WEB PASSARAM!")
