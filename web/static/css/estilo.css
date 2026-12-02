@@ -1228,3 +1228,175 @@ footer {
         font-size: 15px;
     }
 }
+
+/* ========================================
+   DIALOGOS COM O CORO
+   ======================================== */
+
+.fala-coro {
+    margin: 30px 0;
+    padding: 5px 0 5px 20px;
+
+    border-left: 2px solid #8d637e;
+}
+
+.fala-coro span {
+    color: #c8a6c8;
+
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.fala-coro p {
+    color: #c8b4c5;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.aviso-final {
+    color: #d6aa90;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    padding: 15px 0;
+    margin-top: 25px;
+
+    border-top: 1px solid var(--borda);
+}
+
+
+/* ========================================
+   FINAIS NARRATIVOS
+   ======================================== */
+
+.final-narrativo {
+    margin-bottom: 45px;
+}
+
+.identificacao-final {
+    color: var(--verde);
+
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+.final-narrativo .texto-narrativo {
+    line-height: 1.9;
+
+    margin: 25px 0;
+}
+
+.area-narrativa article + article {
+    margin-top: 25px;
+}
+
+
+/* ========================================
+   RELATORIO FINAL
+   ======================================== */
+
+.relatorio-final {
+    background: #10181d;
+
+    border: 1px solid var(--borda);
+
+    padding: 25px;
+    margin: 40px 0;
+}
+
+.relatorio-final h3 {
+    color: var(--texto);
+
+    font-size: 16px;
+    font-weight: normal;
+
+    margin: 25px 0;
+}
+
+.linha-relatorio {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding: 14px 0;
+
+    border-bottom: 1px solid #293438;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.linha-relatorio span {
+    color: var(--secundario);
+}
+
+.linha-relatorio strong {
+    color: var(--verde);
+
+    font-weight: normal;
+    text-align: right;
+}
+
+
+/* ========================================
+   ENCERRAMENTO DA EXPEDICAO
+   ======================================== */
+
+.encerramento {
+    text-align: center;
+
+    margin-top: 45px;
+    padding: 40px 15px;
+
+    border-top: 1px solid var(--borda);
+}
+
+.frase-final {
+    color: var(--secundario);
+
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.8;
+
+    margin-bottom: 40px;
+}
+
+.encerramento h2 {
+    text-transform: uppercase;
+
+    font-size: 30px;
+    letter-spacing: 4px;
+}
+
+.encerramento button {
+    margin-top: 25px;
+}
+
+
+@media (max-width: 600px) {
+
+    .fala-coro p {
+        font-size: 16px;
+    }
+
+    .relatorio-final {
+        padding: 16px;
+    }
+
+    .linha-relatorio {
+        font-size: 12px;
+    }
+
+    .encerramento h2 {
+        font-size: 25px;
+    }
+}

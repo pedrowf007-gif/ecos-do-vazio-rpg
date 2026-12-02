@@ -1,0 +1,322 @@
+<!-- ======================================
+     CONFRONTO DEFINITIVO
+     ====================================== -->
+
+{% if not escolhas_finais %}
+
+    <p class="texto-secundario">
+        Antes de decidir, escute aqueles que ainda
+        permanecem a bordo da Orpheus.
+    </p>
+
+    <div class="escolhas">
+
+        {% if 20 not in estado.documentos_lidos %}
+
+            <a class="acao-textual"
+               href="{{ url_for('jogar', cena='coro') }}">
+                Escutar o Coro
+            </a>
+
+        {% endif %}
+
+        {% if 21 not in estado.documentos_lidos %}
+
+            <a class="acao-textual"
+               href="{{ url_for(
+                   'jogar',
+                   cena='ishaan-contencao'
+               ) }}">
+                Conversar com Ishaan
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+<!-- CONFIRMACAO DA ESCOLHA DEFINITIVA -->
+
+{% elif confirmacao %}
+
+    <section class="puzzle">
+
+        <h3>Confirmar decisão definitiva</h3>
+
+        {% if confirmacao == 1 %}
+
+            <article class="texto-narrativo">Você está prestes a rejeitar a proposta do Coro.
+
+A criatura não poderá deixar esta nave.</article>
+
+            {% if 5 in estado.puzzles_concluidos %}
+
+                <p class="sistema-operacional">
+                    Cápsula de emergência operacional.
+                </p>
+
+            {% else %}
+
+                <p class="texto-secundario">
+                    A cápsula de emergência não está preparada.
+                    Não há uma rota de fuga disponível.
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <article class="texto-narrativo">Você está prestes a aceitar a proposta do Coro.
+
+As vozes aguardam sua resposta.</article>
+
+        {% endif %}
+
+        <p class="aviso-final">
+            Esta decisão encerrará a expedição.
+
+            As transmissões preparadas serão realizadas
+            e os Ecos não poderão mais ser utilizados.
+        </p>
+
+        <div class="escolhas">
+
+            {{ acao(
+                "final",
+                [confirmacao],
+                "Confirmar decisão"
+            ) }}
+
+            <a class="acao-textual"
+               href="{{ url_for(
+                   'jogar',
+                   cena='comunicacoes'
+               ) }}">
+                Revisar transmissões antes de decidir
+            </a>
+
+            <a class="acao-textual"
+               href="{{ url_for(
+                   'jogar',
+                   cena='confronto'
+               ) }}">
+                Ainda não estou pronto
+            </a>
+
+        </div>
+
+    </section>
+
+
+<!-- ULTIMO DIALOGO -->
+
+{% else %}
+
+    <div class="fala-coro">
+
+        <span>O Coro</span>
+
+        <p>
+            — Voltou. Você nos escutou antes.
+            Por que chama de silêncio aquilo
+            que não compreende?
+        </p>
+
+    </div>
+
+    <section class="secao-cena">
+
+        <h3>As últimas perguntas</h3>
+
+        <details class="contato-comunicacao">
+
+            <summary>
+                O que aconteceu com a tripulação?
+            </summary>
+
+            <div class="fala-coro">
+
+                <p>
+                    — Vocês chamam de morte o fim de uma voz.
+                    Não perdemos as vozes.
+                    Não conseguimos, contudo, conservar
+                    o que chamam de pessoa.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="contato-comunicacao">
+
+            <summary>O que quer de mim?</summary>
+
+            <div class="fala-coro">
+
+                <p>
+                    — Somos muitas consciências sem um centro.
+                    Você pode nos dar uma vontade,
+                    um pensamento capaz de conter todos os outros.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="contato-comunicacao">
+
+            <summary>Por que eu?</summary>
+
+            <div class="fala-coro">
+
+                <p>
+                    — Sua mente conseguiu ouvir sem se despedaçar.
+                    Não foi fraqueza.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="contato-comunicacao">
+
+            <summary>
+                Isso não justifica o que fez.
+            </summary>
+
+            <div class="fala-coro">
+
+                <p>
+                    — Vocês passam a existência procurando
+                    quem os compreenda por inteiro.
+
+                    Oferecemos isso.
+
+                    Nenhuma distância.
+                    Nenhum segredo.
+                    Nenhuma despedida.
+                </p>
+
+            </div>
+
+        </details>
+
+    </section>
+
+
+    <div class="fala-coro">
+
+        <span>O Coro</span>
+
+        {% if 6 in estado.puzzles_concluidos %}
+
+            <p>
+                — Darlan, recorda a filha que prometeu
+                reencontrar? Podemos eliminar a distância
+                entre vocês.
+            </p>
+
+            <p>
+                Você os chama de mortos porque não consegue
+                mais ouvi-los. Eu os escuto a cada instante.
+                Diga-me, Darlan: qual de nós verdadeiramente
+                os abandonou?
+            </p>
+
+        {% else %}
+
+            <p>
+                — Você carrega a ausência de alguém
+                que nem recorda.
+            </p>
+
+            <p>
+                Você os chama de mortos porque não consegue
+                mais ouvi-los. Eu os escuto a cada instante.
+                Qual de nós verdadeiramente os abandonou?
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="fala-ishaan">
+
+        <span>Ishaan</span>
+
+        <p>
+            — Estar junto não é o mesmo que deixar de existir.
+            Eles escolheram amar pessoas diferentes deles.
+            Não creio que essa diferença tenha sido um erro.
+        </p>
+
+        {% if 6 in estado.puzzles_concluidos %}
+
+            <p>
+                Não posso absolver você, Darlan.
+                Mas o que escolhe agora ainda importa.
+            </p>
+
+        {% else %}
+
+            <p>
+                Não sei quem você era.
+                Sei que ainda pode escolher quem deseja ser.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ESCOLHAS DEFINITIVAS -->
+
+    <section class="secao-cena">
+
+        <h3>A última decisão</h3>
+
+        <div class="escolhas">
+
+            {% if 1 in escolhas_finais %}
+
+                <a class="acao-textual"
+                   href="{{ url_for(
+                       'jogar',
+                       cena='confronto',
+                       confirmar=1
+                   ) }}">
+                    Rejeitar a proposta do Coro
+                </a>
+
+            {% endif %}
+
+            {% if 2 in escolhas_finais %}
+
+                <a class="acao-textual"
+                   href="{{ url_for(
+                       'jogar',
+                       cena='confronto',
+                       confirmar=2
+                   ) }}">
+                    Aceitar a proposta do Coro
+                </a>
+
+            {% endif %}
+
+            <a class="acao-textual"
+               href="{{ url_for(
+                   'jogar',
+                   cena='comunicacoes'
+               ) }}">
+                Revisar as últimas transmissões
+            </a>
+
+        </div>
+
+    </section>
+
+{% endif %}

@@ -72,15 +72,11 @@
             {% endif %}
 
 
-            <!-- FINAL DA PARTIDA -->
+           <!-- FINAL DA PARTIDA -->
 
-            {% if estado.final %}
+{% if estado.final %}
 
-                <h2>Expedição encerrada</h2>
-
-                <p>
-                    A história chegou ao seu desfecho.
-                </p>
+    {% include "final.html" %}
 
 
             <!-- EVENTOS DE TERROR -->

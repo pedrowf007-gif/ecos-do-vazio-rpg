@@ -9,6 +9,7 @@ from narrativa import ESCOLHAS_CONFISSAO
 from narrativa import SALAS, CONEXOES, DESCRICOES, ITENS
 from narrativa import PONTOS, PERGUNTAS, AVISOS
 from narrativa import DOCUMENTOS, PUZZLES
+from narrativa import FINAIS
 
 
 app = Flask(__name__)
@@ -116,6 +117,29 @@ def jogar():
         ):
             descricao_extra = dados_evento["depois"]
 
+                # Consulta as escolhas finais permitidas pelo motor C
+
+    escolhas_finais = []
+
+    if sala == 9 and cena == "confronto":
+
+        for escolha in (1, 2):
+
+            if lib.prever_final(jogo, escolha):
+                escolhas_finais.append(escolha)
+
+    # Consulta a escolha que aguarda confirmacao
+
+    confirmacao = request.args.get(
+        "confirmar",
+        default=0,
+        type=int
+    )
+
+    if confirmacao not in escolhas_finais:
+        confirmacao = 0
+
+
     aviso = request.args.get("aviso", "")
 
     return render_template(
@@ -141,6 +165,9 @@ def jogar():
         escolhas_mensagem=ESCOLHAS_MENSAGEM,
         escolhas_registros=ESCOLHAS_REGISTROS,
         escolhas_confissao=ESCOLHAS_CONFISSAO,
+        finais=FINAIS,
+        escolhas_finais=escolhas_finais,
+        confirmacao=confirmacao,
         aviso=AVISOS.get(aviso, ""),
         erro=aviso in (
             "erro",

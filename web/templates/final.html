@@ -1,0 +1,389 @@
+{% set desfecho = finais[estado.final] %}
+
+
+<!-- ======================================
+     IDENTIFICACAO DO FINAL
+     ====================================== -->
+
+<section class="final-narrativo">
+
+    <p class="identificacao-final">
+
+        {% if estado.final == 1 %}
+
+            FINAL I
+
+        {% elif estado.final == 2 %}
+
+            FINAL II
+
+        {% else %}
+
+            FINAL III
+
+        {% endif %}
+
+        // {{ desfecho.nome | upper }}
+
+    </p>
+
+    <h2>{{ desfecho.titulo }}</h2>
+
+
+    <!-- NARRACAO PRINCIPAL -->
+
+    <article class="texto-narrativo">{{ desfecho.texto | trim }}</article>
+
+
+    <!-- CONSEQUENCIA DA IDENTIDADE -->
+
+    {% if 6 in estado.puzzles_concluidos %}
+
+        <article class="texto-narrativo">{{ desfecho.identificado | trim }}</article>
+
+    {% else %}
+
+        <article class="texto-narrativo">{{ desfecho.desconhecido | trim }}</article>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ======================================
+     EPILOGO DAS DECISOES
+     ====================================== -->
+
+<section class="secao-cena">
+
+    <h3>Aquilo que permaneceu</h3>
+
+
+    <!-- MENSAGENS TRANSMITIDAS -->
+
+    {% for mensagem in estado.mensagens
+           if mensagem.enviada %}
+
+        {% if loop.first %}
+
+            <article class="texto-narrativo">Entre os últimos sinais emitidos pela Orpheus, havia mensagens destinadas àqueles que permaneceram para trás.
+
+Não existe confirmação de que tenham chegado.
+
+Mas, pela primeira vez em muitos anos, havia alguma coisa a ser esperada.</article>
+
+        {% endif %}
+
+    {% else %}
+
+        <article class="texto-narrativo">Nenhuma correspondência pessoal foi transmitida.
+
+Em algum lugar, pessoas talvez ainda esperem por respostas que jamais conhecerão.</article>
+
+    {% endfor %}
+
+
+    <!-- CARTA DE SAMIR -->
+
+    {% if estado.anexo_soraya %}
+
+        {% for mensagem in estado.mensagens %}
+
+            {% if mensagem.id == 3 and mensagem.enviada %}
+
+                <article class="texto-narrativo">Entre as últimas transmissões, havia uma carta que permaneceu inacabada por dez anos.
+
+Em algum lugar, uma filha talvez finalmente receba as palavras que seu pai nunca teve coragem de pronunciar.</article>
+
+            {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- REGISTROS CIENTIFICOS -->
+
+    {% if estado.registros_transmitidos %}
+
+        <article class="texto-narrativo">Fragmentos da descoberta seguiram para além da Orpheus.
+
+Talvez alguém compreenda o aviso.
+
+Talvez alguém o confunda com um convite.</article>
+
+    {% elif estado.registros == 2 %}
+
+        <article class="texto-narrativo">A cópia dos registros científicos foi destinada ao descarte.
+
+Existem descobertas que talvez não devessem ser feitas novamente.</article>
+
+    {% else %}
+
+        <article class="texto-narrativo">Os registros científicos não foram transmitidos.
+
+O universo permaneceu sem conhecer a verdadeira natureza da descoberta daquela expedição.</article>
+
+    {% endif %}
+
+
+    <!-- CONFISSAO -->
+
+    {% if estado.confissao_transmitida %}
+
+        <article class="texto-narrativo">Entre os últimos registros enviados, havia uma confissão.
+
+Não uma tentativa de absolvição, mas o reconhecimento de uma responsabilidade que não poderia mais ser negada.</article>
+
+    {% elif estado.confissao == 2 %}
+
+        <article class="texto-narrativo">A responsabilidade pela tragédia permaneceu sem uma confissão.
+
+Aqueles que conhecerem a história da Orpheus talvez jamais saibam toda a verdade.</article>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ======================================
+     RELATORIO FINAL DA EXPEDICAO
+     ====================================== -->
+
+<section class="relatorio-final">
+
+    <p class="identificacao-final">
+        REGISTRO FINAL DA EXPEDIÇÃO
+    </p>
+
+    <h3>Projeto Horizonte</h3>
+
+
+    <div class="linha-relatorio">
+
+        <span>Identidade</span>
+
+        <strong>
+
+            {% if 6 in estado.puzzles_concluidos %}
+
+                Darlan Voss
+
+            {% else %}
+
+                Desconhecida
+
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+
+    <div class="linha-relatorio">
+
+        <span>Documentos recuperados</span>
+
+        <strong>
+            {{ estado.documentos_lidos | length }}/21
+        </strong>
+
+    </div>
+
+
+    <div class="linha-relatorio">
+
+        <span>Puzzles concluídos</span>
+
+        <strong>
+            {{ estado.puzzles_concluidos | length }}/6
+        </strong>
+
+    </div>
+
+
+    <div class="linha-relatorio">
+
+        <span>Eventos presenciados</span>
+
+        <strong>
+            {{ estado.eventos_vistos | length }}/6
+        </strong>
+
+    </div>
+
+
+    <div class="linha-relatorio">
+
+        <span>Cápsula de emergência</span>
+
+        <strong>
+
+            {% if 5 in estado.puzzles_concluidos %}
+
+                Preparada
+
+            {% else %}
+
+                Não preparada
+
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+
+    <!-- RELATORIO DAS MENSAGENS -->
+
+    <h3>Correspondências pessoais</h3>
+
+    {% for mensagem in estado.mensagens %}
+
+        <div class="linha-relatorio">
+
+            <span>
+                {{ destinatarios[mensagem.id].nome }}
+            </span>
+
+            <strong>
+
+                {% if mensagem.enviada %}
+
+                    Transmitida
+
+                {% elif mensagem.escolha == 3 %}
+
+                    Silêncio
+
+                {% else %}
+
+                    Não preparada
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+    {% else %}
+
+        <p class="texto-secundario">
+            Nenhum contato recuperado.
+        </p>
+
+    {% endfor %}
+
+
+    <div class="linha-relatorio">
+
+        <span>Carta de Samir</span>
+
+        <strong>
+
+            {% if estado.anexo_soraya %}
+
+                Anexada
+
+            {% else %}
+
+                Não anexada
+
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+
+    <div class="linha-relatorio">
+
+        <span>Registros científicos</span>
+
+        <strong>
+
+            {% if estado.registros_transmitidos %}
+
+                Transmitidos
+
+            {% elif estado.registros == 2 %}
+
+                Destinados ao descarte
+
+            {% else %}
+
+                Não transmitidos
+
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+
+    <div class="linha-relatorio">
+
+        <span>Confissão</span>
+
+        <strong>
+
+            {% if estado.confissao_transmitida %}
+
+                Transmitida
+
+            {% else %}
+
+                Não transmitida
+
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+
+    <div class="linha-relatorio">
+
+        <span>Ecos restantes</span>
+
+        <strong>{{ estado.ecos }}</strong>
+
+    </div>
+
+
+    <p class="texto-secundario">
+        Transmissões simuladas.
+        Recebimento pelos destinatários não confirmado.
+    </p>
+
+</section>
+
+
+<!-- ======================================
+     ENCERRAMENTO
+     ====================================== -->
+
+<section class="encerramento">
+
+    <p class="frase-final">
+        {{ desfecho.frase }}
+    </p>
+
+    <h2>Ecos do Vazio</h2>
+
+    <p class="texto-secundario">
+        Fim da expedição.
+    </p>
+
+    <form action="{{ url_for('nova_partida') }}"
+          method="POST">
+
+        <button type="submit">
+
+            Iniciar nova expedição
+
+        </button>
+
+    </form>
+
+</section>

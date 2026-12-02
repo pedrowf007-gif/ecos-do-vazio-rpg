@@ -472,3 +472,14 @@ Pela primeira vez, existe uma possibilidade concreta de abandonar a Orpheus.</ar
     {% include "comunicacoes.html" %}
 
 {% endif %}
+
+<!-- ======================================
+     CONFRONTO DEFINITIVO
+     ====================================== -->
+
+{% if estado.sala == 9
+      and cena == "confronto" %}
+
+    {% include "confronto.html" %}
+
+{% endif %}
