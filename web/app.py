@@ -1,3 +1,4 @@
+
 from flask import Flask, jsonify, request, render_template, redirect, url_for
 import atexit
 from narrativa import EVENTOS
@@ -10,6 +11,7 @@ from narrativa import SALAS, CONEXOES, DESCRICOES, ITENS
 from narrativa import PONTOS, PERGUNTAS, AVISOS
 from narrativa import DOCUMENTOS, PUZZLES
 from narrativa import FINAIS
+from narrativa import AVISOS_PUZZLES
 
 
 app = Flask(__name__)
@@ -98,6 +100,7 @@ def jogar():
         or documento not in estado_atual["documentos_lidos"]
     ):
         documento = None
+
     # Consulta o evento de terror pendente
 
     evento = EVENTOS.get(estado_atual["evento"])
@@ -117,7 +120,7 @@ def jogar():
         ):
             descricao_extra = dados_evento["depois"]
 
-                # Consulta as escolhas finais permitidas pelo motor C
+    # Consulta as escolhas finais permitidas pelo motor C
 
     escolhas_finais = []
 
@@ -139,6 +142,7 @@ def jogar():
     if confirmacao not in escolhas_finais:
         confirmacao = 0
 
+    # Consulta os avisos das interacoes e dos puzzles
 
     aviso = request.args.get("aviso", "")
 
@@ -169,11 +173,12 @@ def jogar():
         escolhas_finais=escolhas_finais,
         confirmacao=confirmacao,
         aviso=AVISOS.get(aviso, ""),
+        aviso_puzzle=AVISOS_PUZZLES.get(aviso),
         erro=aviso in (
             "erro",
             "cheio",
             "sequencia-incorreta"
-        )
+        ) or aviso.startswith("puzzle-falha-")
     )
 
 
@@ -286,9 +291,49 @@ def acao_pagina():
 
     resultado = funcao(jogo, *argumentos)
 
-    # Acao realizada com sucesso
+    # ========================================
+    # ACOES REALIZADAS COM SUCESSO
+    # ========================================
 
     if resultado:
+
+        codigo_aviso = nome
+
+        # Puzzles de sequencia
+
+        if nome == "sequencia":
+
+            codigo_aviso = f"puzzle-sucesso-{argumentos[0]}"
+
+        # Recuperacao de identidade
+
+        elif nome == "identificar":
+
+            codigo_aviso = "puzzle-sucesso-6"
+
+        # Puzzles que dependem do uso de objetos
+
+        elif nome == "usar":
+
+            # Abertura da porta criogenica
+
+            if (
+                estado_atual["sala"] == 1
+                and argumentos[0] == 1
+            ):
+
+                codigo_aviso = "puzzle-sucesso-1"
+
+            # Recuperacao dos dados cientificos
+
+            elif (
+                estado_atual["sala"] == 7
+                and argumentos[0] == 4
+            ):
+
+                codigo_aviso = "puzzle-dados"
+
+        # Retorna a descricao da localidade
 
         if nome in ("mover", "continuar"):
             cena = ""
@@ -311,22 +356,44 @@ def acao_pagina():
             url_for(
                 "jogar",
                 cena=cena,
-                aviso=nome
+                aviso=codigo_aviso
             ),
             code=303
         )
+
+    # ========================================
+    # FALHAS NOS PUZZLES
+    # ========================================
 
     # Sequencia incorreta de um puzzle disponivel
 
     if (
         nome == "sequencia"
+        and argumentos[0] in (2, 3, 4, 5)
         and argumentos[0] in estado_atual["puzzles_disponiveis"]
     ):
+
         return redirect(
             url_for(
                 "jogar",
                 cena=cena,
-                aviso="sequencia-incorreta"
+                aviso=f"puzzle-falha-{argumentos[0]}"
+            ),
+            code=303
+        )
+
+    # Tentativa incorreta de recuperar a identidade
+
+    if (
+        nome == "identificar"
+        and 6 in estado_atual["puzzles_disponiveis"]
+    ):
+
+        return redirect(
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso="puzzle-falha-6"
             ),
             code=303
         )
@@ -339,8 +406,13 @@ def acao_pagina():
             len(estado_atual["inventario"]) == 4
             and argumentos[0] in estado_atual["itens_sala"]
         ):
+
             return redirect(
-                url_for("jogar", cena=cena, aviso="cheio"),
+                url_for(
+                    "jogar",
+                    cena=cena,
+                    aviso="cheio"
+                ),
                 code=303
             )
 
@@ -367,6 +439,7 @@ def acao():
     dados = request.get_json(silent=True)
 
     if not isinstance(dados, dict):
+
         return jsonify(
             erro="Pedido invalido."
         ), 400
@@ -375,6 +448,7 @@ def acao():
     argumentos = dados.get("argumentos", [])
 
     if not isinstance(nome, str) or nome not in ACOES:
+
         return jsonify(
             erro="Acao desconhecida."
         ), 400
@@ -390,6 +464,7 @@ def acao():
             for v in argumentos
         )
     ):
+
         return jsonify(
             erro="Argumentos invalidos."
         ), 400
@@ -430,6 +505,7 @@ def encerrar():
     global jogo
 
     if jogo:
+
         lib.liberar_jogo(jogo)
         jogo = None
 

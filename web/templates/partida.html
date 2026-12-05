@@ -60,7 +60,29 @@
 
         <section class="area-narrativa">
 
-            {% if aviso %}
+            
+            {% if aviso_puzzle %}
+
+                <section class="resultado-puzzle {% if erro %}falha{% endif %}"
+                         role="status">
+
+                    <small>
+
+                        {% if erro %}
+                            SISTEMA // FALHA
+                        {% else %}
+                            SISTEMA // SUCESSO
+                        {% endif %}
+
+                    </small>
+
+                    <h3>{{ aviso_puzzle[0] }}</h3>
+
+                    <p>{{ aviso_puzzle[1] }}</p>
+
+                </section>
+
+            {% elif aviso %}
 
                 <p class="notificacao {% if erro %}falha{% endif %}"
                    role="status">
@@ -70,6 +92,7 @@
                 </p>
 
             {% endif %}
+
 
 
            <!-- FINAL DA PARTIDA -->

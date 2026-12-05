@@ -1626,3 +1626,99 @@ Todas as respostas pareciam igualmente corretas.""",
 
 
 AVISOS["final"] = ""
+
+
+# ========================================
+# FEEDBACK DOS PUZZLES
+# ========================================
+
+AVISOS_PUZZLES = {
+
+    # P1 - CRIOGENIA
+
+    "puzzle-sucesso-1": (
+        "PORTA DESBLOQUEADA",
+        "O mecanismo de emergência foi acionado. "
+        "Agora é possível acessar o corredor central."
+    ),
+
+    # P2 - ENERGIA
+
+    "puzzle-sucesso-2": (
+        "ENERGIA RESTAURADA",
+        "Os sistemas foram reativados corretamente. "
+        "O acesso ao setor inferior da Orpheus foi liberado."
+    ),
+
+    "puzzle-falha-2": (
+        "REATIVAÇÃO REJEITADA",
+        "A ordem de reativação está incorreta. "
+        "Consulte as instruções de manutenção e tente novamente."
+    ),
+
+    # P3 - LABORATORIO
+
+    "puzzle-sucesso-3": (
+        "PROTOCOLO CONCLUÍDO",
+        "Os procedimentos de quarentena foram executados corretamente. "
+        "Utilize o leitor portátil com a unidade de dados no inventário "
+        "para recuperar os registros científicos."
+    ),
+
+    "puzzle-falha-3": (
+        "PROTOCOLO REJEITADO",
+        "A ordem dos procedimentos está incorreta. "
+        "Consulte o relatório de descoberta e tente novamente."
+    ),
+
+    "puzzle-dados": (
+        "DADOS RECUPERADOS",
+        "Os registros científicos foram copiados com sucesso. "
+        "Leve a unidade de dados ao terminal da caixa-preta "
+        "no centro de comando."
+    ),
+
+    # P4 - CAIXA-PRETA
+
+    "puzzle-sucesso-4": (
+        "CAIXA-PRETA RECONSTRUÍDA",
+        "A ordem dos acontecimentos foi recuperada. "
+        "Um novo registro está disponível e o compartimento "
+        "de equipamentos de emergência foi desbloqueado."
+    ),
+
+    "puzzle-falha-4": (
+        "RECONSTRUÇÃO REJEITADA",
+        "Os fragmentos não estão em ordem cronológica. "
+        "Analise os acontecimentos registrados e tente novamente."
+    ),
+
+    # P5 - CAPSULA
+
+    "puzzle-sucesso-5": (
+        "CÁPSULA OPERACIONAL",
+        "Todos os procedimentos de emergência foram concluídos. "
+        "A cápsula está preparada para lançamento."
+    ),
+
+    "puzzle-falha-5": (
+        "SIMULAÇÃO REJEITADA",
+        "A sequência de preparação está incorreta. "
+        "Consulte o manual da cápsula de emergência. "
+        "Os componentes permanecem instalados."
+    ),
+
+    # P6 - IDENTIDADE
+
+    "puzzle-sucesso-6": (
+        "IDENTIDADE RECUPERADA",
+        "Os dados informados correspondem aos registros "
+        "do manifesto da tripulação."
+    ),
+
+    "puzzle-falha-6": (
+        "IDENTIFICAÇÃO REJEITADA",
+        "Os dados informados não correspondem ao ocupante. "
+        "Revise a plaqueta criogênica e os registros recuperados."
+    )
+}
