@@ -289,6 +289,7 @@ Por trás de seu ruído, existe apenas o silêncio."""
 }
 
 
+
 # Perguntas iniciais para Ishaan
 PERGUNTAS = {
     "onde": {
@@ -296,9 +297,25 @@ PERGUNTAS = {
         "resposta": """— Você está a bordo da nave de exploração Orpheus. Minha memória da missão está incompleta. Podemos procurar juntos."""
     },
 
+    "ishaan": {
+        "pergunta": "O que é você?",
+        "resposta": """— Sou Ishaan, a inteligência artificial operacional da Orpheus. Minhas funções incluem supervisionar os sistemas da nave, auxiliar a tripulação e garantir a segurança da expedição.
+
+— Admito que, diante das circunstâncias, não tenho desempenhado essa última função particularmente bem."""
+    },
+
     "quem": {
         "pergunta": "Quem sou eu?",
         "resposta": """— Não consigo consultar o manifesto da tripulação. Não quero inventar uma resposta para uma pergunta tão importante."""
+    },
+
+    "objetivo": {
+        "pergunta": "O que devo fazer agora?",
+        "resposta": """— Essa é uma excelente pergunta. Infelizmente, meus registros operacionais estão bastante desatualizados.
+
+— Em situações de emergência, o protocolo determina que devemos procurar o responsável pela expedição.
+
+— Talvez devêssemos encontrar o capitão. Ele certamente saberá o que fazer."""
     },
 
     "sair": {
@@ -306,6 +323,7 @@ PERGUNTAS = {
         "resposta": """— A porta está sem alimentação. Procure uma ferramenta com encaixe triangular."""
     }
 }
+
 
 
 # Respostas das interacoes
