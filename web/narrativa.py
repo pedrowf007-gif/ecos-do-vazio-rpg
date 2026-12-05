@@ -1273,42 +1273,140 @@ Você prefere concentrar sua atenção nos terminais."""
 # COMUNICACOES E ECOS
 # ========================================
 
+
 DESTINATARIOS = {
     1: {
         "nome": "Peter Wagner",
-        "relacao": "Marido de Jadir Peixes"
+        "relacao": "Marido de Jadir Peixes",
+
+        "verdade": """Peter, Jadir não sobreviveu. Uma entidade desconhecida assimilou os membros da expedição.
+
+Os registros mostram que ela resistiu até os últimos momentos, tentando proteger aqueles que ainda podia salvar.
+
+Sinto muito que estas palavras sejam tudo o que posso lhe entregar.""",
+
+        "sobria": """Peter, lamento informar que Jadir não retornará da expedição.
+
+Ela permaneceu ao lado da tripulação durante a emergência e fez tudo que estava ao seu alcance para protegê-la."""
     },
 
     2: {
         "nome": "Daniel",
-        "relacao": "Filho de Branco Miguelos"
+        "relacao": "Filho de Branco Miguelos",
+
+        "verdade": """Daniel, seu pai encontrou uma forma de vida que nossa ciência ainda não é capaz de compreender.
+
+Aquela descoberta acabou custando sua vida.
+
+Entre seus pertences, encontrei uma mensagem destinada a você. Gostaria que pudesse conhecer as circunstâncias de sua morte, por mais difíceis que sejam de aceitar.""",
+
+        "sobria": """Daniel, seu pai faleceu durante a expedição.
+
+Seus registros demonstram a dedicação que sempre teve à pesquisa.
+
+Encontrei uma mensagem que ele deixou para você. Espero que suas palavras possam acompanhá-lo nos próximos anos."""
     },
 
     3: {
         "nome": "Soraya",
-        "relacao": "Filha de Samir Astaris"
+        "relacao": "Filha de Samir Astaris",
+
+        "verdade": """Soraya, seu pai morreu tentando impedir que uma entidade desconhecida escapasse da contenção.
+
+Ele manteve os sistemas operacionais quando tudo parecia perdido.
+
+Entre seus pertences, encontrei indícios de que desejava reencontrá-la.
+
+Lamento que não tenha recebido essa oportunidade.""",
+
+        "sobria": """Soraya, Samir não sobreviveu à emergência a bordo da Orpheus.
+
+Até seus últimos momentos, dedicou-se a proteger a tripulação.
+
+Sei que havia coisas que ele ainda desejava resolver com você.
+
+Sinto muito que não tenha conseguido voltar."""
     },
 
     4: {
         "nome": "Nádia",
-        "relacao": "Irmã de Samir Astaris"
+        "relacao": "Irmã de Samir Astaris",
+
+        "verdade": """Nádia, seu irmão não sobreviveu.
+
+Uma entidade desconhecida tomou a tripulação, e Samir utilizou seus últimos momentos para manter os mecanismos de contenção ativos.
+
+Se ainda existe alguma esperança para esta nave, devemos parte dela ao trabalho dele.""",
+
+        "sobria": """Nádia, lamento comunicar a morte de Samir durante a expedição.
+
+Seu irmão permaneceu trabalhando mesmo quando os sistemas começaram a falhar.
+
+Sua experiência e dedicação fizeram diferença para todos a bordo."""
     },
 
     5: {
         "nome": "Akemi",
-        "relacao": "Mãe de Naomi Sato"
+        "relacao": "Mãe de Naomi Sato",
+
+        "verdade": """Akemi, sua filha foi uma das primeiras pessoas a perceber que algo estava acontecendo com a tripulação.
+
+Naomi tentou compreender os efeitos de uma entidade desconhecida sobre seus companheiros, mas não conseguiu escapar dela.
+
+Lamento profundamente ter de comunicar sua morte.""",
+
+        "sobria": """Akemi, sinto muito.
+
+Naomi faleceu durante uma emergência a bordo da Orpheus.
+
+Ela continuou exercendo sua função e cuidando dos demais tripulantes mesmo diante das circunstâncias mais difíceis."""
     },
 
     6: {
         "nome": "Adrian",
-        "relacao": "Seu irmão"
+        "relacao": "Seu irmão",
+
+        "verdade": """Adrian, estou vivo.
+
+Não consigo recordar tudo o que aconteceu, mas os registros mostram que uma entidade desconhecida assimilou a tripulação.
+
+A expedição está perdida.
+
+Se receber esta mensagem, procure Evelyn. Não sei se conseguirei voltar.""",
+
+        "sobria": """Adrian, sobrevivi à emergência, mas a expedição foi perdida.
+
+Minhas lembranças ainda estão confusas.
+
+Preciso que saiba que estou vivo.
+
+Por favor, procure Evelyn. Não sei quando, ou se, poderei retornar."""
     },
 
     7: {
         "nome": "Evelyn",
-        "relacao": "Sua filha"
+        "relacao": "Sua filha",
+
+        "verdade": """Evelyn, sou eu.
+
+Algo que não compreendemos encontrou nossa nave. As outras pessoas não sobreviveram.
+
+Eu queria poder explicar tudo pessoalmente, mas não sei se terei essa oportunidade.
+
+Encontrei uma antiga mensagem em que prometia voltar para você.
+
+Queria ter cumprido essa promessa.""",
+
+        "sobria": """Evelyn, seu pai está vivo.
+
+A expedição não terminou como esperávamos, e talvez eu não consiga voltar.
+
+Sei que fiz promessas demais e estive ausente por muito tempo.
+
+Espero que nunca tenha acreditado que você era menos importante para mim do que as estrelas."""
     }
 }
+
 
 
 # Descricoes das escolhas realizadas

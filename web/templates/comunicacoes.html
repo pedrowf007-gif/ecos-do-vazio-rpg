@@ -50,21 +50,16 @@
 
             <!-- PREVIA DAS MENSAGENS -->
 
+            
+            <!-- PREVIA DAS MENSAGENS -->
+
             {% if 15 in estado.documentos_lidos %}
 
                 <div class="previa-mensagem">
 
                     <small>REVELAR A VERDADE</small>
 
-                    {% if id <= 5 %}
-
-                        <p>Seu familiar não sobreviveu. Os registros mostram que uma entidade desconhecida assimilou os tripulantes.</p>
-
-                    {% else %}
-
-                        <p>Estou vivo. A expedição foi perdida. Uma entidade desconhecida assimilou os demais tripulantes. Não sei se voltarei.</p>
-
-                    {% endif %}
+                    <p style="white-space: pre-line;">{{ contato.verdade }}</p>
 
                 </div>
 
@@ -73,15 +68,7 @@
 
                     <small>MENSAGEM SÓBRIA</small>
 
-                    {% if id <= 5 %}
-
-                        <p>Seu familiar não sobreviveu à missão. A tripulação tentou proteger uns aos outros.</p>
-
-                    {% else %}
-
-                        <p>Estou vivo. A expedição foi perdida. Não sei se voltarei.</p>
-
-                    {% endif %}
+                    <p style="white-space: pre-line;">{{ contato.sobria }}</p>
 
                 </div>
 
@@ -93,6 +80,7 @@
                 </p>
 
             {% endif %}
+
 
 
             <!-- CONFIGURACAO DA MENSAGEM -->
