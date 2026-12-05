@@ -434,14 +434,30 @@ int puzzle_disponivel(Jogo *j, int puzzle) {
 }
 
 // Verifica a sequencia selecionada pelo jogador
+
+// Verifica a sequencia selecionada pelo jogador
 int resolver_sequencia(Jogo *j, int puzzle,
                        int a, int b, int c) {
 
-    if (!puzzle_disponivel(j, puzzle) ||
-        a != 1 || b != 2 || c != 3)
+    // Verifica se o puzzle esta disponivel
+    if (!puzzle_disponivel(j, puzzle))
         return 0;
 
+    // A caixa-preta utiliza uma sequencia diferente
+    if (puzzle == P_CAIXA_PRETA) {
+
+        if (a != 3 || b != 1 || c != 2)
+            return 0;
+
+    } else {
+
+        // Sequencia dos demais puzzles
+        if (a != 1 || b != 2 || c != 3)
+            return 0;
+    }
+
     switch (puzzle) {
+
         case P_ENERGIA:
             j->energia_restaurada = 1;
             return 1;
@@ -463,6 +479,7 @@ int resolver_sequencia(Jogo *j, int puzzle,
             return 0;
     }
 }
+
 
 // Autoriza o acesso a contencao
 int autorizar_contencao(Jogo *j) {

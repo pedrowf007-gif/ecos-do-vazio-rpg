@@ -1,3 +1,4 @@
+
 from app import app
 from narrativa import FINAIS, EVENTOS
 from werkzeug.datastructures import MultiDict
@@ -126,7 +127,10 @@ def preparar_partida(identidade, capsula):
         agir("plaqueta", [], "camara")
 
     agir("coletar", [1], "armario")
-    agir("usar", [1], "porta")
+
+    html = agir("usar", [1], "porta")
+
+    assert "PORTA DESBLOQUEADA" in html
 
     mover(2)
     mover(3)
@@ -153,15 +157,25 @@ def preparar_partida(identidade, capsula):
 
     # Sequencia incorreta
 
-    agir("sequencia", [2, 3, 2, 1], "quadro")
+    html = agir(
+        "sequencia",
+        [2, 3, 2, 1],
+        "quadro"
+    )
 
     assert 2 not in estado()["puzzles_concluidos"]
+    assert "REATIVAÇÃO REJEITADA" in html
 
     # Sequencia correta
 
-    agir("sequencia", [2, 1, 2, 3], "quadro")
+    html = agir(
+        "sequencia",
+        [2, 1, 2, 3],
+        "quadro"
+    )
 
     assert 2 in estado()["puzzles_concluidos"]
+    assert "ENERGIA RESTAURADA" in html
 
     agir("coletar", [4], "bancada")
 
@@ -204,10 +218,35 @@ def preparar_partida(identidade, capsula):
 
     agir("coletar", [5], "quarentena")
 
-    agir("sequencia", [3, 1, 2, 3], "quarentena")
-    agir("usar", [4], "quarentena")
+    # Protocolo incorreto
+
+    html = agir(
+        "sequencia",
+        [3, 3, 2, 1],
+        "quarentena"
+    )
+
+    assert not estado()["protocolo"]
+    assert "PROTOCOLO REJEITADO" in html
+
+    # Protocolo correto
+
+    html = agir(
+        "sequencia",
+        [3, 1, 2, 3],
+        "quarentena"
+    )
+
+    assert estado()["protocolo"]
+    assert not estado()["dados"]
+    assert "PROTOCOLO CONCLUÍDO" in html
+
+    # Recuperacao dos dados
+
+    html = agir("usar", [4], "quarentena")
 
     assert estado()["dados"]
+    assert "DADOS RECUPERADOS" in html
 
     ler(13, "quarentena")
 
@@ -219,17 +258,72 @@ def preparar_partida(identidade, capsula):
 
     assert 4 in estado()["eventos_vistos"]
 
-    # Caixa-preta
+    # ========================================
+    # CAIXA-PRETA
+    # ========================================
+
+    # Nao permite resolver antes da instalacao
+
+    agir("sequencia", [4, 3, 1, 2], "caixa-preta")
+
+    assert 4 not in estado()["puzzles_concluidos"]
 
     agir("usar", [5], "caixa-preta")
 
     ler(14, "caixa-preta")
 
-    agir("sequencia", [4, 1, 2, 3], "caixa-preta")
+    # Verifica os novos fragmentos
+
+    html = pagina(
+        "/jogar?cena=caixa-preta&documento=14"
+    )
+
+    assert "FRAGMENTO B — JADIR PEIXES" in html
+    assert "FRAGMENTO C — SISTEMA" in html
+    assert "FRAGMENTO A — SAMIR ASTARIS" in html
+
+    # Testa a ordem alfabetica incorreta
+
+    antes = estado()
+
+    html = agir(
+        "sequencia",
+        [4, 1, 2, 3],
+        "caixa-preta"
+    )
+
+    assert estado() == antes
+
+    assert 4 not in estado()["puzzles_concluidos"]
+    assert estado()["ano"] == 0
+    assert 7 not in estado()["itens_sala"]
+
+    assert "RECONSTRUÇÃO REJEITADA" in html
+
+    # Testa a nova sequencia correta: C, A, B
+
+    html = agir(
+        "sequencia",
+        [4, 3, 1, 2],
+        "caixa-preta"
+    )
+
+    assert 4 in estado()["puzzles_concluidos"]
+    assert "CAIXA-PRETA RECONSTRUÍDA" in html
+
+    assert 7 in estado()["itens_sala"]
 
     ler(15, "caixa-preta")
 
     assert estado()["ano"] == 2150
+
+    # Impede a repeticao do puzzle concluido
+
+    antes = estado()
+
+    agir("sequencia", [4, 3, 1, 2], "caixa-preta")
+
+    assert estado() == antes
 
     # H06
 
@@ -266,9 +360,27 @@ def preparar_partida(identidade, capsula):
 
     if identidade:
 
-        agir("identificar", [1, 1], "manifesto")
+        # Identificacao incorreta
+
+        html = agir(
+            "identificar",
+            [2, 1],
+            "manifesto"
+        )
+
+        assert 6 not in estado()["puzzles_concluidos"]
+        assert "IDENTIFICAÇÃO REJEITADA" in html
+
+        # Identificacao correta
+
+        html = agir(
+            "identificar",
+            [1, 1],
+            "manifesto"
+        )
 
         assert 6 in estado()["puzzles_concluidos"]
+        assert "IDENTIDADE RECUPERADA" in html
 
         ler(17, "manifesto")
 
@@ -286,9 +398,31 @@ def preparar_partida(identidade, capsula):
         agir("usar", [6], "painel-capsula")
         agir("usar", [7], "painel-capsula")
 
-        agir("sequencia", [5, 1, 2, 3], "navegacao")
+        # Preparacao incorreta
+
+        html = agir(
+            "sequencia",
+            [5, 3, 2, 1],
+            "navegacao"
+        )
+
+        assert 5 not in estado()["puzzles_concluidos"]
+
+        assert 6 in estado()["instalados"]
+        assert 7 in estado()["instalados"]
+
+        assert "SIMULAÇÃO REJEITADA" in html
+
+        # Preparacao correta
+
+        html = agir(
+            "sequencia",
+            [5, 1, 2, 3],
+            "navegacao"
+        )
 
         assert 5 in estado()["puzzles_concluidos"]
+        assert "CÁPSULA OPERACIONAL" in html
 
         mover(6)
 
@@ -451,6 +585,8 @@ if __name__ == "__main__":
     assert len(estado()["eventos_vistos"]) == 6
 
     print("Exploracao completa: OK!")
+    print("Feedback de todos os puzzles: OK!")
+    print("Nova sequencia da caixa-preta: OK!")
 
     # Final Ascensao
 

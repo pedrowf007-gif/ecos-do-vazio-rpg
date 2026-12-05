@@ -503,21 +503,23 @@ Não desligue a contenção.
 Ishaan, desculpa por deixar você sozinha."""
     },
 
+    
     14: {
         "titulo": "Fragmentos da caixa-preta",
         "autor": "Sistema de registro da Orpheus",
-        "texto": """FRAGMENTO C — JADIR PEIXES
+        "texto": """FRAGMENTO B — JADIR PEIXES
 
 Com os selos auxiliares ainda ativos, levamos o capitão para a criogenia.
 
-FRAGMENTO A — SISTEMA
+FRAGMENTO C — SISTEMA
 
 Travas principais abertas por autorização do capitão.
 
-FRAGMENTO B — SAMIR ASTARIS
+FRAGMENTO A — SAMIR ASTARIS
 
 Após a abertura, mantive os selos auxiliares ativos."""
     },
+
 
     15: {
         "titulo": "Registro final da expedição",
@@ -987,6 +989,7 @@ PUZZLES.update({
     },
 
 
+    
     4: {
         "titulo": "Reconstrução da caixa-preta",
 
@@ -996,13 +999,14 @@ PUZZLES.update({
         ),
 
         "opcoes": [
-            (3, "Fragmento C"),
+            (2, "Fragmento B"),
             (1, "Fragmento A"),
-            (2, "Fragmento B")
+            (3, "Fragmento C")
         ],
 
         "botao": "Reconstruir registro"
     },
+
 
 
     5: {

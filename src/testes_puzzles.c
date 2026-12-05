@@ -1,3 +1,4 @@
+
 #include <assert.h>
 #include <stdio.h>
 #include "jogo.h"
@@ -126,7 +127,9 @@ static Jogo *testar_rota_principal(void) {
 
     mover_teste(j, COMANDO, 0);
 
-    assert(!resolver_sequencia(j, P_CAIXA_PRETA, 1, 2, 3));
+    // Nem a sequencia correta pode ser utilizada
+    // antes da instalacao da unidade de dados
+    assert(!resolver_sequencia(j, P_CAIXA_PRETA, 3, 1, 2));
 
     // Testa evento no laboratorio
     mover_teste(j, LABORATORIO, 4);
@@ -140,13 +143,25 @@ static Jogo *testar_rota_principal(void) {
     assert(ler_documento(j, 14));
     assert(!ler_documento(j, 15));
 
-    assert(!resolver_sequencia(j, P_CAIXA_PRETA, 3, 1, 2));
-    assert(local_item(j, MODULO) == BLOQUEADO);
+    // A ordem alfabetica A, B, C deve ser rejeitada
+    assert(!resolver_sequencia(j, P_CAIXA_PRETA, 1, 2, 3));
 
-    assert(resolver_sequencia(j, P_CAIXA_PRETA, 1, 2, 3));
+    assert(!puzzle_concluido(j, P_CAIXA_PRETA));
+    assert(local_item(j, MODULO) == BLOQUEADO);
+    assert(local_item(j, UNIDADE_DADOS) == INSTALADO);
+    assert(ano_atual(j) == 0);
+    assert(!documento_disponivel(j, 15));
+
+    // Nova sequencia correta: C, A, B
+    assert(resolver_sequencia(j, P_CAIXA_PRETA, 3, 1, 2));
+
+    assert(puzzle_concluido(j, P_CAIXA_PRETA));
     assert(ano_atual(j) == 2150);
     assert(local_item(j, MODULO) == COMANDO);
     assert(ler_documento(j, 15));
+
+    // Nao permite resolver novamente
+    assert(!resolver_sequencia(j, P_CAIXA_PRETA, 3, 1, 2));
 
     // Contencao exige o registro de Samir
     assert(!autorizar_contencao(j));
@@ -179,6 +194,7 @@ void testar_puzzles(void) {
     Jogo *j = testar_rota_principal();
 
     printf("Rota obrigatoria sem identidade e capsula: OK!\n");
+    printf("Nova sequencia da caixa-preta: OK!\n");
 
     // Descoberta da identidade
     assert(puzzle_disponivel(j, P_IDENTIDADE));

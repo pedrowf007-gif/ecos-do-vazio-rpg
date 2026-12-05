@@ -1,3 +1,4 @@
+
 from motor import lib, criar_partida, obter_estado
 
 jogo = criar_partida()
@@ -69,13 +70,34 @@ try:
 
     mover(6)
 
-    # Resolve a caixa-preta
+    # Caixa-preta bloqueada antes da instalacao
+    assert not lib.resolver_sequencia(jogo, 4, 3, 1, 2)
+
+    # Instala a unidade de dados
     assert lib.usar_item(jogo, 5)
-    assert lib.resolver_sequencia(jogo, 4, 1, 2, 3)
+
+    # Testa a ordem alfabetica incorreta: A, B, C
+    assert not lib.resolver_sequencia(jogo, 4, 1, 2, 3)
+
+    assert 4 not in obter_estado(jogo)["puzzles_concluidos"]
+    assert obter_estado(jogo)["ano"] == 0
+    assert lib.local_item(jogo, 7) == -2
+    assert lib.local_item(jogo, 5) == -1
+
+    # Testa a nova sequencia correta: C, A, B
+    assert lib.resolver_sequencia(jogo, 4, 3, 1, 2)
+
+    assert 4 in obter_estado(jogo)["puzzles_concluidos"]
+    assert lib.local_item(jogo, 7) == 6
+
     assert lib.ler_documento(jogo, 15)
 
     assert obter_estado(jogo)["ano"] == 2150
 
+    # Impede a repeticao do puzzle concluido
+    assert not lib.resolver_sequencia(jogo, 4, 3, 1, 2)
+
+    print("Nova sequencia da caixa-preta: OK!")
     print("Python + puzzles: OK!")
 
     # Testa a pilha de Ecos
