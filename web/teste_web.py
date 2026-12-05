@@ -485,6 +485,156 @@ def testar_ecos():
 
 
 # ========================================
+# TESTE DO FORMULARIO UNIFICADO
+# ========================================
+
+def testar_comunicacoes_unificadas():
+
+    antes = estado()
+
+    assert antes["ecos"] == 0
+
+    # Prepara varias decisoes simultaneamente
+
+    dados = {
+        "mensagem_1": "2",
+        "mensagem_3": "1",
+        "anexo_soraya": "1",
+        "registros": "1"
+    }
+
+    identidade = 6 in antes["puzzles_concluidos"]
+
+    if identidade:
+        dados["confissao"] = "1"
+
+    resposta = cliente.post(
+        "/comunicacoes",
+        data=dados,
+        follow_redirects=True
+    )
+
+    assert resposta.status_code == 200
+
+    html = resposta.get_data(as_text=True)
+
+    assert "Todas as alterações foram registradas." in html
+
+    # Verifica as decisoes armazenadas
+
+    assert mensagem(1) == 2
+    assert mensagem(3) == 1
+    assert estado()["anexo_soraya"] == 1
+    assert estado()["registros"] == 1
+
+    quantidade = 3
+
+    if identidade:
+
+        assert estado()["confissao"] == 1
+
+        quantidade = 4
+
+    assert estado()["ecos"] == quantidade
+
+    # Nenhuma mensagem foi transmitida ainda
+
+    for registro in estado()["mensagens"]:
+        assert not registro["enviada"]
+
+    assert not estado()["registros_transmitidos"]
+    assert not estado()["confissao_transmitida"]
+
+    # Repetir o formulario nao cria novos Ecos
+
+    salvo = estado()
+
+    resposta = cliente.post(
+        "/comunicacoes",
+        data=dados,
+        follow_redirects=True
+    )
+
+    html = resposta.get_data(as_text=True)
+
+    assert "Nenhuma decisão foi modificada." in html
+
+    assert estado() == salvo
+
+    # Verifica se uma falha desfaz as alteracoes
+    # realizadas anteriormente no mesmo formulario
+
+    resposta = cliente.post(
+        "/comunicacoes",
+        data={
+            "mensagem_1": "1",
+            "mensagem_3": "0",
+            "anexo_soraya": "0"
+        },
+        follow_redirects=True
+    )
+
+    html = resposta.get_data(as_text=True)
+
+    assert "Não foi possível registrar as decisões." in html
+
+    assert estado() == salvo
+
+    # Desfaz as decisoes na ordem inversa
+
+    if identidade:
+
+        agir("eco", [], "comunicacoes")
+
+        assert estado()["confissao"] == 0
+        assert estado()["ecos"] == 3
+
+    # Desfaz os registros cientificos
+
+    agir("eco", [], "comunicacoes")
+
+    assert estado()["registros"] == 0
+    assert estado()["ecos"] == 2
+
+    # Desfaz a mensagem de Soraya e seu anexo
+
+    agir("eco", [], "comunicacoes")
+
+    assert mensagem(3) == 0
+    assert estado()["anexo_soraya"] == 0
+    assert estado()["ecos"] == 1
+
+    # Desfaz a mensagem de Peter
+
+    agir("eco", [], "comunicacoes")
+
+    assert mensagem(1) == 0
+    assert estado()["ecos"] == 0
+
+    # Todas as decisoes anteriores foram recuperadas
+
+    assert estado() == antes
+
+    # Verifica uma tentativa de usar um campo
+    # indisponivel antes de descobrir a identidade
+
+    if not identidade:
+
+        cliente.post(
+            "/comunicacoes",
+            data={"confissao": "1"},
+            follow_redirects=True
+        )
+
+        assert estado() == antes
+
+    print("Formulario unificado e Ecos: OK!")
+
+
+
+
+
+# ========================================
 # TESTE DOS FINAIS
 # ========================================
 
@@ -564,9 +714,11 @@ if __name__ == "__main__":
 
     print("Templates: OK!")
 
-    # Final Redencao
+ # Final Redencao
 
     preparar_partida(False, False)
+
+    testar_comunicacoes_unificadas()
 
     testar_ecos()
 
@@ -574,9 +726,11 @@ if __name__ == "__main__":
 
     testar_final(1, 1, False)
 
-    # Final Fuga e exploracao completa
+ # Final Fuga e exploracao completa
 
     preparar_partida(True, True)
+
+    testar_comunicacoes_unificadas()
 
     testar_final(1, 2, True)
 

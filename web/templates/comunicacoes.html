@@ -1,3 +1,4 @@
+
 <!-- ======================================
      TERMINAL DE COMUNICACOES
      ====================================== -->
@@ -15,91 +16,77 @@
 </div>
 
 <p class="texto-secundario">
-    Todas as escolhas permanecem pendentes.
+    Configure suas escolhas e confirme todas ao final.
     Nenhuma transmissão será realizada neste momento.
 </p>
 
 
-<!-- ======================================
-     MENSAGENS PESSOAIS
-     ====================================== -->
+<!-- FORMULARIO UNIFICADO -->
 
-<section class="secao-cena">
-
-    <h3>Correspondências pessoais</h3>
-
-    {% for mensagem in estado.mensagens %}
-
-        {% set id = mensagem.id %}
-        {% set contato = destinatarios[id] %}
-
-        <details class="contato-comunicacao">
-
-            <summary>
-
-                <strong>{{ contato.nome }}</strong>
-
-                <small>{{ contato.relacao }}</small>
-
-                <span class="estado-mensagem">
-                    {{ escolhas_mensagem[mensagem.escolha] }}
-                </span>
-
-            </summary>
+<form action="{{ url_for('salvar_comunicacoes') }}"
+      method="POST">
 
 
-            <!-- PREVIA DAS MENSAGENS -->
+    <!-- ======================================
+         MENSAGENS PESSOAIS
+         ====================================== -->
 
-            
-            <!-- PREVIA DAS MENSAGENS -->
+    <section class="secao-cena">
 
-            {% if 15 in estado.documentos_lidos %}
+        <h3>Correspondências pessoais</h3>
 
-                <div class="previa-mensagem">
+        {% for mensagem in estado.mensagens %}
 
-                    <small>REVELAR A VERDADE</small>
+            {% set id = mensagem.id %}
+            {% set contato = destinatarios[id] %}
 
-                    <p style="white-space: pre-line;">{{ contato.verdade }}</p>
+            <details class="contato-comunicacao">
 
-                </div>
+                <summary>
 
+                    <strong>{{ contato.nome }}</strong>
 
-                <div class="previa-mensagem">
+                    <small>{{ contato.relacao }}</small>
 
-                    <small>MENSAGEM SÓBRIA</small>
+                    <span class="estado-mensagem">
+                        {{ escolhas_mensagem[mensagem.escolha] }}
+                    </span>
 
-                    <p style="white-space: pre-line;">{{ contato.sobria }}</p>
-
-                </div>
-
-            {% else %}
-
-                <p class="texto-secundario">
-                    Ainda não existem informações suficientes
-                    para comunicar o destino da tripulação.
-                </p>
-
-            {% endif %}
+                </summary>
 
 
+                <!-- MENSAGENS PERSONALIZADAS -->
 
-            <!-- CONFIGURACAO DA MENSAGEM -->
+                {% if 15 in estado.documentos_lidos %}
 
-            <form action="{{ url_for('acao_pagina') }}"
-                  method="POST">
+                    <div class="previa-mensagem">
 
-                <input type="hidden"
-                       name="acao"
-                       value="mensagem">
+                        <small>REVELAR A VERDADE</small>
 
-                <input type="hidden"
-                       name="cena"
-                       value="{{ cena }}">
+                        <p style="white-space: pre-line;">{{ contato.verdade }}</p>
 
-                <input type="hidden"
-                       name="argumentos"
-                       value="{{ id }}">
+                    </div>
 
+                    <div class="previa-mensagem">
+
+                        <small>MENSAGEM SÓBRIA</small>
+
+                        <p style="white-space: pre-line;">{{ contato.sobria }}</p>
+
+                    </div>
+
+                {% else %}
+
+                    <p class="texto-secundario">
+                        Ainda não existem informações
+                        suficientes para comunicar o
+                        destino da tripulação.
+                    </p>
+
+                {% endif %}
+
+
+                <!-- ESCOLHA DA MENSAGEM -->
 
                 <div class="campo-puzzle">
 
@@ -108,16 +95,15 @@
                     </label>
 
                     <select id="mensagem-{{ id }}"
-                            name="argumentos"
-                            required>
+                            name="mensagem_{{ id }}">
 
-                        <option value=""
-                                disabled
-                                {% if mensagem.escolha == 0 %}
-                                    selected
-                                {% endif %}>
-                            Selecionar
-                        </option>
+                        {% if mensagem.escolha == 0 %}
+
+                            <option value="0" selected>
+                                Pendente
+                            </option>
+
+                        {% endif %}
 
                         {% if 15 in estado.documentos_lidos %}
 
@@ -166,7 +152,7 @@
                         </label>
 
                         <select id="anexo-soraya"
-                                name="argumentos">
+                                name="anexo_soraya">
 
                             <option value="0"
                                 {% if not estado.anexo_soraya %}
@@ -191,176 +177,225 @@
                     </div>
 
                     <p class="texto-secundario">
-                        Caso escolha permanecer em silêncio,
-                        selecione também a opção de não anexar.
+                        A carta somente poderá acompanhar
+                        uma mensagem. Caso escolha permanecer
+                        em silêncio, ela não será anexada.
                     </p>
 
-                    <a class="acao-textual"
-                       href="{{ url_for(
-                           'jogar',
-                           cena=cena,
-                           documento=4
-                       ) }}">
 
-                        Reler o rascunho de Samir
+                    <!-- RELEITURA SEM SAIR DO FORMULARIO -->
 
-                    </a>
+                    <details class="contato-comunicacao">
 
-                {% else %}
+                        <summary>
+                            Reler o rascunho de Samir
+                        </summary>
 
-                    <input type="hidden"
-                           name="argumentos"
-                           value="0">
+                        <article class="texto-narrativo">{{ documentos[4].texto }}</article>
+
+                    </details>
 
                 {% endif %}
 
+            </details>
 
-                <button type="submit"
-                        class="confirmar-puzzle">
+        {% else %}
 
-                    Registrar decisão
+            <p class="texto-secundario">
+                Nenhum contato recuperado.
+                Investigue as correspondências
+                pessoais dos tripulantes.
+            </p>
 
-                </button>
+        {% endfor %}
 
-            </form>
-
-        </details>
-
-    {% else %}
-
-        <p class="texto-secundario">
-            Nenhum contato recuperado.
-            Investigue as correspondências pessoais
-            dos tripulantes.
-        </p>
-
-    {% endfor %}
-
-</section>
+    </section>
 
 
-<!-- ======================================
-     REGISTROS CIENTIFICOS
-     ====================================== -->
+    <!-- ======================================
+         REGISTROS CIENTIFICOS
+         ====================================== -->
 
-<section class="secao-cena">
+    <section class="secao-cena">
 
-    <h3>Registros científicos</h3>
+        <h3>Registros científicos</h3>
 
-    {% if estado.dados %}
+        {% if estado.dados %}
 
-        <article class="texto-narrativo">Os dados recuperados contêm informações sobre o organismo X-01.
+            <article class="texto-narrativo">Os dados recuperados contêm informações sobre o organismo X-01.
 
 Talvez esses registros possam ajudar outras pessoas a compreender o que aconteceu aqui.
 
 Talvez algumas descobertas devam permanecer desconhecidas.</article>
 
-        <p class="estado-decisao">
+            <p class="estado-decisao">
 
-            Decisão atual:
+                Decisão registrada:
 
-            <strong>
-                {{ escolhas_registros[estado.registros] }}
-            </strong>
+                <strong>
+                    {{ escolhas_registros[estado.registros] }}
+                </strong>
 
-        </p>
+            </p>
 
-        <div class="escolhas">
+            <div class="campo-puzzle">
 
-            {% if estado.registros != 1 %}
+                <label for="registros">
+                    Destino dos registros científicos
+                </label>
 
-                {{ acao(
-                    "registros",
-                    [1],
-                    "Transmitir os registros científicos"
-                ) }}
+                <select id="registros"
+                        name="registros">
 
-            {% endif %}
+                    {% if estado.registros == 0 %}
 
-            {% if estado.registros != 2 %}
+                        <option value="0" selected>
+                            Pendente
+                        </option>
 
-                {{ acao(
-                    "registros",
-                    [2],
-                    "Apagar os registros científicos"
-                ) }}
+                    {% endif %}
 
-            {% endif %}
+                    <option value="1"
+                        {% if estado.registros == 1 %}
+                            selected
+                        {% endif %}>
 
-        </div>
+                        Transmitir os registros científicos
 
-    {% else %}
+                    </option>
 
-        <p class="texto-secundario">
-            Nenhum registro científico recuperado.
-        </p>
+                    <option value="2"
+                        {% if estado.registros == 2 %}
+                            selected
+                        {% endif %}>
 
-    {% endif %}
+                        Apagar os registros científicos
 
-</section>
+                    </option>
+
+                </select>
+
+            </div>
+
+        {% else %}
+
+            <p class="texto-secundario">
+                Nenhum registro científico recuperado.
+            </p>
+
+        {% endif %}
+
+    </section>
 
 
-<!-- ======================================
-     CONFISSAO OPCIONAL
-     ====================================== -->
+    <!-- ======================================
+         CONFISSAO OPCIONAL
+         ====================================== -->
 
-{% if 6 in estado.puzzles_concluidos %}
+    {% if 6 in estado.puzzles_concluidos %}
 
-    <section class="secao-cena">
+        <section class="secao-cena">
 
-        <h3>Responsabilidade pela expedição</h3>
+            <h3>Responsabilidade pela expedição</h3>
 
-        <article class="texto-narrativo">Você conhece seu nome.
+            <article class="texto-narrativo">Você conhece seu nome.
 
 Conhece também parte daquilo que fez.
 
 Ainda pode decidir se essas informações acompanharão os últimos registros da Orpheus.</article>
 
-        <div class="previa-mensagem">
+            <div class="previa-mensagem">
 
-            <small>CONFISSÃO</small>
+                <small>CONFISSÃO</small>
 
-            <p>Eu era o capitão. Minhas ações contribuíram para a tragédia. Não peço perdão. Peço que saibam a verdade.</p>
+                <p>Eu era o capitão. Minhas ações contribuíram para a tragédia. Não peço perdão. Peço que saibam a verdade.</p>
 
-        </div>
+            </div>
 
-        <p class="estado-decisao">
+            <p class="estado-decisao">
 
-            Decisão atual:
+                Decisão registrada:
 
-            <strong>
-                {{ escolhas_confissao[estado.confissao] }}
-            </strong>
+                <strong>
+                    {{ escolhas_confissao[estado.confissao] }}
+                </strong>
 
-        </p>
+            </p>
 
-        <div class="escolhas">
+            <div class="campo-puzzle">
 
-            {% if estado.confissao != 1 %}
+                <label for="confissao">
+                    Responsabilidade pela expedição
+                </label>
 
-                {{ acao(
-                    "confissao",
-                    [1],
-                    "Assumir a responsabilidade"
-                ) }}
+                <select id="confissao"
+                        name="confissao">
 
-            {% endif %}
+                    {% if estado.confissao == 0 %}
 
-            {% if estado.confissao != 2 %}
+                        <option value="0" selected>
+                            Pendente
+                        </option>
 
-                {{ acao(
-                    "confissao",
-                    [2],
-                    "Preservar o anonimato"
-                ) }}
+                    {% endif %}
 
-            {% endif %}
+                    <option value="1"
+                        {% if estado.confissao == 1 %}
+                            selected
+                        {% endif %}>
 
-        </div>
+                        Assumir a responsabilidade
 
-    </section>
+                    </option>
 
-{% endif %}
+                    <option value="2"
+                        {% if estado.confissao == 2 %}
+                            selected
+                        {% endif %}>
+
+                        Preservar o anonimato
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- ======================================
+         CONFIRMACAO UNIFICADA
+         ====================================== -->
+
+    {% if estado.mensagens
+          or estado.dados
+          or 6 in estado.puzzles_concluidos %}
+
+        <section class="secao-cena">
+
+            <h3>Confirmar escolhas</h3>
+
+            <p class="texto-secundario">
+                Todas as alterações serão registradas
+                simultaneamente. Ainda será possível
+                reconsiderá-las utilizando os Ecos.
+            </p>
+
+            <button type="submit"
+                    class="confirmar-puzzle">
+
+                Confirmar todas as decisões
+
+            </button>
+
+        </section>
+
+    {% endif %}
+
+</form>
 
 
 <!-- ======================================

@@ -1824,3 +1824,28 @@ AVISOS_PUZZLES = {
         "Revise a plaqueta criogênica e os registros recuperados."
     )
 }
+
+
+
+
+# ========================================
+# AVISOS DO FORMULARIO DE COMUNICACOES
+# ========================================
+
+AVISOS.update({
+
+    "comunicacoes-sucesso": (
+        "Todas as alterações foram registradas. "
+        "As transmissões permanecem pendentes."
+    ),
+
+    "comunicacoes-iguais": (
+        "Nenhuma decisão foi modificada."
+    ),
+
+    "comunicacoes-erro": (
+        "Não foi possível registrar as decisões. "
+        "Nenhuma nova alteração foi mantida. "
+        "Verifique as escolhas e tente novamente."
+    )
+})

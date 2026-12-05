@@ -177,7 +177,8 @@ def jogar():
         erro=aviso in (
             "erro",
             "cheio",
-            "sequencia-incorreta"
+            "sequencia-incorreta",
+            "comunicacoes-erro"
         ) or aviso.startswith("puzzle-falha-")
     )
 
@@ -425,11 +426,228 @@ def acao_pagina():
 
 
 # ========================================
+# FORMULARIO UNIFICADO DE COMUNICACOES
+# ========================================
+
+@app.post("/comunicacoes")
+def salvar_comunicacoes():
+
+    estado_atual = obter_estado(jogo)
+
+    # Retorna ao terminal com um aviso
+
+    def voltar(aviso):
+
+        return redirect(
+            url_for(
+                "jogar",
+                cena="comunicacoes",
+                aviso=aviso
+            ),
+            code=303
+        )
+
+    # Verifica se o terminal pode ser utilizado
+
+    if (
+        estado_atual["sala"] not in (6, 9)
+        or estado_atual["evento"]
+        or estado_atual["final"]
+        or 2 not in estado_atual["puzzles_concluidos"]
+    ):
+
+        return voltar("erro")
+
+    # Valores atuais das escolhas disponiveis
+
+    campos = {}
+
+    for mensagem in estado_atual["mensagens"]:
+
+        id = mensagem["id"]
+
+        campos[f"mensagem_{id}"] = mensagem["escolha"]
+
+    # O anexo pertence exclusivamente a Soraya
+
+    if (
+        "mensagem_3" in campos
+        and 15 in estado_atual["documentos_lidos"]
+    ):
+
+        campos["anexo_soraya"] = estado_atual["anexo_soraya"]
+
+    # Registros cientificos recuperados
+
+    if estado_atual["dados"]:
+
+        campos["registros"] = estado_atual["registros"]
+
+    # Confissao disponivel apos descobrir a identidade
+
+    if 6 in estado_atual["puzzles_concluidos"]:
+
+        campos["confissao"] = estado_atual["confissao"]
+
+    # Impede o envio de campos indisponiveis
+    # ou de valores duplicados para o mesmo campo
+
+    for campo in request.form:
+
+        if (
+            campo not in campos
+            or len(request.form.getlist(campo)) != 1
+        ):
+
+            return voltar("comunicacoes-erro")
+
+    # Recebe e valida os valores do formulario
+
+    try:
+
+        valores = {}
+
+        for campo, anterior in campos.items():
+
+            valores[campo] = int(
+                request.form.get(campo, anterior)
+            )
+
+            if valores[campo] not in (0, 1, 2, 3):
+
+                return voltar("comunicacoes-erro")
+
+    except ValueError:
+
+        return voltar("comunicacoes-erro")
+
+    # Lista temporaria de alteracoes
+    # Apenas decisoes diferentes serao executadas
+
+    alteracoes = []
+
+    # ========================================
+    # MENSAGENS PESSOAIS
+    # ========================================
+
+    for mensagem in estado_atual["mensagens"]:
+
+        id = mensagem["id"]
+        anterior = mensagem["escolha"]
+
+        escolha = valores[f"mensagem_{id}"]
+
+        anexo = 0
+        anexo_anterior = 0
+
+        if id == 3:
+
+            anexo_anterior = estado_atual["anexo_soraya"]
+
+            anexo = valores.get(
+                "anexo_soraya",
+                anexo_anterior
+            )
+
+            if anexo not in (0, 1):
+
+                return voltar("comunicacoes-erro")
+
+            # Silencio nao permite anexos
+
+            if escolha == 3:
+
+                anexo = 0
+
+            # Nao permite anexar sem escolher uma mensagem
+
+            if escolha == 0 and anexo:
+
+                return voltar("comunicacoes-erro")
+
+        # Registra apenas escolhas modificadas
+
+        if (
+            escolha != anterior
+            or anexo != anexo_anterior
+        ):
+
+            alteracoes.append((
+                lib.configurar_mensagem,
+                (id, escolha, anexo)
+            ))
+
+    # ========================================
+    # REGISTROS CIENTIFICOS
+    # ========================================
+
+    if "registros" in valores:
+
+        escolha = valores["registros"]
+
+        if escolha != estado_atual["registros"]:
+
+            alteracoes.append((
+                lib.configurar_registros,
+                (escolha,)
+            ))
+
+    # ========================================
+    # CONFISSAO
+    # ========================================
+
+    if "confissao" in valores:
+
+        escolha = valores["confissao"]
+
+        if escolha != estado_atual["confissao"]:
+
+            alteracoes.append((
+                lib.configurar_confissao,
+                (escolha,)
+            ))
+
+    # Nenhuma escolha foi modificada
+
+    if not alteracoes:
+
+        return voltar("comunicacoes-iguais")
+
+    # ========================================
+    # EXECUTA AS DECISOES NO MOTOR C
+    # ========================================
+
+    aplicadas = 0
+
+    for funcao, argumentos in alteracoes:
+
+        resultado = funcao(jogo, *argumentos)
+
+        if not resultado:
+
+            # Se alguma decisao falhar, desfaz somente
+            # as alteracoes realizadas neste formulario
+
+            for i in range(aplicadas):
+
+                lib.desfazer_eco(jogo)
+
+            return voltar("comunicacoes-erro")
+
+        aplicadas += 1
+
+    # Todas as decisoes foram registradas
+
+    return voltar("comunicacoes-sucesso")
+
+
+# ========================================
 # ROTAS DE INTEGRACAO E TESTES
 # ========================================
 
 @app.get("/estado")
 def estado():
+
     return jsonify(obter_estado(jogo))
 
 
