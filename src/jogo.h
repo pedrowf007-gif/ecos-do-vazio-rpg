@@ -115,15 +115,19 @@ int examinar_janela(Jogo *j);
 #define CONF_ASSUMIR 1
 #define CONF_ANONIMO 2
 
-// Escolhas diante do Coro
+
+// Escolhas definitivas
 #define REJEITAR_CORO 1
 #define ACEITAR_CORO 2
+#define ABANDONAR_ORPHEUS 3
 
 // Finais possiveis
 #define FINAL_NENHUM 0
 #define FINAL_REDENCAO 1
 #define FINAL_FUGA 2
 #define FINAL_ASCENSAO 3
+#define FINAL_ABANDONO 4
+
 
 // Decisoes e Ecos
 int destinatario_disponivel(Jogo *j, int id);

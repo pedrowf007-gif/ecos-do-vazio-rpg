@@ -1849,3 +1849,117 @@ AVISOS.update({
         "Verifique as escolhas e tente novamente."
     )
 })
+
+
+# ========================================
+# FINAL IV - ABANDONO
+# ========================================
+
+FINAIS[4] = {
+
+    "nome": "Abandono",
+
+    "titulo": "Aquilo que deixamos para trás",
+
+    "texto": """Você observa a pequena luz verde no painel da cápsula.
+
+OPERACIONAL.
+
+Depois de tudo aquilo que encontrou, aquela palavra parece quase reconfortante.
+
+Você não precisa continuar.
+
+Não precisa abrir outra porta. Não precisa descobrir o que aconteceu com aquelas pessoas. Não precisa compreender aquilo que permanece escondido nos setores inferiores da nave.
+
+Você precisa apenas partir.
+
+— Ishaan. Prepare o lançamento.
+
+Durante alguns instantes, a inteligência artificial não responde.
+
+— Ainda existem informações que não recuperamos. Não sabemos exatamente o que permanece a bordo.
+
+Você repete a ordem.
+
+— Entendido.
+
+As correias se fecham sobre seu corpo.
+
+— Há uma coisa que gostaria de perguntar antes de você partir.
+
+Você aguarda.
+
+— Devo continuar tentando estabelecer contato com a tripulação?
+
+Você olha para o painel.
+
+Não sabe o que responder.
+
+Ishaan permanece em silêncio.
+
+— Vou continuar tentando.
+
+Os últimos procedimentos de separação são iniciados.
+
+— A cápsula está pronta. Espero que encontre ajuda.
+
+A estrutura metálica estremece.
+
+A Orpheus começa a desaparecer pela pequena janela.
+
+Durante alguns instantes, você ainda consegue ouvir Ishaan através do sistema de comunicação.
+
+— Foi bom conversar com alguém novamente.
+
+O sinal enfraquece.
+
+Até desaparecer por completo.
+
+Você observa a nave tornar-se um pequeno ponto entre as estrelas.
+
+Nenhuma explosão.
+
+Nenhum sinal de que os sistemas tenham sido destruídos.
+
+A Orpheus continua existindo.
+
+E tudo aquilo que encontrou permanece a bordo.
+
+Você tenta convencer a si mesmo de que outra pessoa poderá resolver o problema.
+
+Alguém mais preparado.
+
+Alguém mais corajoso.
+
+Alguém que saiba o que está fazendo.
+
+A cápsula continua avançando.
+
+Em algum lugar, atrás de você, Ishaan continua esperando.
+
+E talvez não esteja sozinha.""",
+
+    "identificado": """Darlan Voss havia sobrevivido às consequências de suas próprias decisões.
+
+Sabia que fora responsável pela abertura das travas.
+
+Sabia que ainda existiam respostas esperando por ele.
+
+Desta vez, escolheu não procurá-las.
+
+Talvez um dia pudesse voltar para casa.
+
+Mas jamais saberia o que deixou para trás.""",
+
+    "desconhecido": """Você abandonou a Orpheus sem recuperar seu nome.
+
+Talvez existam pessoas esperando por você.
+
+Talvez algumas delas tenham permanecido naquela nave.
+
+Você jamais saberá.
+
+Por enquanto, sobreviver terá de ser suficiente.""",
+
+    "frase": "Nem tudo aquilo que abandonamos permanece para trás."
+}

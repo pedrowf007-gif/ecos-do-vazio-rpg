@@ -1,3 +1,4 @@
+
 #include <stdlib.h>
 #include "jogo.h"
 #include "inventario.h"
@@ -42,6 +43,7 @@ struct jogo {
     int confissao;
     int final;
 };
+
 
 // ==================================================
 // GERENCIAMENTO DA PARTIDA
@@ -88,6 +90,7 @@ void liberar_jogo(Jogo *j) {
     free(j);
 }
 
+
 // ==================================================
 // CONSULTAS
 // ==================================================
@@ -123,6 +126,7 @@ int item_do_inventario(Jogo *j, int posicao) {
 
     return item_na_posicao(j->inv, posicao);
 }
+
 
 // ==================================================
 // MOVIMENTACAO
@@ -179,6 +183,7 @@ int pode_mover(Jogo *j, int destino) {
     return 0;
 }
 
+
 // ==================================================
 // GATILHOS DOS EVENTOS DE TERROR
 // ==================================================
@@ -223,10 +228,10 @@ int mover_jogador(Jogo *j, int destino) {
     return 1;
 }
 
+
 // ==================================================
 // INVENTARIO E OBJETOS
 // ==================================================
-
 
 // Coleta um objeto da sala atual
 int coletar_item(Jogo *j, int id) {
@@ -261,7 +266,6 @@ int largar_item(Jogo *j, int id) {
 
     return 1;
 }
-
 
 // Instala um componente em um equipamento
 static int instalar_item(Jogo *j, int id) {
@@ -341,6 +345,7 @@ int usar_item(Jogo *j, int id) {
 
     return 0;
 }
+
 
 // ==================================================
 // PUZZLES E PROGRESSAO
@@ -434,8 +439,6 @@ int puzzle_disponivel(Jogo *j, int puzzle) {
 }
 
 // Verifica a sequencia selecionada pelo jogador
-
-// Verifica a sequencia selecionada pelo jogador
 int resolver_sequencia(Jogo *j, int puzzle,
                        int a, int b, int c) {
 
@@ -480,7 +483,6 @@ int resolver_sequencia(Jogo *j, int puzzle,
     }
 }
 
-
 // Autoriza o acesso a contencao
 int autorizar_contencao(Jogo *j) {
     if (j == NULL ||
@@ -496,6 +498,7 @@ int autorizar_contencao(Jogo *j) {
 
     return 1;
 }
+
 
 // ==================================================
 // IDENTIDADE DO PROTAGONISTA
@@ -542,6 +545,7 @@ int ano_atual(Jogo *j) {
 
     return 2150;
 }
+
 
 // ==================================================
 // DOCUMENTOS
@@ -615,6 +619,7 @@ int documento_lido(Jogo *j, int id) {
     return j->documentos[id];
 }
 
+
 // ==================================================
 // EVENTOS DE TERROR
 // ==================================================
@@ -661,6 +666,7 @@ int examinar_janela(Jogo *j) {
 
     return 1;
 }
+
 
 // ==================================================
 // DECISOES E COMUNICACOES
@@ -833,6 +839,7 @@ int configurar_confissao(Jogo *j, int opcao) {
     return 1;
 }
 
+
 // ==================================================
 // MECANICA DE ECOS - PILHA DINAMICA
 // ==================================================
@@ -877,12 +884,31 @@ int desfazer_eco(Jogo *j) {
     }
 }
 
+
 // ==================================================
 // FINAIS
 // ==================================================
 
 // Calcula o final sem alterar a partida
 int prever_final(Jogo *j, int escolha) {
+
+    // Verifica o estado geral da partida
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente)
+        return FINAL_NENHUM;
+
+    // Final IV: Abandono
+    if (escolha == ABANDONAR_ORPHEUS) {
+
+        if (j->sala == CAPSULA &&
+            j->capsula_pronta)
+            return FINAL_ABANDONO;
+
+        return FINAL_NENHUM;
+    }
+
+    // Os demais finais exigem o confronto
     if (!pode_decidir(j) ||
         j->sala != CONTENCAO ||
         !j->documentos[20] ||
@@ -906,7 +932,7 @@ int prever_final(Jogo *j, int escolha) {
     return FINAL_NENHUM;
 }
 
-// Confirma as transmissoes ficticias e encerra a partida
+// Confirma a escolha definitiva do jogador
 int confirmar_final(Jogo *j, int escolha) {
     int resultado = prever_final(j, escolha);
 
@@ -928,6 +954,7 @@ int final_atual(Jogo *j) {
 
     return j->final;
 }
+
 
 // ==================================================
 // TRANSMISSOES FINAIS
@@ -955,7 +982,9 @@ int confissao_transmitida(Jogo *j) {
     return final_atual(j) != FINAL_NENHUM &&
            confissao_escolhida(j) == CONF_ASSUMIR;
 }
- int item_largado(Jogo *j, int id) {
+
+// Verifica se um objeto foi largado pelo jogador
+int item_largado(Jogo *j, int id) {
     if (j == NULL || id < 1 || id > TOTAL_ITENS)
         return 0;
 

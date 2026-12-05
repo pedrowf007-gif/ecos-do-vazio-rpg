@@ -441,6 +441,99 @@ Pela primeira vez, existe uma possibilidade concreta de abandonar a Orpheus.</ar
                 Cápsula preparada para lançamento.
             </p>
 
+        
+            <!-- FINAL IV - ABANDONO -->
+
+            {% if 3 in escolhas_finais %}
+
+                {% if confirmacao == 3 %}
+
+                    <section class="puzzle">
+
+                        <h3>Confirmar decisão definitiva</h3>
+
+                        <div class="fala-ishaan">
+
+                            <span>Ishaan</span>
+
+                            <p>
+                                — Você tem certeza?
+                                Ainda existem setores
+                                que não compreendemos
+                                completamente.
+                            </p>
+
+                            <p>
+                                — Se partir agora, talvez
+                                ninguém jamais descubra
+                                o que aconteceu aqui.
+                            </p>
+
+                            <p>
+                                — Mas não posso exigir
+                                que arrisque sua vida.
+                                Essa decisão pertence
+                                inteiramente a você.
+                            </p>
+
+                        </div>
+
+                        <p class="aviso-final">
+                            Abandonar a Orpheus encerrará
+                            definitivamente a expedição.
+
+                            A nave permanecerá à deriva.
+
+                            As transmissões preparadas
+                            serão realizadas e os Ecos
+                            não poderão mais ser utilizados.
+                        </p>
+
+                        <div class="escolhas">
+
+                            {{ acao(
+                                "final",
+                                [3],
+                                "Confirmar partida"
+                            ) }}
+
+                            <a class="acao-textual"
+                               href="{{ url_for(
+                                   'jogar',
+                                   cena='navegacao'
+                               ) }}">
+
+                                Continuar investigando
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                {% else %}
+
+                    <div class="escolhas">
+
+                        <a class="acao-textual"
+                           href="{{ url_for(
+                               'jogar',
+                               cena='navegacao',
+                               confirmar=3
+                           ) }}">
+
+                            Abandonar a Orpheus
+
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            {% endif %}
+
+
+
         {% elif 5 in estado.puzzles_disponiveis %}
 
             {% set puzzle_id = 5 %}

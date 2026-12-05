@@ -120,9 +120,12 @@ def jogar():
         ):
             descricao_extra = dados_evento["depois"]
 
+    
     # Consulta as escolhas finais permitidas pelo motor C
 
     escolhas_finais = []
+
+    # Finais disponiveis na contencao
 
     if sala == 9 and cena == "confronto":
 
@@ -130,6 +133,14 @@ def jogar():
 
             if lib.prever_final(jogo, escolha):
                 escolhas_finais.append(escolha)
+
+    # Final alternativo na capsula
+
+    elif sala == 8 and cena == "navegacao":
+
+        if lib.prever_final(jogo, 3):
+            escolhas_finais.append(3)
+
 
     # Consulta a escolha que aguarda confirmacao
 

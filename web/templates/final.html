@@ -9,6 +9,7 @@
 
     <p class="identificacao-final">
 
+       
         {% if estado.final == 1 %}
 
             FINAL I
@@ -17,9 +18,13 @@
 
             FINAL II
 
-        {% else %}
+        {% elif estado.final == 3 %}
 
             FINAL III
+
+        {% elif estado.final == 4 %}
+
+            FINAL IV
 
         {% endif %}
 

@@ -19,7 +19,7 @@ static void mover_teste(Jogo *j, int sala, int evento) {
 }
 
 // Testa todos os puzzles obrigatorios
-static Jogo *testar_rota_principal(void) {
+static Jogo *testar_rota_principal(int visitar_contencao) {
     Jogo *j = criar_jogo();
 
     assert(j != NULL);
@@ -163,6 +163,10 @@ static Jogo *testar_rota_principal(void) {
     // Nao permite resolver novamente
     assert(!resolver_sequencia(j, P_CAIXA_PRETA, 3, 1, 2));
 
+    // Permite testar o abandono sem visitar a contencao
+    if (!visitar_contencao)
+        return j;
+
     // Contencao exige o registro de Samir
     assert(!autorizar_contencao(j));
 
@@ -191,7 +195,7 @@ static Jogo *testar_rota_principal(void) {
 
 // Testa os puzzles opcionais e demais eventos
 void testar_puzzles(void) {
-    Jogo *j = testar_rota_principal();
+    Jogo *j = testar_rota_principal(1);
 
     printf("Rota obrigatoria sem identidade e capsula: OK!\n");
     printf("Nova sequencia da caixa-preta: OK!\n");
@@ -298,7 +302,7 @@ void testar_finais(void) {
     liberar_jogo(j);
 
     // Redencao: sem identidade nem capsula
-    j = testar_rota_principal();
+    j = testar_rota_principal(1);
 
     assert(destinatario_disponivel(j, SORAYA));
     assert(!destinatario_disponivel(j, EVELYN));
@@ -383,7 +387,7 @@ void testar_finais(void) {
          escolha <= ACEITAR_CORO;
          escolha++) {
 
-        j = testar_rota_principal();
+        j = testar_rota_principal(1);
 
         assert(!destinatario_disponivel(j, ADRIAN));
 
@@ -451,4 +455,77 @@ void testar_finais(void) {
     liberar_jogo(j);
 
     printf("Todos os testes de decisoes e finais passaram!\n");
+
+
+    // ========================================
+    // FINAL IV - ABANDONO
+    // ========================================
+
+    j = testar_rota_principal(0);
+
+    assert(j != NULL);
+
+    // Nao permite abandonar pelo centro de comando
+    assert(!prever_final(j, ABANDONAR_ORPHEUS));
+
+    // Identidade e contencao ainda desconhecidas
+    assert(!puzzle_concluido(j, P_IDENTIDADE));
+    assert(!documento_lido(j, 20));
+    assert(!documento_lido(j, 21));
+
+    // Prepara decisoes antes de partir
+    assert(configurar_mensagem(j, SORAYA, MSG_VERDADE, 1));
+    assert(configurar_registros(j, REG_TRANSMITIR));
+
+    assert(quantidade_ecos(j) == 2);
+
+    assert(coletar_item(j, MODULO));
+
+    mover_teste(j, CAPSULA, 0);
+
+    // Nao permite partir com a capsula despreparada
+    assert(!confirmar_final(j, ABANDONAR_ORPHEUS));
+    assert(final_atual(j) == FINAL_NENHUM);
+
+    // Instala os componentes
+    assert(usar_item(j, CHAVE));
+    assert(usar_item(j, BATERIA));
+    assert(usar_item(j, MODULO));
+
+    assert(resolver_sequencia(j, P_CAPSULA, 1, 2, 3));
+
+    // A previsao nao encerra a partida
+    assert(prever_final(j, ABANDONAR_ORPHEUS)
+           == FINAL_ABANDONO);
+
+    assert(final_atual(j) == FINAL_NENHUM);
+
+    // Confirma a partida
+    assert(confirmar_final(j, ABANDONAR_ORPHEUS)
+           == FINAL_ABANDONO);
+
+    assert(final_atual(j) == FINAL_ABANDONO);
+
+    // Nenhuma visita a contencao foi necessaria
+    assert(!documento_lido(j, 20));
+    assert(!documento_lido(j, 21));
+
+    // As decisoes preparadas foram transmitidas
+    assert(mensagem_enviada(j, SORAYA));
+    assert(anexo_soraya(j));
+    assert(registros_transmitidos(j));
+
+    // A pilha foi esvaziada
+    assert(quantidade_ecos(j) == 0);
+
+    // Impede novas acoes
+    assert(!mover_jogador(j, COMANDO));
+    assert(!desfazer_eco(j));
+    assert(!confirmar_final(j, REJEITAR_CORO));
+
+    liberar_jogo(j);
+
+    printf("Abandono sem identidade e contencao: OK!\n");
+
+
 }

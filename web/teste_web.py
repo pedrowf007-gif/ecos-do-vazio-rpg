@@ -704,6 +704,104 @@ def testar_final(escolha, esperado, identidade):
 
 
 # ========================================
+# TESTE DO FINAL ABANDONO
+# ========================================
+
+def testar_abandono(identidade):
+
+    # Verifica o bloqueio sem preparar a capsula
+
+    preparar_partida(False, False)
+
+    mover(8)
+
+    agir("final", [3], "navegacao")
+
+    assert estado()["final"] == 0
+
+    # Prepara uma nova partida com a capsula
+
+    preparar_partida(identidade, True)
+
+    assert 20 not in estado()["documentos_lidos"]
+    assert 21 not in estado()["documentos_lidos"]
+
+    agir("mensagem", [3, 1, 1], "comunicacoes")
+    agir("registros", [1], "comunicacoes")
+
+    if identidade:
+        agir("confissao", [1], "comunicacoes")
+
+    # Nao permite abandonar pelo comando
+
+    agir("final", [3], "comunicacoes")
+
+    assert estado()["final"] == 0
+
+    mover(8)
+
+    html = pagina("/jogar?cena=navegacao")
+
+    assert "Abandonar a Orpheus" in html
+
+    antes = estado()
+
+    # Abre a confirmacao
+
+    html = pagina(
+        "/jogar?cena=navegacao&confirmar=3"
+    )
+
+    assert "Confirmar partida" in html
+    assert "Continuar investigando" in html
+
+    assert estado() == antes
+
+    # Cancela a confirmacao
+
+    pagina("/jogar?cena=navegacao")
+
+    assert estado() == antes
+
+    # Confirma o final
+
+    html = agir("final", [3], "navegacao")
+
+    depois = estado()
+
+    assert depois["final"] == 4
+    assert depois["ecos"] == 0
+
+    assert "FINAL IV" in html
+    assert FINAIS[4]["titulo"] in html
+
+    assert 20 not in depois["documentos_lidos"]
+    assert 21 not in depois["documentos_lidos"]
+
+    assert depois["registros_transmitidos"] == 1
+
+    if identidade:
+
+        assert "Darlan Voss" in html
+        assert depois["confissao_transmitida"] == 1
+
+    else:
+
+        assert "Darlan Voss" not in html
+        assert depois["confissao_transmitida"] == 0
+
+    # Impede novas acoes apos o final
+
+    agir("mover", [6])
+    agir("eco")
+    agir("final", [3])
+
+    assert estado() == depois
+
+    print(f"Final Abandono (identidade={identidade}): OK!")
+
+
+# ========================================
 # EXECUCAO DOS TESTES
 # ========================================
 
@@ -747,6 +845,11 @@ if __name__ == "__main__":
     preparar_partida(False, True)
 
     testar_final(2, 3, False)
+
+        # Final Abandono
+
+    testar_abandono(False)
+    testar_abandono(True)
 
     # Reinicio
 
