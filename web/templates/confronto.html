@@ -1,4 +1,3 @@
-
 <!-- ======================================
      CONFRONTO SEQUENCIAL
      ====================================== -->
@@ -16,17 +15,17 @@
 
     <h2>O reconhecimento</h2>
 
+    <article class="texto-narrativo">{{ narrativas_confronto[1].inicio }}</article>
+
     <div class="fala-coro">
 
         <span>O Coro</span>
 
-        <p>
-            — Voltou. Você nos escutou antes.
-            Por que chama de silêncio aquilo
-            que não compreende?
-        </p>
+        <article class="texto-narrativo">{{ documentos[20].reconhecimento }}</article>
 
     </div>
+
+    <article class="texto-narrativo">{{ narrativas_confronto[1].fim }}</article>
 
 
 <!-- ETAPA 2 - PROPOSTA -->
@@ -39,36 +38,11 @@
 
         <span>O Coro</span>
 
-        <p>
-            — Vocês chamam de morte o fim de uma voz.
-            Não perdemos as vozes. Não conseguimos,
-            contudo, conservar o que chamam de pessoa.
-        </p>
-
-        <p>
-            Somos muitas consciências sem um centro.
-            Você pode nos dar uma vontade, um pensamento
-            capaz de conter todos os outros.
-        </p>
-
-        <p>
-            Sua mente conseguiu ouvir sem se despedaçar.
-            Não foi fraqueza.
-        </p>
-
-        <p>
-            Vocês passam a existência procurando
-            quem os compreenda por inteiro.
-            Oferecemos isso.
-        </p>
-
-        <p>
-            Nenhuma distância.
-            Nenhum segredo.
-            Nenhuma despedida.
-        </p>
+        <article class="texto-narrativo">{{ documentos[20].proposta }}</article>
 
     </div>
+
+    <article class="texto-narrativo">{{ narrativas_confronto[2].fim }}</article>
 
 
 <!-- ETAPA 3 - INTERVENCAO -->
@@ -81,7 +55,25 @@
 
         <span>Ishaan</span>
 
-        <article class="texto-narrativo">{{ documentos[21].texto }}</article>
+        <article class="texto-narrativo">{{ documentos[21].intervencao }}</article>
+
+    </div>
+
+
+    <div class="fala-coro">
+
+        <span>O Coro</span>
+
+        <article class="texto-narrativo">{{ documentos[20].replica }}</article>
+
+    </div>
+
+
+    <div class="fala-ishaan">
+
+        <span>Ishaan</span>
+
+        <article class="texto-narrativo">{{ documentos[21].replica }}</article>
 
     </div>
 
@@ -91,6 +83,8 @@
 {% elif etapa == 4 %}
 
     <h2>A tentação</h2>
+
+    <article class="texto-narrativo">{{ narrativas_confronto[4].inicio }}</article>
 
     <div class="fala-coro">
 
@@ -115,6 +109,8 @@
 
     <h2>A última resposta</h2>
 
+    <article class="texto-narrativo">{{ narrativas_confronto[5].inicio }}</article>
+
     <div class="fala-ishaan">
 
         <span>Ishaan</span>
@@ -130,6 +126,10 @@
         {% endif %}
 
     </div>
+
+    <article class="texto-narrativo">{{ narrativas_confronto[5].fim }}</article>
+
+
 
 
 <!-- ETAPA 6 - DECISAO DEFINITIVA -->
@@ -220,11 +220,7 @@ As vozes aguardam sua resposta.</article>
 
     {% else %}
 
-        <article class="texto-narrativo">A criatura permanece do outro lado do vidro.
-
-Você compreende que nenhuma das respostas encontradas durante a exploração poderá mudar aquilo que aconteceu nesta nave.
-
-Mas ainda existe uma decisão a ser tomada.</article>
+        <article class="texto-narrativo">{{ narrativas_confronto[6].inicio }}</article>
 
         <div class="escolhas">
 

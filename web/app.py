@@ -12,6 +12,7 @@ from narrativa import PONTOS, PERGUNTAS, AVISOS
 from narrativa import DOCUMENTOS, PUZZLES
 from narrativa import FINAIS
 from narrativa import AVISOS_PUZZLES
+from narrativa import NARRATIVAS_CONFRONTO
 
 
 app = Flask(__name__)
@@ -209,6 +210,7 @@ def jogar():
         pergunta=pergunta,
         encontrados=encontrados,
         documentos=DOCUMENTOS,
+        narrativas_confronto=NARRATIVAS_CONFRONTO,
         puzzles=PUZZLES,
         diario=diario,
         documento=documento,

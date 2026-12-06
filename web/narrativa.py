@@ -608,14 +608,22 @@ Calcular a rota antes de simular a separação.
 A simulação não realiza o lançamento da cápsula."""
     },
 
+    
     20: {
         "titulo": "A voz na contenção",
         "autor": "O Coro",
-        "texto": """Voltou.
 
-Você nos escutou antes.
+        "reconhecimento": """Voltou.
 
-Por que chama de silêncio aquilo que não compreende?
+Você nos escutou antes. Havia menos silêncio entre nós naquela ocasião.
+
+Dez anos. É assim que vocês medem a distância entre dois acontecimentos?
+
+Para nós, você acabou de partir.""",
+
+        "proposta": """Você procura aqueles que estavam aqui.
+
+Ainda os encontramos dentro de nós. O engenheiro que desejava voltar para casa. A mulher que contava os dias. Aquele que procurava compreender nossa existência.
 
 Vocês chamam de morte o fim de uma voz. Não perdemos as vozes. Não conseguimos, contudo, conservar o que chamam de pessoa.
 
@@ -623,19 +631,37 @@ Somos muitas consciências sem um centro. Você pode nos dar uma vontade, um pen
 
 Sua mente conseguiu ouvir sem se despedaçar. Não foi fraqueza.
 
-Vocês passam a existência procurando quem os compreenda por inteiro.
-
-Oferecemos isso.
+Vocês passam a existência procurando quem os compreenda por inteiro. Oferecemos isso.
 
 Nenhuma distância. Nenhum segredo. Nenhuma despedida.""",
 
-        "identificado": """Darlan, recorda a filha que prometeu reencontrar? Podemos eliminar a distância entre vocês.
+        "replica": """Você os observou sofrer por causa dessa diferença.
+
+Quantas vezes desejaram compreender uns aos outros e falharam? Quantas palavras permaneceram sem ser ditas?
+
+Por que preservar uma condição que os machuca?""",
+
+        "identificado": """Darlan, recorda a filha que prometeu reencontrar?
+
+Você temia que ela crescesse acreditando que havia escolhido as estrelas em vez dela.
+
+Podemos eliminar a distância entre vocês.
+
+Você abriu aquela câmara porque compreendeu uma parte do que oferecemos. Queria salvá-los.
+
+Esse desejo ainda existe em você.
 
 Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante.
 
 Diga-me, Darlan: qual de nós verdadeiramente os abandonou?""",
 
         "desconhecido": """Você carrega a ausência de alguém que nem recorda.
+
+Mesmo sem um nome, ainda consegue sentir saudade. Ainda teme que ninguém esteja esperando por você.
+
+Podemos acabar com esse medo.
+
+Você já tentou compreender o que oferecemos. Uma parte de você desejava acreditar.
 
 Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante.
 
@@ -645,19 +671,125 @@ Qual de nós verdadeiramente os abandonou?"""
     21: {
         "titulo": "As palavras de Ishaan",
         "autor": "Ishaan",
-        "texto": """Estar junto não é o mesmo que deixar de existir.
+
+        "intervencao": """Estar junto não é o mesmo que deixar de existir.
+
+Samir desejava ouvir a filha. Jadir queria voltar para o marido.
 
 Eles escolheram amar pessoas diferentes deles.
 
 Não creio que essa diferença tenha sido um erro.""",
 
+        "replica": """Porque, apesar disso, continuavam tentando.
+
+Samir conversava comigo mesmo quando não precisava de assistência. Não havia qualquer utilidade para aquelas conversas.
+
+Ele apenas queria que eu estivesse ali.
+
+Acredito que exista uma diferença entre precisar de alguém e escolher sua companhia.""",
+
         "identificado": """Não posso absolver você, Darlan.
 
-Mas o que escolhe agora ainda importa.""",
+Não posso devolver os anos que perdeu. Tampouco posso prometer que Evelyn irá perdoá-lo.
+
+Mas ela tem o direito de decidir isso. Assim como você tem o direito de escolher o que fará agora.
+
+Durante muito tempo, pensei que minha função fosse apenas manter vocês vivos.
+
+Hoje acredito que havia algo mais importante.
+
+Sei que não posso obrigá-lo a permanecer sendo você.
+
+Só espero que escolha fazê-lo.""",
 
         "desconhecido": """Não sei quem você era.
 
-Sei que ainda pode escolher quem deseja ser."""
+Não posso prometer que existe alguém esperando por você. Nem sequer sei se poderemos sair daqui.
+
+Mas, desde que despertou, todas as perguntas que me fez foram suas. Todas as decisões que tomou também.
+
+Durante muito tempo, pensei que minha função fosse apenas manter vocês vivos.
+
+Hoje acredito que havia algo mais importante.
+
+Sei que não posso obrigá-lo a permanecer sendo você.
+
+Só espero que escolha fazê-lo."""
+    }
+}
+
+
+# Reune as falas do Coro para o diario de bordo
+
+DOCUMENTOS[20]["texto"] = "\n\n".join([
+    DOCUMENTOS[20]["reconhecimento"],
+    DOCUMENTOS[20]["proposta"],
+    DOCUMENTOS[20]["replica"]
+])
+
+
+# Reune as falas de Ishaan para o diario de bordo
+
+DOCUMENTOS[21]["texto"] = "\n\n".join([
+    DOCUMENTOS[21]["intervencao"],
+    DOCUMENTOS[21]["replica"]
+])
+
+
+# ========================================
+# NARRATIVAS DO CONFRONTO
+# ========================================
+
+NARRATIVAS_CONFRONTO = {
+
+    1: {
+        "inicio": """A criatura interrompe seus movimentos.
+
+Você escuta uma respiração. Demora alguns instantes para perceber que ela não acompanha a sua.
+
+Então as vozes começam.""",
+
+        "fim": """Por um instante, você se recorda de estar diante daquela mesma câmara.
+
+O vidro estava intacto.
+
+Havia pessoas atrás de você.
+
+A lembrança desaparece antes que consiga reconhecer seus rostos."""
+    },
+
+    2: {
+        "fim": """Por um breve instante, a solidão que o acompanhou desde o despertar desaparece.
+
+É uma sensação extraordinariamente agradável."""
+    },
+
+    4: {
+        "inicio": """Uma lembrança atravessa sua consciência.
+
+Uma mesa. Cinco lugares. Alguém reclama do café.
+
+Você consegue sentir a saudade daquele momento, embora não saiba se a lembrança pertence a você."""
+    },
+
+    5: {
+        "inicio": """A pequena luz verde do terminal de emergência oscila.
+
+Ishaan demora a responder.""",
+
+        "fim": """Pela primeira vez, nenhuma das vozes tenta preencher o silêncio.
+
+Ambos aguardam sua resposta."""
+    },
+
+    6: {
+        "inicio": """A criatura permanece do outro lado do vidro.
+
+Por um instante, você tenta imaginar uma existência sem solidão. Depois, tenta imaginar uma existência na qual já não poderia escolher estar sozinho.
+
+Nenhuma das respostas encontradas durante a exploração poderá mudar aquilo que aconteceu nesta nave.
+
+Mas ainda existe uma decisão a ser tomada."""
     }
 }
 
