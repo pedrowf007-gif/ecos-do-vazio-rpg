@@ -1,6 +1,11 @@
 
-from flask import Flask, jsonify, request, render_template, redirect, url_for
+from flask import Flask, jsonify, request, render_template, redirect, url_for, session, g, abort
 import atexit
+import os
+import secrets
+from time import monotonic
+from threading import Lock
+
 from narrativa import EVENTOS
 from motor import lib, criar_partida, obter_estado
 from narrativa import DESTINATARIOS
@@ -17,11 +22,151 @@ from narrativa import NARRATIVAS_CONFRONTO
 
 app = Flask(__name__)
 
-# Ponteiro da partida armazenada em C
-jogo = criar_partida()
+
+# ========================================
+# CONFIGURACAO DAS SESSOES
+# ========================================
+
+app.secret_key = (
+    os.environ.get("SECRET_KEY")
+    or secrets.token_hex(32)
+)
+
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=(
+        os.environ.get("ECOS_HTTPS") == "1"
+    )
+)
 
 
-# Acoes permitidas pelo servidor
+# ========================================
+# GERENCIAMENTO DAS PARTIDAS INDIVIDUAIS
+# ========================================
+
+# Dicionario de partidas armazenadas no servidor
+partidas = {}
+
+# Impede acessos simultaneos ao motor C
+trava_partidas = Lock()
+
+# Limite de partidas armazenadas
+MAX_PARTIDAS = 100
+
+# Tempo maximo de inatividade: seis horas
+TEMPO_EXPIRACAO = 6 * 60 * 60
+
+
+# Libera partidas abandonadas
+
+def limpar_partidas_inativas():
+
+    agora = monotonic()
+
+    expiradas = []
+
+    for id_partida, dados in partidas.items():
+
+        tempo_inativo = agora - dados["ultimo_acesso"]
+
+        if tempo_inativo >= TEMPO_EXPIRACAO:
+
+            expiradas.append(id_partida)
+
+    for id_partida in expiradas:
+
+        lib.liberar_jogo(
+            partidas[id_partida]["jogo"]
+        )
+
+        del partidas[id_partida]
+
+
+# Identifica a partida antes de cada requisicao
+
+@app.before_request
+def carregar_partida():
+
+    # O menu e os arquivos estaticos
+    # nao precisam acessar o motor C
+
+    if request.endpoint in (
+        None,
+        "inicio",
+        "static"
+    ):
+        return
+
+    # Protege o acesso as partidas
+
+    trava_partidas.acquire()
+
+    g.trava_adquirida = True
+
+    # Remove partidas inativas
+
+    limpar_partidas_inativas()
+
+    # Recupera o identificador do navegador
+
+    id_partida = session.get("partida_id")
+
+    # Cria uma partida caso ainda nao exista
+
+    if id_partida not in partidas:
+
+        if len(partidas) >= MAX_PARTIDAS:
+
+            abort(
+                503,
+                description="Limite de partidas atingido."
+            )
+
+        id_partida = secrets.token_hex(32)
+
+        partidas[id_partida] = {
+            "jogo": criar_partida(),
+            "ultimo_acesso": monotonic()
+        }
+
+        session["partida_id"] = id_partida
+
+    # Atualiza o ultimo acesso
+
+    partidas[id_partida]["ultimo_acesso"] = monotonic()
+
+    # Disponibiliza a partida para esta requisicao
+
+    g.id_partida = id_partida
+    g.jogo = partidas[id_partida]["jogo"]
+
+
+# Impede armazenar paginas antigas da partida no cache
+
+@app.after_request
+def evitar_cache(resposta):
+
+    if request.endpoint != "static":
+
+        resposta.headers["Cache-Control"] = "no-store"
+
+    return resposta
+
+
+# Libera a trava ao terminar a requisicao
+
+@app.teardown_request
+def liberar_trava(erro=None):
+
+    if g.pop("trava_adquirida", False):
+
+        trava_partidas.release()
+
+
+# ========================================
+# ACOES PERMITIDAS PELO SERVIDOR
+# ========================================
 
 ACOES = {
     "mover": (lib.mover_jogador, 1),
@@ -51,25 +196,32 @@ ACOES = {
 
 @app.get("/")
 def inicio():
-    return render_template("index.html", estado=None)
+
+    return render_template(
+        "index.html",
+        estado=None
+    )
 
 
 @app.get("/jogar")
 def jogar():
 
+    jogo = g.jogo
+
     estado_atual = obter_estado(jogo)
     sala = estado_atual["sala"]
 
-  
     pontos = PONTOS.get(sala, {})
     cena = request.args.get("cena", "")
 
     # Consulta a etapa atual do confronto
+
     etapa = estado_atual["etapa_confronto"]
 
     if sala == 9:
 
         # Exploracao antes do confronto
+
         if etapa == 0:
 
             pontos = {
@@ -84,11 +236,13 @@ def jogar():
             }
 
         # Dialogo em andamento
+
         elif etapa < 6:
 
             cena = "confronto"
 
         # Ultima decisao
+
         elif cena != "comunicacoes":
 
             cena = "confronto"
@@ -103,6 +257,7 @@ def jogar():
     # Dialogos de Ishaan
 
     if cena == "ishaan":
+
         pergunta = PERGUNTAS.get(
             request.args.get("pergunta")
         )
@@ -112,6 +267,7 @@ def jogar():
     encontrados = []
 
     if ponto is not None:
+
         encontrados = [
             id for id in ponto.get("itens", [])
             if id in estado_atual["itens_sala"]
@@ -133,16 +289,21 @@ def jogar():
         documento not in DOCUMENTOS
         or documento not in estado_atual["documentos_lidos"]
     ):
+
         documento = None
 
     # Suspende a leitura durante o confronto
+
     if etapa:
+
         diario = False
         documento = None
 
     # Consulta o evento de terror pendente
 
-    evento = EVENTOS.get(estado_atual["evento"])
+    evento = EVENTOS.get(
+        estado_atual["evento"]
+    )
 
     # Verifica as consequencias narrativas
     # dos eventos que ja aconteceram
@@ -157,9 +318,9 @@ def jogar():
             dados_evento is not None
             and dados_evento["sala"] == sala
         ):
+
             descricao_extra = dados_evento["depois"]
 
-    
     # Consulta as escolhas finais permitidas pelo motor C
 
     escolhas_finais = []
@@ -171,6 +332,7 @@ def jogar():
         for escolha in (1, 2):
 
             if lib.prever_final(jogo, escolha):
+
                 escolhas_finais.append(escolha)
 
     # Final alternativo na capsula
@@ -178,8 +340,8 @@ def jogar():
     elif sala == 8 and cena == "navegacao":
 
         if lib.prever_final(jogo, 3):
-            escolhas_finais.append(3)
 
+            escolhas_finais.append(3)
 
     # Consulta a escolha que aguarda confirmacao
 
@@ -190,6 +352,7 @@ def jogar():
     )
 
     if confirmacao not in escolhas_finais:
+
         confirmacao = 0
 
     # Consulta os avisos das interacoes e dos puzzles
@@ -252,6 +415,8 @@ def nova_partida():
 @app.post("/interagir")
 def acao_pagina():
 
+    jogo = g.jogo
+
     nome = request.form.get("acao")
     cena = request.form.get("cena", "")
 
@@ -259,13 +424,19 @@ def acao_pagina():
     pontos = PONTOS.get(estado_atual["sala"], {})
 
     if cena not in pontos:
+
         cena = ""
 
     # Verifica se a acao existe
 
     if nome not in ACOES:
+
         return redirect(
-            url_for("jogar", cena=cena, aviso="erro"),
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso="erro"
+            ),
             code=303
         )
 
@@ -274,14 +445,20 @@ def acao_pagina():
     # Converte os argumentos em inteiros
 
     try:
+
         argumentos = [
             int(valor)
             for valor in request.form.getlist("argumentos")
         ]
 
     except ValueError:
+
         return redirect(
-            url_for("jogar", cena=cena, aviso="erro"),
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso="erro"
+            ),
             code=303
         )
 
@@ -294,8 +471,13 @@ def acao_pagina():
             for valor in argumentos
         )
     ):
+
         return redirect(
-            url_for("jogar", cena=cena, aviso="erro"),
+            url_for(
+                "jogar",
+                cena=cena,
+                aviso="erro"
+            ),
             code=303
         )
 
@@ -314,8 +496,13 @@ def acao_pagina():
             id not in objetos_ponto
             and id not in estado_atual["itens_largados"]
         ):
+
             return redirect(
-                url_for("jogar", cena=cena, aviso="erro"),
+                url_for(
+                    "jogar",
+                    cena=cena,
+                    aviso="erro"
+                ),
                 code=303
             )
 
@@ -334,8 +521,13 @@ def acao_pagina():
             id not in documentos_ponto
             and id not in estado_atual["documentos_lidos"]
         ):
+
             return redirect(
-                url_for("jogar", cena=cena, aviso="erro"),
+                url_for(
+                    "jogar",
+                    cena=cena,
+                    aviso="erro"
+                ),
                 code=303
             )
 
@@ -355,7 +547,9 @@ def acao_pagina():
 
         if nome == "sequencia":
 
-            codigo_aviso = f"puzzle-sucesso-{argumentos[0]}"
+            codigo_aviso = (
+                f"puzzle-sucesso-{argumentos[0]}"
+            )
 
         # Recuperacao de identidade
 
@@ -387,16 +581,18 @@ def acao_pagina():
 
         # Retorna a descricao da localidade
 
-       
         if nome in ("mover", "continuar"):
+
             cena = ""
+
+        # Mantem a progressao do confronto
 
         elif nome in (
             "iniciar_confronto",
             "avancar_confronto"
         ):
-            cena = "confronto"
 
+            cena = "confronto"
 
         # Abre a pagina do documento encontrado.
         # D01 e D09 permanecem em suas cenas originais.
@@ -479,7 +675,11 @@ def acao_pagina():
     # Acao nao permitida pelo motor
 
     return redirect(
-        url_for("jogar", cena=cena, aviso="erro"),
+        url_for(
+            "jogar",
+            cena=cena,
+            aviso="erro"
+        ),
         code=303
     )
 
@@ -490,6 +690,8 @@ def acao_pagina():
 
 @app.post("/comunicacoes")
 def salvar_comunicacoes():
+
+    jogo = g.jogo
 
     estado_atual = obter_estado(jogo)
 
@@ -508,9 +710,6 @@ def salvar_comunicacoes():
 
     # Verifica se o terminal pode ser utilizado
 
-    
-    # Verifica se o terminal pode ser utilizado
-
     if (
         estado_atual["sala"] not in (6, 9)
         or estado_atual["evento"]
@@ -523,7 +722,6 @@ def salvar_comunicacoes():
     ):
 
         return voltar("erro")
-
 
     # Valores atuais das escolhas disponiveis
 
@@ -542,19 +740,25 @@ def salvar_comunicacoes():
         and 15 in estado_atual["documentos_lidos"]
     ):
 
-        campos["anexo_soraya"] = estado_atual["anexo_soraya"]
+        campos["anexo_soraya"] = (
+            estado_atual["anexo_soraya"]
+        )
 
     # Registros cientificos recuperados
 
     if estado_atual["dados"]:
 
-        campos["registros"] = estado_atual["registros"]
+        campos["registros"] = (
+            estado_atual["registros"]
+        )
 
     # Confissao disponivel apos descobrir a identidade
 
     if 6 in estado_atual["puzzles_concluidos"]:
 
-        campos["confissao"] = estado_atual["confissao"]
+        campos["confissao"] = (
+            estado_atual["confissao"]
+        )
 
     # Impede o envio de campos indisponiveis
     # ou de valores duplicados para o mesmo campo
@@ -715,11 +919,15 @@ def salvar_comunicacoes():
 @app.get("/estado")
 def estado():
 
-    return jsonify(obter_estado(jogo))
+    return jsonify(
+        obter_estado(g.jogo)
+    )
 
 
 @app.post("/acao")
 def acao():
+
+    jogo = g.jogo
 
     dados = request.get_json(silent=True)
 
@@ -763,20 +971,36 @@ def acao():
     ), 200 if resultado else 409
 
 
+# ========================================
+# REINICIO INDIVIDUAL DA PARTIDA
+# ========================================
+
 @app.post("/reiniciar")
 def reiniciar():
 
-    global jogo
+    id_partida = g.id_partida
+
+    anterior = g.jogo
+
+    # Cria uma nova partida antes de liberar a antiga
 
     novo = criar_partida()
 
-    lib.liberar_jogo(jogo)
+    # Atualiza somente a partida deste jogador
 
-    jogo = novo
+    partidas[id_partida]["jogo"] = novo
+
+    partidas[id_partida]["ultimo_acesso"] = monotonic()
+
+    g.jogo = novo
+
+    # Libera a memoria da partida anterior
+
+    lib.liberar_jogo(anterior)
 
     return jsonify(
         ok=True,
-        estado=obter_estado(jogo)
+        estado=obter_estado(novo)
     )
 
 
@@ -787,12 +1011,13 @@ def reiniciar():
 @atexit.register
 def encerrar():
 
-    global jogo
+    with trava_partidas:
 
-    if jogo:
+        for dados in partidas.values():
 
-        lib.liberar_jogo(jogo)
-        jogo = None
+            lib.liberar_jogo(dados["jogo"])
+
+        partidas.clear()
 
 
 if __name__ == "__main__":
