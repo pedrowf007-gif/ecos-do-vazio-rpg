@@ -106,7 +106,7 @@
 
           {% elif estado.evento %}
 
-             {% include "evento.html" %}
+             {% include "evento.html" %} 
 
 
             <!-- LEITURA DE DOCUMENTOS -->
@@ -180,7 +180,24 @@
 
                         <div class="escolhas">
 
-                            {% for chave, dados in perguntas.items() %}
+                            
+{% for chave, dados in pontos.items()
+    if estado.sala != 9
+    or chave in (
+        "camara-contencao",
+        "selos",
+        "estrutura-contencao",
+        "coro"
+    )
+    or (
+        20 in estado.documentos_lidos
+        and chave in (
+            "ishaan-contencao",
+            "confronto"
+        )
+    )
+%}
+
 
                                 <a class="acao-textual"
                                    href="{{ url_for(
@@ -296,15 +313,37 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
 
                                     </a>
 
+                                
                                 {% elif id in estado.documentos_disponiveis %}
 
-                                    {{ acao(
-                                        "ler",
-                                        [id],
-                                        "Ler: " + documentos[id].titulo
-                                    ) }}
+                                    {% if id == 20 %}
+
+                                        {{ acao(
+                                            "ler",
+                                            [id],
+                                            "Escutar o Coro"
+                                        ) }}
+
+                                    {% elif id == 21 %}
+
+                                        {{ acao(
+                                            "ler",
+                                            [id],
+                                            "Conversar com Ishaan"
+                                        ) }}
+
+                                    {% else %}
+
+                                        {{ acao(
+                                            "ler",
+                                            [id],
+                                            "Ler: " + documentos[id].titulo
+                                        ) }}
+
+                                    {% endif %}
 
                                 {% endif %}
+
 
                             {% endfor %}
 
@@ -938,7 +977,7 @@ A porta de saída está aberta.
 
 <!-- ECOS -->
 
-{% if estado.sala in (6, 9)
+{% if estado.sala == 6
       and 2 in estado.puzzles_concluidos
       and not estado.evento
       and not estado.final %}

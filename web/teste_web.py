@@ -632,6 +632,63 @@ def testar_comunicacoes_unificadas():
 
 
 
+# ========================================
+# TESTE DA EXPLORACAO DA CONTENCAO
+# ========================================
+
+def testar_exploracao_contencao():
+
+    assert estado()["sala"] == 9
+    assert 20 not in estado()["documentos_lidos"]
+    assert 21 not in estado()["documentos_lidos"]
+
+    antes = estado()
+
+    html = pagina()
+
+    # Pontos de interesse iniciais
+
+    assert "Examinar a câmara de vidro" in html
+    assert "Examinar os selos auxiliares" in html
+    assert "Examinar a estrutura da sala" in html
+    assert "Aproximar-se da criatura" in html
+
+    # As decisoes finais ainda nao aparecem
+
+    assert "Decidir o destino da Orpheus" not in html
+    assert "Conversar com Ishaan" not in html
+    assert "Terminal de comunicações" not in html
+
+    # Investiga livremente a sala
+
+    pagina("/jogar?cena=camara-contencao")
+    pagina("/jogar?cena=selos")
+    pagina("/jogar?cena=estrutura-contencao")
+
+    assert estado() == antes
+
+    # Aproximar-se ainda nao registra o dialogo
+
+    html = pagina("/jogar?cena=coro")
+
+    assert "Escutar o Coro" in html
+    assert estado() == antes
+
+    # Permite retornar ao centro de comando
+
+    mover(6)
+
+    assert estado()["sala"] == 6
+
+    # Retorna a contencao
+
+    mover(9)
+
+    assert estado()["sala"] == 9
+    assert estado() == antes
+
+    print("Exploracao inicial da contencao: OK!")
+
 
 
 # ========================================
@@ -646,9 +703,11 @@ def testar_final(escolha, esperado, identidade):
     if identidade:
         agir("confissao", [1], "comunicacoes")
 
-    agir("autorizar", [], "acesso-contencao")
+        agir("autorizar", [], "acesso-contencao")
 
     mover(9)
+
+    testar_exploracao_contencao()
 
     # Final bloqueado antes dos dialogos
 

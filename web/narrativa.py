@@ -80,11 +80,23 @@ ISOLAMENTO BIOLÓGICO.""",
 
 Correias de segurança pendem sobre ele. Uma pequena janela permite observar o espaço além do casco.""",
 
-    9: """Uma estrutura circular ocupa o centro da sala.
+    9: """O som da ventilação desaparece assim que você atravessa a porta.
+
+Uma estrutura circular ocupa o centro da sala, cercada por cabos, mecanismos de emergência e pequenos indicadores luminosos.
 
 No interior de uma câmara de vidro rachado, alguma coisa se move lentamente.
 
-Seu reflexo parece grande demais para caber naquele lugar."""
+Por um instante, você acredita reconhecer a silhueta de um corpo humano.
+
+Então percebe que está olhando para algo inteiramente diferente.
+
+Seu reflexo no vidro parece pequeno demais.
+
+Você não consegue determinar a origem dessa impressão.
+
+Os selos auxiliares continuam operacionais.
+
+Até onde consegue perceber, aquilo ainda está preso."""
 }
 
 
@@ -918,41 +930,95 @@ Um manual de operação está armazenado na memória auxiliar.""",
     # CONTENCAO
 
     9: {
-        "camara-contencao": {
-            "titulo": "Câmara de contenção",
-            "texto": """Você se aproxima do vidro.
 
-A criatura possui uma forma vagamente familiar. Pequenos apêndices se movimentam no interior da câmara.
+        "camara-contencao": {
+
+            "titulo": "Examinar a câmara de vidro",
+
+            "texto": """Uma massa de contornos indefinidos repousa no interior da câmara.
+
+Pequenos apêndices se movimentam lentamente, como se respondessem a estímulos que você não consegue perceber.
 
 Entretanto, sua sombra não acompanha seus movimentos.
 
-Por um instante, você tem a impressão de que algo do outro lado reconheceu sua presença."""
+Quando observa diretamente a criatura, ela parece possuir dimensões compatíveis com o recipiente.
+
+Quando observa seu reflexo, essa certeza desaparece.
+
+Você prefere manter certa distância."""
         },
 
         "selos": {
-            "titulo": "Selos auxiliares",
+
+            "titulo": "Examinar os selos auxiliares",
+
             "texto": """Os mecanismos de contenção continuam operacionais.
 
 Diversos componentes foram improvisados para compensar as falhas nos sistemas principais.
 
+Algumas conexões parecem ter sido realizadas às pressas. Outras demonstram um cuidado quase obsessivo.
+
+Uma pequena inscrição foi feita à mão sobre um dos painéis.
+
+MANTER ATIVOS.
+
+Você reconhece a importância daqueles mecanismos.
+
 Alguém dedicou seus últimos momentos a garantir que aquela coisa permanecesse aqui."""
         },
 
+        "estrutura-contencao": {
+
+            "titulo": "Examinar a estrutura da sala",
+
+            "texto": """Marcas de deformação atravessam o metal das paredes.
+
+Algumas parecem ter sido produzidas de dentro para fora.
+
+Outras não possuem uma direção compreensível.
+
+Em determinados pontos, o material parece ter sido dobrado sobre si mesmo, sem apresentar sinais de ruptura.
+
+Você encontra ferramentas abandonadas próximas aos mecanismos de emergência.
+
+Não há corpos.
+
+Não há sinais evidentes de que alguém tenha deixado esta sala após concluir os reparos.
+
+Ainda assim, você tem a impressão de que o ambiente não está vazio."""
+        },
+
         "coro": {
-            "titulo": "Escutar a voz",
-            "texto": """Você ouve algo.
+
+            "titulo": "Aproximar-se da criatura",
+
+            "texto": """Você reduz a distância entre seu corpo e o vidro.
+
+Algo se movimenta no interior da câmara.
+
+Não parece reagir à sua aproximação.
+
+Parece antecipá-la.
+
+Uma sensação desconfortável percorre sua cabeça.
+
+Durante alguns instantes, você tem dificuldade em distinguir seus próprios pensamentos.
+
+Então percebe que existe alguma coisa tentando se comunicar.
 
 Não através dos alto-falantes.
 
 Não através do vidro.
 
-A voz parece surgir em um lugar que não deveria ser acessível a mais ninguém.""",
+De algum lugar que não deveria ser acessível a mais ninguém.""",
 
             "documentos": [20]
         },
 
         "ishaan-contencao": {
+
             "titulo": "Conversar com Ishaan",
+
             "texto": """Uma pequena luz verde permanece acesa no terminal de emergência.
 
 Mesmo aqui, diante daquela coisa, Ishaan ainda está presente.
