@@ -34,6 +34,8 @@ ACOES = {
     "janela": (lib.examinar_janela, 0),
     "continuar": (lib.continuar_evento, 0),
     "autorizar": (lib.autorizar_contencao, 0),
+    "iniciar_confronto": (lib.iniciar_confronto, 0),
+    "avancar_confronto": (lib.avancar_confronto, 1),
     "mensagem": (lib.configurar_mensagem, 3),
     "registros": (lib.configurar_registros, 1),
     "confissao": (lib.configurar_confissao, 1),
@@ -57,8 +59,39 @@ def jogar():
     estado_atual = obter_estado(jogo)
     sala = estado_atual["sala"]
 
+  
     pontos = PONTOS.get(sala, {})
     cena = request.args.get("cena", "")
+
+    # Consulta a etapa atual do confronto
+    etapa = estado_atual["etapa_confronto"]
+
+    if sala == 9:
+
+        # Exploracao antes do confronto
+        if etapa == 0:
+
+            pontos = {
+                chave: dados
+                for chave, dados in pontos.items()
+                if chave in (
+                    "camara-contencao",
+                    "selos",
+                    "estrutura-contencao",
+                    "coro"
+                )
+            }
+
+        # Dialogo em andamento
+        elif etapa < 6:
+
+            cena = "confronto"
+
+        # Ultima decisao
+        elif cena != "comunicacoes":
+
+            cena = "confronto"
+
     ponto = pontos.get(cena)
 
     if ponto is None:
@@ -99,6 +132,11 @@ def jogar():
         documento not in DOCUMENTOS
         or documento not in estado_atual["documentos_lidos"]
     ):
+        documento = None
+
+    # Suspende a leitura durante o confronto
+    if etapa:
+        diario = False
         documento = None
 
     # Consulta o evento de terror pendente
@@ -347,8 +385,16 @@ def acao_pagina():
 
         # Retorna a descricao da localidade
 
+       
         if nome in ("mover", "continuar"):
             cena = ""
+
+        elif nome in (
+            "iniciar_confronto",
+            "avancar_confronto"
+        ):
+            cena = "confronto"
+
 
         # Abre a pagina do documento encontrado.
         # D01 e D09 permanecem em suas cenas originais.
@@ -460,14 +506,22 @@ def salvar_comunicacoes():
 
     # Verifica se o terminal pode ser utilizado
 
+    
+    # Verifica se o terminal pode ser utilizado
+
     if (
         estado_atual["sala"] not in (6, 9)
         or estado_atual["evento"]
         or estado_atual["final"]
+        or (
+            estado_atual["sala"] == 9
+            and estado_atual["etapa_confronto"] != 6
+        )
         or 2 not in estado_atual["puzzles_concluidos"]
     ):
 
         return voltar("erro")
+
 
     # Valores atuais das escolhas disponiveis
 

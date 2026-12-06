@@ -141,6 +141,16 @@ int confissao_escolhida(Jogo *j);
 int quantidade_ecos(Jogo *j);
 int desfazer_eco(Jogo *j);
 
+
+// Progressao do confronto
+#define CONFRONTO_INATIVO 0
+#define CONFRONTO_DECISAO 6
+
+int etapa_confronto_atual(Jogo *j);
+int iniciar_confronto(Jogo *j);
+int avancar_confronto(Jogo *j, int etapa);
+
+
 // Finais e transmissoes
 int prever_final(Jogo *j, int escolha);
 int confirmar_final(Jogo *j, int escolha);

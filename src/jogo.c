@@ -21,6 +21,7 @@ struct jogo {
     int energia_restaurada;
     int laboratorio_aberto;
     int contencao_aberta;
+    int etapa_confronto;
 
     // Progresso dos puzzles
     int protocolo;
@@ -144,6 +145,7 @@ static int conecta(int origem, int destino,
 int pode_mover(Jogo *j, int destino) {
     if (j == NULL ||
         j->final != FINAL_NENHUM ||
+        j->etapa_confronto != CONFRONTO_INATIVO ||
         j->evento_pendente != 0)
         return 0;
 
@@ -237,6 +239,7 @@ int mover_jogador(Jogo *j, int destino) {
 int coletar_item(Jogo *j, int id) {
     if (j == NULL ||
         j->final != FINAL_NENHUM ||
+        j->etapa_confronto != CONFRONTO_INATIVO ||
         j->evento_pendente ||
         local_item(j, id) != j->sala)
         return 0;
@@ -254,6 +257,7 @@ int coletar_item(Jogo *j, int id) {
 int largar_item(Jogo *j, int id) {
     if (j == NULL ||
         j->final != FINAL_NENHUM ||
+        j->etapa_confronto != CONFRONTO_INATIVO ||
         j->evento_pendente ||
         local_item(j, id) != NO_INVENTARIO)
         return 0;
@@ -281,6 +285,7 @@ static int instalar_item(Jogo *j, int id) {
 int usar_item(Jogo *j, int id) {
     if (j == NULL ||
         j->final != FINAL_NENHUM ||
+        j->etapa_confronto != CONFRONTO_INATIVO ||
         j->evento_pendente ||
         local_item(j, id) != NO_INVENTARIO)
         return 0;
@@ -559,6 +564,10 @@ int documento_disponivel(Jogo *j, int id) {
         id < 1 || id > TOTAL_DOCUMENTOS)
         return 0;
 
+        // Suspende a leitura durante o confronto
+    if (j->etapa_confronto != CONFRONTO_INATIVO)
+        return 0;
+
     // Documentos encontrados podem ser relidos
     if (j->documentos[id])
         return 1;
@@ -595,8 +604,9 @@ int documento_disponivel(Jogo *j, int id) {
     if (id == 19)
         return j->sala == CAPSULA;
 
+        // Os dialogos sao registrados automaticamente
     if (id == 20 || id == 21)
-        return j->sala == CONTENCAO;
+        return 0;
 
     return 0;
 }
@@ -672,14 +682,18 @@ int examinar_janela(Jogo *j) {
 // DECISOES E COMUNICACOES
 // ==================================================
 
+
 // Verifica se o terminal de decisoes pode ser usado
 static int pode_decidir(Jogo *j) {
     return j != NULL &&
            j->final == FINAL_NENHUM &&
            !j->evento_pendente &&
            j->energia_restaurada &&
-           (j->sala == COMANDO || j->sala == CONTENCAO);
+           (j->sala == COMANDO ||
+            (j->sala == CONTENCAO &&
+             j->etapa_confronto == CONFRONTO_DECISAO));
 }
+
 
 // Libera destinatarios conforme os registros descobertos
 int destinatario_disponivel(Jogo *j, int id) {
@@ -889,6 +903,59 @@ int desfazer_eco(Jogo *j) {
 // FINAIS
 // ==================================================
 
+
+// Consulta a etapa atual do confronto
+int etapa_confronto_atual(Jogo *j) {
+    if (j == NULL)
+        return CONFRONTO_INATIVO;
+
+    return j->etapa_confronto;
+}
+
+
+// Inicia voluntariamente o confronto
+int iniciar_confronto(Jogo *j) {
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
+        j->sala != CONTENCAO ||
+        !j->contencao_aberta ||
+        j->etapa_confronto != CONFRONTO_INATIVO)
+        return 0;
+
+    j->etapa_confronto = 1;
+
+    return 1;
+}
+
+
+// Avanca somente a etapa atual do confronto
+int avancar_confronto(Jogo *j, int etapa) {
+    if (j == NULL ||
+        j->final != FINAL_NENHUM ||
+        j->evento_pendente ||
+        j->sala != CONTENCAO ||
+        etapa < 1 ||
+        etapa >= CONFRONTO_DECISAO ||
+        etapa != j->etapa_confronto)
+        return 0;
+
+    // Registra o dialogo completo do Coro
+    if (etapa == 4)
+        j->documentos[20] = 1;
+
+    // Registra a ultima resposta de Ishaan
+    if (etapa == 5)
+        j->documentos[21] = 1;
+
+    // Avanca para a proxima etapa
+    j->etapa_confronto++;
+
+    return 1;
+}
+
+
+
 // Calcula o final sem alterar a partida
 int prever_final(Jogo *j, int escolha) {
 
@@ -908,9 +975,10 @@ int prever_final(Jogo *j, int escolha) {
         return FINAL_NENHUM;
     }
 
-    // Os demais finais exigem o confronto
+        // Os demais finais exigem o confronto completo
     if (!pode_decidir(j) ||
         j->sala != CONTENCAO ||
+        j->etapa_confronto != CONFRONTO_DECISAO ||
         !j->documentos[20] ||
         !j->documentos[21])
         return FINAL_NENHUM;

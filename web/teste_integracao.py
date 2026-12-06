@@ -116,8 +116,58 @@ try:
 
     mover(9)
 
-    assert lib.ler_documento(jogo, 20)
-    assert lib.ler_documento(jogo, 21)
+   
+    # ========================================
+    # CONFRONTO SEQUENCIAL
+    # ========================================
+
+    assert obter_estado(jogo)["etapa_confronto"] == 0
+
+    # Impede a leitura antecipada dos dialogos
+    assert not lib.ler_documento(jogo, 20)
+    assert not lib.ler_documento(jogo, 21)
+
+    # Impede finalizar antes do confronto
+    assert not lib.confirmar_final(jogo, 1)
+
+    # Inicia a conversa
+    assert lib.iniciar_confronto(jogo)
+
+    assert obter_estado(jogo)["etapa_confronto"] == 1
+
+    # Impede iniciar novamente
+    assert not lib.iniciar_confronto(jogo)
+
+    # Impede sair da contencao
+    assert not lib.mover_jogador(jogo, 6)
+
+    # Impede pular etapas
+    assert not lib.avancar_confronto(jogo, 5)
+
+    # Avanca sequencialmente
+    for etapa in range(1, 6):
+
+        assert obter_estado(jogo)["etapa_confronto"] == etapa
+
+        assert not lib.confirmar_final(jogo, 1)
+
+        assert lib.avancar_confronto(jogo, etapa)
+
+        # Impede repetir a mesma etapa
+        assert not lib.avancar_confronto(jogo, etapa)
+
+        assert obter_estado(jogo)["etapa_confronto"] == etapa + 1
+
+    # Verifica a conclusao do confronto
+    assert obter_estado(jogo)["etapa_confronto"] == 6
+
+    assert lib.documento_lido(jogo, 20)
+    assert lib.documento_lido(jogo, 21)
+
+    assert not lib.avancar_confronto(jogo, 6)
+
+    print("Python + confronto sequencial: OK!")
+
 
     # Final Redencao
     assert lib.confirmar_final(jogo, 1) == 1

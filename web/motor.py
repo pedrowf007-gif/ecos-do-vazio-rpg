@@ -25,6 +25,8 @@ funcoes = {
         "dados_carregados",
         "painel_capsula_aberto",
         "autorizar_contencao",
+        "etapa_confronto_atual",
+        "iniciar_confronto",
         "examinar_plaqueta",
         "plaqueta_examinada",
         "ano_atual",
@@ -61,6 +63,7 @@ funcoes = {
         "configurar_confissao",
         "mensagem_escolhida",
         "prever_final",
+        "avancar_confronto",
         "confirmar_final",
         "mensagem_enviada"
     ],
@@ -185,6 +188,8 @@ def obter_estado(jogo):
         "confissao": lib.confissao_escolhida(jogo),
 
         "ecos": lib.quantidade_ecos(jogo),
+
+        "etapa_confronto": lib.etapa_confronto_atual(jogo),
 
         "final": lib.final_atual(jogo),
 

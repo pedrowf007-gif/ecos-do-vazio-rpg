@@ -108,6 +108,37 @@
                 {% include "evento.html" %}
 
 
+
+            <!-- CONFRONTO SEQUENCIAL -->
+
+            {% elif estado.etapa_confronto %}
+
+                {% if estado.etapa_confronto == 6
+                      and cena == "comunicacoes" %}
+
+                    <h2>Últimas transmissões</h2>
+
+                    {% include "comunicacoes.html" %}
+
+                    <div class="retorno-cena">
+
+                        <a href="{{ url_for(
+                            'jogar',
+                            cena='confronto'
+                        ) }}">
+
+                            ← Retornar à decisão final
+
+                        </a>
+
+                    </div>
+
+                {% else %}
+
+                    {% include "confronto.html" %}
+
+                {% endif %}
+
             <!-- LEITURA DE DOCUMENTOS -->
 
             {% elif documento %}
@@ -338,6 +369,20 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
 
 
                         <!-- ACOES DOS SETORES INFERIORES -->
+
+
+
+                        {% if estado.sala == 9
+                              and cena == "coro" %}
+
+                            {{ acao(
+                                "iniciar_confronto",
+                                [],
+                                "Escutar o Coro"
+                            ) }}
+
+                        {% endif %}
+
 
                         {% include "acoes_setor.html" %}
 
@@ -828,7 +873,9 @@ A porta de saída está aberta.
 
                         <!-- ACOES DOS OBJETOS -->
 
-                        {% if not estado.evento and not estado.final %}
+                        {% if not estado.evento
+                        and not estado.final
+                        and not estado.etapa_confronto %}
 
                             <div class="acoes-item">
 
@@ -1005,7 +1052,9 @@ A porta de saída está aberta.
 
             <!-- DIARIO DE BORDO -->
 
-            {% if not estado.evento and not estado.final %}
+            {% if not estado.evento
+            and not estado.final
+            and not estado.etapa_confronto %}
 
                 <a class="informacao-lateral link-lateral"
                    href="{{ url_for(

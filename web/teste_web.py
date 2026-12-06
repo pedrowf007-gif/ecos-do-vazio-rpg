@@ -695,6 +695,248 @@ def testar_exploracao_contencao():
 # TESTE DOS FINAIS
 # ========================================
 
+
+def testar_confronto_web():
+
+    assert estado()["sala"] == 9
+    assert estado()["etapa_confronto"] == 0
+
+    antes = estado()
+
+    # ========================================
+    # ANTES DO CONFRONTO
+    # ========================================
+
+    # Impede acessar o final pela URL
+    html = pagina(
+        "/jogar?cena=confronto&confirmar=1"
+    )
+
+    assert "Confirmar decisão definitiva" not in html
+
+    # Impede descobrir os dialogos antecipadamente
+    agir("ler", [20], "coro")
+    agir("ler", [21], "ishaan-contencao")
+
+    # Impede avancar antes de iniciar
+    agir("avancar_confronto", [5], "confronto")
+
+    assert estado() == antes
+
+
+    # ========================================
+    # INICIO DO CONFRONTO
+    # ========================================
+
+    html = agir(
+        "iniciar_confronto",
+        [],
+        "coro"
+    )
+
+    assert estado()["etapa_confronto"] == 1
+    assert "O reconhecimento" in html
+    assert "Prosseguir" in html
+
+    antes = estado()
+
+    # Impede movimentacao
+    agir("mover", [6])
+
+    # Impede iniciar novamente
+    agir("iniciar_confronto", [], "coro")
+
+    # Impede pular etapas
+    agir("avancar_confronto", [5], "confronto")
+
+    # Impede finalizar antecipadamente
+    agir("final", [1], "confronto")
+    agir("final", [2], "confronto")
+
+    # Impede alterar decisoes
+    agir("eco")
+    agir("registros", [2], "comunicacoes")
+
+    assert estado() == antes
+
+
+    # ========================================
+    # PROTECAO DA API JSON
+    # ========================================
+
+    resposta = cliente.post(
+        "/acao",
+        json={
+            "acao": "avancar_confronto",
+            "argumentos": [5]
+        }
+    )
+
+    assert resposta.status_code == 409
+    assert estado() == antes
+
+
+    # ========================================
+    # PROTECAO DA NAVEGACAO
+    # ========================================
+
+    enderecos = [
+        "/jogar",
+        "/jogar?cena=comunicacoes",
+        "/jogar?diario=1",
+        "/jogar?documento=1",
+        "/jogar?cena=selos",
+        "/jogar?cena=confronto&confirmar=1"
+    ]
+
+    for endereco in enderecos:
+
+        html = pagina(endereco)
+
+        assert "O reconhecimento" in html
+        assert "Confirmar decisão definitiva" not in html
+        assert estado() == antes
+
+
+    # ========================================
+    # FORMULARIO DE COMUNICACOES BLOQUEADO
+    # ========================================
+
+    cliente.post(
+        "/comunicacoes",
+        data={"registros": "2"},
+        follow_redirects=True
+    )
+
+    assert estado() == antes
+
+
+    # ========================================
+    # PROGRESSAO SEQUENCIAL
+    # ========================================
+
+    titulos = {
+        1: "O reconhecimento",
+        2: "A proposta",
+        3: "A intervenção",
+        4: "A tentação",
+        5: "A última resposta",
+        6: "A última decisão"
+    }
+
+    for etapa in range(1, 6):
+
+        assert estado()["etapa_confronto"] == etapa
+
+        html = pagina("/jogar")
+
+        assert titulos[etapa] in html
+
+        # Impede finalizar durante o dialogo
+        antes = estado()
+
+        agir("final", [1], "confronto")
+        agir("final", [2], "confronto")
+
+        assert estado() == antes
+
+        # Avanca corretamente
+        html = agir(
+            "avancar_confronto",
+            [etapa],
+            "confronto"
+        )
+
+        assert estado()["etapa_confronto"] == etapa + 1
+
+        assert titulos[etapa + 1] in html
+
+        antes = estado()
+
+        # Impede repetir a etapa anterior
+        agir(
+            "avancar_confronto",
+            [etapa],
+            "confronto"
+        )
+
+        assert estado() == antes
+
+        # Verifica a descoberta dos dialogos
+        assert (
+            20 in estado()["documentos_lidos"]
+        ) == (etapa >= 4)
+
+        assert (
+            21 in estado()["documentos_lidos"]
+        ) == (etapa >= 5)
+
+
+    # ========================================
+    # CONFRONTO CONCLUIDO
+    # ========================================
+
+    assert estado()["etapa_confronto"] == 6
+
+    assert 20 in estado()["documentos_lidos"]
+    assert 21 in estado()["documentos_lidos"]
+
+    assert estado()["final"] == 0
+
+    html = pagina("/jogar?cena=confronto")
+
+    assert "Rejeitar a proposta do Coro" in html
+    assert "Aceitar a proposta do Coro" in html
+
+    # A movimentacao permanece bloqueada
+    antes = estado()
+
+    agir("mover", [6])
+    agir("avancar_confronto", [6], "confronto")
+
+    assert estado() == antes
+
+
+    # ========================================
+    # REVISAO DAS TRANSMISSOES
+    # ========================================
+
+    html = pagina("/jogar?cena=comunicacoes")
+
+    assert "Últimas transmissões" in html
+    assert "Retornar à decisão final" in html
+
+    assert estado() == antes
+
+    # Verifica se as decisoes podem ser alteradas
+    registros = antes["registros"]
+
+    nova_opcao = 2 if registros == 1 else 1
+
+    agir(
+        "registros",
+        [nova_opcao],
+        "comunicacoes"
+    )
+
+    assert estado()["registros"] == nova_opcao
+    assert estado()["ecos"] == antes["ecos"] + 1
+
+    # Verifica se os Ecos voltaram a funcionar
+    agir("eco", [], "comunicacoes")
+
+    assert estado() == antes
+
+    # Retorna para a decisao final
+    html = pagina("/jogar?cena=confronto")
+
+    assert "A última decisão" in html
+
+    print("Confronto sequencial e bloqueios: OK!")
+
+
+
+
 def testar_final(escolha, esperado, identidade):
 
     agir("mensagem", [3, 1, 1], "comunicacoes")
@@ -709,7 +951,6 @@ def testar_final(escolha, esperado, identidade):
 
     testar_exploracao_contencao()
 
-    testar_exploracao_contencao()
 
     # Final bloqueado antes dos dialogos
 
@@ -717,8 +958,7 @@ def testar_final(escolha, esperado, identidade):
 
     assert estado()["final"] == 0
 
-    ler(20, "coro")
-    ler(21, "ishaan-contencao")
+    testar_confronto_web()
 
     antes = estado()
 
@@ -925,6 +1165,8 @@ if __name__ == "__main__":
     assert estado()["inventario"] == []
     assert estado()["documentos_lidos"] == []
     assert estado()["eventos_vistos"] == []
+    assert estado()["etapa_confronto"] == 0
+   
 
     print("Reinicio: OK!")
 

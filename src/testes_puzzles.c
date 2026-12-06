@@ -185,15 +185,162 @@ static Jogo *testar_rota_principal(int visitar_contencao) {
 
     mover_teste(j, CONTENCAO, 0);
 
-    assert(ler_documento(j, 20));
-    assert(ler_documento(j, 21));
+    // Explora a contencao sem iniciar o confronto
+    assert(etapa_confronto_atual(j) == CONFRONTO_INATIVO);
 
+    assert(!ler_documento(j, 20));
+    assert(!ler_documento(j, 21));
+
+    assert(!prever_final(j, REJEITAR_CORO));
+    assert(!prever_final(j, ACEITAR_CORO));
+
+    // Ainda pode retornar ao comando
     mover_teste(j, COMANDO, 0);
+
+    // O confronto nao pode comecar fora da contencao
+    assert(!iniciar_confronto(j));
 
     return j;
 }
 
-// Testa os puzzles opcionais e demais eventos
+
+// ==================================================
+// TESTE DA PROGRESSAO SEQUENCIAL DO CONFRONTO
+// ==================================================
+
+static void testar_confronto(Jogo *j) {
+    assert(sala_atual(j) == CONTENCAO);
+    assert(etapa_confronto_atual(j) == CONFRONTO_INATIVO);
+
+    // Impede acoes antes do inicio
+    assert(!avancar_confronto(j, 1));
+    assert(!ler_documento(j, 20));
+    assert(!ler_documento(j, 21));
+
+    assert(!confirmar_final(j, ACEITAR_CORO));
+    assert(!confirmar_final(j, REJEITAR_CORO));
+
+    // Inicia o confronto
+    assert(iniciar_confronto(j));
+    assert(etapa_confronto_atual(j) == 1);
+
+    // Impede iniciar novamente
+    assert(!iniciar_confronto(j));
+
+    // Impede pular etapas
+    assert(!avancar_confronto(j, 5));
+    assert(!avancar_confronto(j, 0));
+    assert(!avancar_confronto(j, -1));
+    assert(!avancar_confronto(j, 7));
+
+    assert(etapa_confronto_atual(j) == 1);
+
+    // Bloqueia a exploracao
+    assert(!pode_mover(j, COMANDO));
+    assert(!mover_jogador(j, COMANDO));
+
+    // Bloqueia as interacoes com o inventario
+    int quantidade = quantidade_itens(j);
+
+    assert(quantidade > 0);
+
+    int item = item_do_inventario(j, 0);
+
+    assert(!largar_item(j, item));
+    assert(!usar_item(j, item));
+
+    assert(quantidade_itens(j) == quantidade);
+
+    // Bloqueia os Ecos e as comunicacoes
+    int ecos_anteriores = quantidade_ecos(j);
+    int registros_anteriores = registros_escolhidos(j);
+
+    int novos_registros = registros_anteriores == REG_TRANSMITIR
+                        ? REG_APAGAR
+                        : REG_TRANSMITIR;
+
+    assert(!desfazer_eco(j));
+    assert(!configurar_registros(j, novos_registros));
+
+    assert(quantidade_ecos(j) == ecos_anteriores);
+    assert(registros_escolhidos(j) == registros_anteriores);
+
+    // Bloqueia a leitura de documentos
+    assert(!ler_documento(j, 1));
+    assert(!ler_documento(j, 20));
+    assert(!ler_documento(j, 21));
+
+    // Avanca todas as etapas corretamente
+    for (int etapa = 1; etapa < CONFRONTO_DECISAO; etapa++) {
+
+        assert(etapa_confronto_atual(j) == etapa);
+
+        // Os finais continuam bloqueados
+        assert(!prever_final(j, REJEITAR_CORO));
+        assert(!prever_final(j, ACEITAR_CORO));
+
+        assert(!confirmar_final(j, REJEITAR_CORO));
+        assert(!confirmar_final(j, ACEITAR_CORO));
+
+        assert(final_atual(j) == FINAL_NENHUM);
+
+        // Impede a movimentacao durante toda a conversa
+        assert(!mover_jogador(j, COMANDO));
+
+        // Avanca para a proxima etapa
+        assert(avancar_confronto(j, etapa));
+
+        assert(etapa_confronto_atual(j) == etapa + 1);
+
+        // Impede repetir a etapa anterior
+        assert(!avancar_confronto(j, etapa));
+
+        // Verifica quando os dialogos sao registrados
+        assert(documento_lido(j, 20) == (etapa >= 4));
+        assert(documento_lido(j, 21) == (etapa >= 5));
+    }
+
+    // Chegou a ultima decisao
+    assert(etapa_confronto_atual(j) == CONFRONTO_DECISAO);
+
+    assert(documento_lido(j, 20));
+    assert(documento_lido(j, 21));
+
+    // Nao permite avancar alem da ultima etapa
+    assert(!avancar_confronto(j, CONFRONTO_DECISAO));
+    assert(!iniciar_confronto(j));
+
+    // A exploracao continua bloqueada
+    assert(!mover_jogador(j, COMANDO));
+    assert(!largar_item(j, item));
+
+    // As comunicacoes voltam a funcionar
+    assert(configurar_registros(j, novos_registros));
+
+    assert(registros_escolhidos(j) == novos_registros);
+    assert(quantidade_ecos(j) == ecos_anteriores + 1);
+
+    // Os Ecos tambem voltam a funcionar
+    assert(desfazer_eco(j));
+
+    assert(registros_escolhidos(j) == registros_anteriores);
+    assert(quantidade_ecos(j) == ecos_anteriores);
+
+    // Os finais agora estao disponiveis
+    assert(prever_final(j, REJEITAR_CORO));
+    assert(prever_final(j, ACEITAR_CORO));
+
+    // Consultar um final nao encerra a partida
+    assert(final_atual(j) == FINAL_NENHUM);
+
+    printf("Progressao sequencial do confronto: OK!\n");
+}
+
+
+// ==================================================
+// PUZZLES OPCIONAIS E EVENTOS DE TERROR
+// ==================================================
+
 void testar_puzzles(void) {
     Jogo *j = testar_rota_principal(1);
 
@@ -272,10 +419,18 @@ void testar_puzzles(void) {
     j = criar_jogo();
 
     assert(j != NULL);
+
+    assert(etapa_confronto_atual(j) == CONFRONTO_INATIVO);
+
     assert(!puzzle_concluido(j, P_IDENTIDADE));
     assert(!puzzle_concluido(j, P_CAPSULA));
+
     assert(!documento_lido(j, 16));
     assert(!documento_disponivel(j, 17));
+
+    assert(!documento_lido(j, 20));
+    assert(!documento_lido(j, 21));
+
     assert(ano_atual(j) == 0);
     assert(local_item(j, MODULO) == BLOQUEADO);
 
@@ -289,11 +444,20 @@ void testar_puzzles(void) {
 }
 
 
-// Testa as escolhas, os Ecos e os tres finais
+// ==================================================
+// ESCOLHAS, ECOS E FINAIS
+// ==================================================
+
 void testar_finais(void) {
     Jogo *j = criar_jogo();
 
     assert(j != NULL);
+
+    assert(etapa_confronto_atual(j) == CONFRONTO_INATIVO);
+
+    assert(!iniciar_confronto(j));
+    assert(!avancar_confronto(j, 1));
+
     assert(!destinatario_disponivel(j, PETER));
     assert(!configurar_mensagem(j, PETER, MSG_VERDADE, 0));
     assert(!desfazer_eco(j));
@@ -301,7 +465,12 @@ void testar_finais(void) {
 
     liberar_jogo(j);
 
-    // Redencao: sem identidade nem capsula
+
+    // ========================================
+    // FINAL I - REDENCAO
+    // ========================================
+
+    // Sem identidade nem capsula
     j = testar_rota_principal(1);
 
     assert(destinatario_disponivel(j, SORAYA));
@@ -355,6 +524,9 @@ void testar_finais(void) {
 
     mover_teste(j, CONTENCAO, 0);
 
+    // Testa o novo confronto sequencial
+    testar_confronto(j);
+
     // Previsao nao encerra a partida
     assert(prever_final(j, REJEITAR_CORO) == FINAL_REDENCAO);
     assert(final_atual(j) == FINAL_NENHUM);
@@ -378,11 +550,19 @@ void testar_finais(void) {
     assert(!configurar_registros(j, REG_APAGAR));
     assert(!confirmar_final(j, ACEITAR_CORO));
 
+    assert(!iniciar_confronto(j));
+    assert(!avancar_confronto(j, 1));
+
     liberar_jogo(j);
 
     printf("Redencao, Ecos e transmissoes: OK!\n");
 
-    // Fuga e Ascensao, ambas com capsula preparada
+
+    // ========================================
+    // FINAIS II E III - FUGA E ASCENSAO
+    // ========================================
+
+    // Ambas as rotas com capsula preparada
     for (int escolha = REJEITAR_CORO;
          escolha <= ACEITAR_CORO;
          escolha++) {
@@ -394,6 +574,7 @@ void testar_finais(void) {
         // Descobre a identidade
         assert(identificar_jogador(j, 1, 1));
         assert(!destinatario_disponivel(j, ADRIAN));
+
         assert(ler_documento(j, 17));
         assert(destinatario_disponivel(j, EVELYN));
 
@@ -424,10 +605,16 @@ void testar_finais(void) {
         mover_teste(j, COMANDO, 0);
         mover_teste(j, CONTENCAO, 0);
 
+        // Testa o novo confronto sequencial
+        testar_confronto(j);
+
         // Resultado esperado para cada escolha
         int esperado = escolha == REJEITAR_CORO
                      ? FINAL_FUGA
                      : FINAL_ASCENSAO;
+
+        assert(prever_final(j, escolha) == esperado);
+        assert(final_atual(j) == FINAL_NENHUM);
 
         assert(confirmar_final(j, escolha) == esperado);
 
@@ -437,24 +624,40 @@ void testar_finais(void) {
         assert(!registros_transmitidos(j));
         assert(!desfazer_eco(j));
 
+        assert(!iniciar_confronto(j));
+        assert(!avancar_confronto(j, 1));
+
         liberar_jogo(j);
     }
 
     printf("Fuga e Ascensao: OK!\n");
 
-    // Verifica se uma nova partida reinicia as decisoes
+
+    // ========================================
+    // REINICIO DAS DECISOES E DO CONFRONTO
+    // ========================================
+
     j = criar_jogo();
 
     assert(j != NULL);
+
+    assert(etapa_confronto_atual(j) == CONFRONTO_INATIVO);
     assert(final_atual(j) == FINAL_NENHUM);
     assert(quantidade_ecos(j) == 0);
+
     assert(mensagem_escolhida(j, SORAYA) == MSG_PENDENTE);
     assert(!anexo_soraya(j));
     assert(!registros_transmitidos(j));
 
+    assert(!documento_lido(j, 20));
+    assert(!documento_lido(j, 21));
+
+    assert(!iniciar_confronto(j));
+    assert(!avancar_confronto(j, 1));
+
     liberar_jogo(j);
 
-    printf("Todos os testes de decisoes e finais passaram!\n");
+    printf("Reinicio das decisoes e do confronto: OK!\n");
 
 
     // ========================================
@@ -464,6 +667,8 @@ void testar_finais(void) {
     j = testar_rota_principal(0);
 
     assert(j != NULL);
+
+    assert(etapa_confronto_atual(j) == CONFRONTO_INATIVO);
 
     // Nao permite abandonar pelo centro de comando
     assert(!prever_final(j, ABANDONAR_ORPHEUS));
@@ -510,6 +715,8 @@ void testar_finais(void) {
     assert(!documento_lido(j, 20));
     assert(!documento_lido(j, 21));
 
+    assert(etapa_confronto_atual(j) == CONFRONTO_INATIVO);
+
     // As decisoes preparadas foram transmitidas
     assert(mensagem_enviada(j, SORAYA));
     assert(anexo_soraya(j));
@@ -523,9 +730,12 @@ void testar_finais(void) {
     assert(!desfazer_eco(j));
     assert(!confirmar_final(j, REJEITAR_CORO));
 
+    assert(!iniciar_confronto(j));
+    assert(!avancar_confronto(j, 1));
+
     liberar_jogo(j);
 
     printf("Abandono sem identidade e contencao: OK!\n");
 
-
+    printf("Todos os testes de decisoes e finais passaram!\n");
 }
