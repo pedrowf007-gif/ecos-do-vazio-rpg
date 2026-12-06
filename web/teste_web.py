@@ -703,9 +703,11 @@ def testar_final(escolha, esperado, identidade):
     if identidade:
         agir("confissao", [1], "comunicacoes")
 
-        agir("autorizar", [], "acesso-contencao")
+    agir("autorizar", [], "acesso-contencao")
 
     mover(9)
+
+    testar_exploracao_contencao()
 
     testar_exploracao_contencao()
 

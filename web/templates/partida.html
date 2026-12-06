@@ -1,3 +1,4 @@
+
 <!-- Formulario reutilizavel para executar acoes -->
 
 {% macro acao(nome, argumentos, texto, destino=cena) %}
@@ -60,7 +61,6 @@
 
         <section class="area-narrativa">
 
-            
             {% if aviso_puzzle %}
 
                 <section class="resultado-puzzle {% if erro %}falha{% endif %}"
@@ -94,19 +94,18 @@
             {% endif %}
 
 
+            <!-- FINAL DA PARTIDA -->
 
-           <!-- FINAL DA PARTIDA -->
+            {% if estado.final %}
 
-{% if estado.final %}
-
-    {% include "final.html" %}
+                {% include "final.html" %}
 
 
             <!-- EVENTOS DE TERROR -->
 
-          {% elif estado.evento %}
+            {% elif estado.evento %}
 
-             {% include "evento.html" %} 
+                {% include "evento.html" %}
 
 
             <!-- LEITURA DE DOCUMENTOS -->
@@ -180,24 +179,7 @@
 
                         <div class="escolhas">
 
-                            
-{% for chave, dados in pontos.items()
-    if estado.sala != 9
-    or chave in (
-        "camara-contencao",
-        "selos",
-        "estrutura-contencao",
-        "coro"
-    )
-    or (
-        20 in estado.documentos_lidos
-        and chave in (
-            "ishaan-contencao",
-            "confronto"
-        )
-    )
-%}
-
+                            {% for chave, dados in perguntas.items() %}
 
                                 <a class="acao-textual"
                                    href="{{ url_for(
@@ -313,7 +295,6 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
 
                                     </a>
 
-                                
                                 {% elif id in estado.documentos_disponiveis %}
 
                                     {% if id == 20 %}
@@ -343,7 +324,6 @@ O quadro emite um zumbido constante. Os sistemas aguardam a reativação.
                                     {% endif %}
 
                                 {% endif %}
-
 
                             {% endfor %}
 
@@ -594,11 +574,11 @@ A porta de saída está aberta.
 
                 <!-- CONSEQUENCIAS DOS EVENTOS DE HORROR -->
 
-{% if descricao_extra %}
+                {% if descricao_extra %}
 
-    <article class="texto-narrativo">{{ descricao_extra | trim }}</article>
+                    <article class="texto-narrativo">{{ descricao_extra | trim }}</article>
 
-{% endif %}
+                {% endif %}
 
 
                 <!-- FALA INICIAL DE ISHAAN -->
@@ -634,7 +614,22 @@ A porta de saída está aberta.
 
                         <div class="escolhas">
 
-                            {% for chave, dados in pontos.items() %}
+                            {% for chave, dados in pontos.items()
+                                if estado.sala != 9
+                                or chave in (
+                                    "camara-contencao",
+                                    "selos",
+                                    "estrutura-contencao",
+                                    "coro"
+                                )
+                                or (
+                                    20 in estado.documentos_lidos
+                                    and chave in (
+                                        "ishaan-contencao",
+                                        "confronto"
+                                    )
+                                )
+                            %}
 
 
                                 <!-- CONVERSA INICIAL COM ISHAAN -->
@@ -975,36 +970,37 @@ A porta de saída está aberta.
 
             {% endfor %}
 
-<!-- ECOS -->
 
-{% if estado.sala == 6
-      and 2 in estado.puzzles_concluidos
-      and not estado.evento
-      and not estado.final %}
+            <!-- ECOS -->
 
-    <a class="informacao-lateral link-lateral"
-       href="{{ url_for(
-           'jogar',
-           cena='comunicacoes'
-       ) }}">
+            {% if estado.sala == 6
+                  and 2 in estado.puzzles_concluidos
+                  and not estado.evento
+                  and not estado.final %}
 
-        <span>Ecos ›</span>
+                <a class="informacao-lateral link-lateral"
+                   href="{{ url_for(
+                       'jogar',
+                       cena='comunicacoes'
+                   ) }}">
 
-        <strong>{{ estado.ecos }}</strong>
+                    <span>Ecos ›</span>
 
-    </a>
+                    <strong>{{ estado.ecos }}</strong>
 
-{% else %}
+                </a>
 
-    <div class="informacao-lateral">
+            {% else %}
 
-        <span>Ecos</span>
+                <div class="informacao-lateral">
 
-        <strong>{{ estado.ecos }}</strong>
+                    <span>Ecos</span>
 
-    </div>
+                    <strong>{{ estado.ecos }}</strong>
 
-{% endif %}
+                </div>
+
+            {% endif %}
 
 
             <!-- DIARIO DE BORDO -->
