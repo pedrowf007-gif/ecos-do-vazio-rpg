@@ -7,17 +7,39 @@
 
     <span>Ishaan</span>
 
-    <p>
-        — Posso preparar transmissões, mas não garantir
-        que os contatos continuem ativos.
-        Não receberemos respostas.
-    </p>
+    {% if estado.etapa_confronto == 6 %}
+
+        <p>
+            — Antes de decidirmos o que acontecerá
+            com a Orpheus, ainda podemos fazer
+            alguma coisa por aqueles que ficaram
+            para trás.
+        </p>
+
+        <p>
+            — Talvez nunca recebam nossas mensagens.
+            Mas acredito que mereçam a oportunidade
+            de conhecê-las.
+        </p>
+
+    {% else %}
+
+        <p>
+            — Posso preparar transmissões, mas não
+            garantir que os contatos continuem ativos.
+            Não receberemos respostas.
+        </p>
+
+    {% endif %}
 
 </div>
 
 <p class="texto-secundario">
     Configure suas escolhas e confirme todas ao final.
     Nenhuma transmissão será realizada neste momento.
+
+    Alterações não confirmadas serão descartadas
+    ao sair desta página.
 </p>
 
 

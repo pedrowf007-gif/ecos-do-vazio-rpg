@@ -1,0 +1,124 @@
+<!-- ======================================
+     RESUMO DAS ULTIMAS TRANSMISSOES
+     ====================================== -->
+
+<section class="secao-cena">
+
+    <h3>Últimas decisões registradas</h3>
+
+    <p class="texto-secundario">
+        Estas são as escolhas armazenadas nos
+        sistemas da Orpheus.
+        Nenhuma transmissão foi realizada ainda.
+    </p>
+
+
+    <!-- CORRESPONDENCIAS PESSOAIS -->
+
+    {% for mensagem in estado.mensagens %}
+
+        <div class="linha-relatorio">
+
+            <span>
+                {{ destinatarios[mensagem.id].nome }}
+            </span>
+
+            <strong>
+                {{ escolhas_mensagem[mensagem.escolha] }}
+            </strong>
+
+        </div>
+
+    {% else %}
+
+        <p class="texto-secundario">
+            Nenhum contato pessoal recuperado.
+        </p>
+
+    {% endfor %}
+
+
+    <!-- CARTA DE SAMIR -->
+
+    {% for mensagem in estado.mensagens %}
+
+        {% if mensagem.id == 3 %}
+
+            <div class="linha-relatorio">
+
+                <span>Carta de Samir</span>
+
+                <strong>
+
+                    {% if estado.anexo_soraya %}
+
+                        Anexada
+
+                    {% else %}
+
+                        Não anexada
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+
+    <!-- REGISTROS CIENTIFICOS -->
+
+    {% if estado.dados %}
+
+        <div class="linha-relatorio">
+
+            <span>Registros científicos</span>
+
+            <strong>
+                {{ escolhas_registros[estado.registros] }}
+            </strong>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- CONFISSAO -->
+
+    {% if 6 in estado.puzzles_concluidos %}
+
+        <div class="linha-relatorio">
+
+            <span>Confissão</span>
+
+            <strong>
+                {{ escolhas_confissao[estado.confissao] }}
+            </strong>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ECOS DISPONIVEIS -->
+
+    <div class="linha-relatorio">
+
+        <span>Alterações reversíveis</span>
+
+        <strong>{{ estado.ecos }}</strong>
+
+    </div>
+
+
+    <p class="texto-secundario">
+        Correspondências pendentes ou destinadas
+        ao silêncio não serão transmitidas.
+        O recebimento das transmissões não poderá
+        ser confirmado.
+    </p>
+
+</section>

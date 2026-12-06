@@ -151,7 +151,11 @@
 
                 <article class="texto-narrativo">Você está prestes a rejeitar a proposta do Coro.
 
-A criatura não poderá deixar esta nave.</article>
+A criatura não poderá deixar esta nave.
+
+Ishaan poderá conduzir a Orpheus em direção a uma estrela próxima.
+
+A nave será destruída.</article>
 
                 {% if 5 in estado.puzzles_concluidos %}
 
@@ -175,6 +179,20 @@ A criatura não poderá deixar esta nave.</article>
 As vozes aguardam sua resposta.</article>
 
             {% endif %}
+
+            {% include "resumo_transmissoes.html" %}
+
+            <div class="fala-ishaan">
+
+                <span>Ishaan</span>
+
+                <p>
+                    — Ainda podemos reconsiderar
+                    nossas decisões. Depois disso,
+                    não haverá outra oportunidade.
+                </p>
+
+            </div>
 
             <p class="aviso-final">
                 Esta decisão encerrará a expedição.

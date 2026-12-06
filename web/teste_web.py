@@ -908,33 +908,205 @@ def testar_confronto_web():
 
     assert estado() == antes
 
-    # Verifica se as decisoes podem ser alteradas
+    # Guarda as escolhas anteriores
+
     registros = antes["registros"]
+    escolha_peter = mensagem(1)
 
     nova_opcao = 2 if registros == 1 else 1
 
-    agir(
-        "registros",
-        [nova_opcao],
-        "comunicacoes"
+    nova_mensagem = 2 if escolha_peter == 1 else 1
+
+    # Modifica duas decisoes pelo formulario unificado
+
+    resposta = cliente.post(
+        "/comunicacoes",
+        data={
+            "mensagem_1": str(nova_mensagem),
+            "registros": str(nova_opcao)
+        },
+        follow_redirects=True
     )
 
+    assert resposta.status_code == 200
+
+    html = resposta.get_data(as_text=True)
+
+    assert "Todas as alterações foram registradas." in html
+
+    assert mensagem(1) == nova_mensagem
+
     assert estado()["registros"] == nova_opcao
+
+    assert estado()["ecos"] == antes["ecos"] + 2
+
+    assert estado()["etapa_confronto"] == 6
+
+    assert estado()["final"] == 0
+
+    # Nenhuma transmissao aconteceu
+
+    for registro in estado()["mensagens"]:
+        assert not registro["enviada"]
+
+    assert not estado()["registros_transmitidos"]
+    assert not estado()["confissao_transmitida"]
+
+    salvo = estado()
+
+    # Repetir o formulario nao cria novos Ecos
+
+    resposta = cliente.post(
+        "/comunicacoes",
+        data={
+            "mensagem_1": str(nova_mensagem),
+            "registros": str(nova_opcao)
+        },
+        follow_redirects=True
+    )
+
+    assert resposta.status_code == 200
+
+    assert estado() == salvo
+
+    # Testa uma alteracao invalida
+
+    outra_mensagem = 2 if nova_mensagem == 1 else 1
+
+    resposta = cliente.post(
+        "/comunicacoes",
+        data={
+            "mensagem_1": str(outra_mensagem),
+            "registros": "3"
+        },
+        follow_redirects=True
+    )
+
+    assert resposta.status_code == 200
+
+    html = resposta.get_data(as_text=True)
+
+    assert "Não foi possível registrar as decisões." in html
+
+    # A falha nao pode manter alteracoes parciais
+
+    assert estado() == salvo
+
+    # Desfaz os registros cientificos
+
+    agir("eco", [], "comunicacoes")
+
+    assert estado()["registros"] == registros
+
+    assert mensagem(1) == nova_mensagem
+
     assert estado()["ecos"] == antes["ecos"] + 1
 
-    # Verifica se os Ecos voltaram a funcionar
+    # Desfaz a mensagem pessoal
+
     agir("eco", [], "comunicacoes")
+
+    assert mensagem(1) == escolha_peter
 
     assert estado() == antes
 
+    # Registra novamente uma mensagem
+    # que devera ser transmitida no final
+
+    resposta = cliente.post(
+        "/comunicacoes",
+        data={
+            "mensagem_1": str(nova_mensagem)
+        },
+        follow_redirects=True
+    )
+
+    assert resposta.status_code == 200
+
+    assert mensagem(1) == nova_mensagem
+
+    assert estado()["final"] == 0
+
     # Retorna para a decisao final
+
+    salvo = estado()
+
     html = pagina("/jogar?cena=confronto")
 
     assert "A última decisão" in html
 
+    assert estado() == salvo
+
+    print("Revisao final das transmissoes e Ecos: OK!")
     print("Confronto sequencial e bloqueios: OK!")
 
 
+# ========================================
+# VERIFICACAO DAS TRANSMISSOES FINAIS
+# ========================================
+
+def verificar_transmissoes_finais(antes, depois):
+
+    assert antes["final"] == 0
+    assert depois["final"] != 0
+
+    assert depois["ecos"] == 0
+
+    # Verifica todas as correspondencias pessoais
+
+    assert len(antes["mensagens"]) == len(depois["mensagens"])
+
+    for anterior in antes["mensagens"]:
+
+        assert not anterior["enviada"]
+
+        for mensagem_final in depois["mensagens"]:
+
+            if mensagem_final["id"] == anterior["id"]:
+
+                assert (
+                    mensagem_final["escolha"]
+                    == anterior["escolha"]
+                )
+
+                enviada = anterior["escolha"] in (1, 2)
+
+                assert bool(mensagem_final["enviada"]) == enviada
+
+                break
+
+        else:
+
+            raise AssertionError(
+                "Correspondencia ausente no final."
+            )
+
+    # Verifica o anexo da carta
+
+    assert (
+        depois["anexo_soraya"]
+        == antes["anexo_soraya"]
+    )
+
+    # Verifica os registros cientificos
+
+    assert not antes["registros_transmitidos"]
+
+    assert depois["registros"] == antes["registros"]
+
+    assert bool(depois["registros_transmitidos"]) == (
+        antes["registros"] == 1
+    )
+
+    # Verifica a confissao
+
+    assert not antes["confissao_transmitida"]
+
+    assert depois["confissao"] == antes["confissao"]
+
+    assert bool(depois["confissao_transmitida"]) == (
+        antes["confissao"] == 1
+    )
 
 
 def testar_final(escolha, esperado, identidade):
@@ -967,6 +1139,7 @@ def testar_final(escolha, esperado, identidade):
     )
 
     assert "Confirmar decisão definitiva" in html
+    assert "Últimas decisões registradas" in html
 
     # Consultar o final nao altera a partida
 
@@ -975,6 +1148,8 @@ def testar_final(escolha, esperado, identidade):
     html = agir("final", [escolha], "confronto")
 
     depois = estado()
+
+    verificar_transmissoes_finais(antes, depois)
 
     assert depois["final"] == esperado
     assert depois["ecos"] == 0
@@ -1055,6 +1230,7 @@ def testar_abandono(identidade):
 
     assert "Confirmar partida" in html
     assert "Continuar investigando" in html
+    assert "Últimas decisões registradas" in html
 
     assert estado() == antes
 
@@ -1069,6 +1245,8 @@ def testar_abandono(identidade):
     html = agir("final", [3], "navegacao")
 
     depois = estado()
+
+    verificar_transmissoes_finais(antes, depois)
 
     assert depois["final"] == 4
     assert depois["ecos"] == 0
