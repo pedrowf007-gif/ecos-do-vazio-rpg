@@ -1,12 +1,13 @@
-# Finais — Beta 0.9 (spoilers)
+# Finais — Versão 1.0 (spoilers)
 
-O confronto é liberado na contenção após D20 e D21. A interface oferece perguntas, revisão das transmissões e confirmação. A função prever_final consulta o resultado sem modificar a partida; confirmar_final encerra e limpa a pilha.
+O confronto começa quando o jogador escolhe Escutar o Coro, após a exploração inicial da contenção. Cinco etapas de diálogo registram D20 e D21; a sexta etapa oferece revisão das transmissões e confirmação. O Abandono pode ser confirmado na cápsula pronta, sem confronto. A função prever_final consulta o resultado sem modificar a partida; confirmar_final encerra e limpa a pilha.
 
 | ID | Final | Condição |
 |---:|---|---|
 | 1 | Redenção | Rejeitar sem cápsula pronta |
 | 2 | Fuga | Rejeitar com cápsula pronta |
 | 3 | Ascensão | Aceitar, com ou sem cápsula |
+| 4 | Abandono | Confirmar lançamento na cápsula pronta, sem iniciar confronto |
 
 Narrações de FINAIS em `web/narrativa.py`.
 
@@ -260,9 +261,121 @@ Todas as respostas pareciam igualmente corretas.
 
 **Frase de encerramento:** Nunca mais estaremos sozinhos.
 
+## Final IV — Abandono
+
+### Aquilo que deixamos para trás
+
+**Condição:** Confirmar partida na cápsula pronta antes do confronto.
+
+Você observa a pequena luz verde no painel da cápsula.
+
+OPERACIONAL.
+
+Depois de tudo aquilo que encontrou, aquela palavra parece quase reconfortante.
+
+Você não precisa continuar.
+
+Não precisa abrir outra porta. Não precisa descobrir o que aconteceu com aquelas pessoas. Não precisa compreender aquilo que permanece escondido nos setores inferiores da nave.
+
+Você precisa apenas partir.
+
+— Ishaan. Prepare o lançamento.
+
+Durante alguns instantes, a inteligência artificial não responde.
+
+— Ainda existem informações que não recuperamos. Não sabemos exatamente o que permanece a bordo.
+
+Você repete a ordem.
+
+— Entendido.
+
+As correias se fecham sobre seu corpo.
+
+— Há uma coisa que gostaria de perguntar antes de você partir.
+
+Você aguarda.
+
+— Devo continuar tentando estabelecer contato com a tripulação?
+
+Você olha para o painel.
+
+Não sabe o que responder.
+
+Ishaan permanece em silêncio.
+
+— Vou continuar tentando.
+
+Os últimos procedimentos de separação são iniciados.
+
+— A cápsula está pronta. Espero que encontre ajuda.
+
+A estrutura metálica estremece.
+
+A Orpheus começa a desaparecer pela pequena janela.
+
+Durante alguns instantes, você ainda consegue ouvir Ishaan através do sistema de comunicação.
+
+— Foi bom conversar com alguém novamente.
+
+O sinal enfraquece.
+
+Até desaparecer por completo.
+
+Você observa a nave tornar-se um pequeno ponto entre as estrelas.
+
+Nenhuma explosão.
+
+Nenhum sinal de que os sistemas tenham sido destruídos.
+
+A Orpheus continua existindo.
+
+E tudo aquilo que encontrou permanece a bordo.
+
+Você tenta convencer a si mesmo de que outra pessoa poderá resolver o problema.
+
+Alguém mais preparado.
+
+Alguém mais corajoso.
+
+Alguém que saiba o que está fazendo.
+
+A cápsula continua avançando.
+
+Em algum lugar, atrás de você, Ishaan continua esperando.
+
+E talvez não esteja sozinha.
+
+**Com identidade:**
+
+Darlan Voss havia sobrevivido às consequências de suas próprias decisões.
+
+Sabia que fora responsável pela abertura das travas.
+
+Sabia que ainda existiam respostas esperando por ele.
+
+Desta vez, escolheu não procurá-las.
+
+Talvez um dia pudesse voltar para casa.
+
+Mas jamais saberia o que deixou para trás.
+
+**Sem identidade:**
+
+Você abandonou a Orpheus sem recuperar seu nome.
+
+Talvez existam pessoas esperando por você.
+
+Talvez algumas delas tenham permanecido naquela nave.
+
+Você jamais saberá.
+
+Por enquanto, sobreviver terá de ser suficiente.
+
+**Frase de encerramento:** Nem tudo aquilo que abandonamos permanece para trás.
+
 ## Epílogos condicionais
 
-Textos de `web/templates/final.html`. As transmissões são fictícias e consideradas enviadas nos três finais, sem confirmação de recebimento.
+Textos de `web/templates/final.html`. As transmissões são fictícias e consideradas enviadas nos quatro finais, sem confirmação de recebimento.
 
 ### Há pelo menos uma mensagem transmitida
 

@@ -1,4 +1,4 @@
-# Mecânicas — Beta 0.9
+# Mecânicas — Versão 1.0
 
 ## Inventário — lista encadeada dinâmica
 
@@ -10,7 +10,7 @@ Estados de localização no motor: sala 1–9, 0 no inventário, -1 instalado, -
 
 Cada nó guarda tipo, destinatário, valor anterior e anexo anterior. Uma alteração válida insere o estado anterior no topo; pop restaura a alteração mais recente, em LIFO. Escolhas idênticas não criam Eco. A consulta do topo não altera a pilha. A contagem percorre os nós; a limpeza libera todos.
 
-Os Ecos desfazem apenas mensagens, destino dos registros e confissão, não movimento, itens, puzzles, documentos ou eventos. Disponíveis no comando ou na contenção com energia restaurada, sem evento pendente e antes do final.
+Os Ecos desfazem apenas mensagens, destino dos registros e confissão, não movimento, itens, puzzles, documentos ou eventos. Disponíveis no comando ou na etapa 6 do confronto na contenção, com energia restaurada, sem evento pendente e antes do final.
 
 ## Comunicações
 
@@ -28,7 +28,7 @@ Mensagens: 0 pendente, 1 verdade, 2 sóbria, 3 silêncio. Verdade e sóbria exig
 
 Registros: 0 pendente, 1 transmitir, 2 destinar ao descarte; exige dados recuperados. Confissão: 0 pendente, 1 assumir responsabilidade, 2 preservar anonimato; exige identidade.
 
-Nenhum envio ocorre durante a exploração. Na confirmação de qualquer final, as mensagens verdadeiras ou sóbrias preparadas, os registros escolhidos para transmissão e a confissão escolhida são considerados transmitidos. São indicadores fictícios, sem envio externo, descarte real de arquivos ou confirmação de recebimento.
+O formulário unificado registra apenas escolhas alteradas. Se alguma operação falhar, as mudanças realizadas naquele envio são desfeitas pela pilha. É possível revisar as escolhas antes da decisão final. Nenhum envio ocorre durante a exploração. Na confirmação de qualquer final, as mensagens verdadeiras ou sóbrias preparadas, os registros escolhidos para transmissão e a confissão escolhida são considerados transmitidos. São indicadores fictícios, sem envio externo, descarte real de arquivos ou confirmação de recebimento.
 
 ## Puzzles e eventos
 
@@ -38,6 +38,6 @@ Há seis eventos de terror únicos, sem dano, combate, sorteio ou temporizador. 
 
 ## Encerramento e sessão
 
-D20 e D21 desbloqueiam o confronto na contenção. Consultar um final possível não modifica o estado. A interface oferece confirmação antes de encerrar; o C bloqueia ações posteriores e limpa os Ecos. O relatório final exibe documentos, puzzles, eventos, identidade, cápsula, correspondências e decisões. Não há pontuação moral.
+A exploração inicial da contenção permite retorno ao comando. Escutar o Coro inicia um diálogo sequencial de cinco etapas, com bloqueio das ações de exploração. D20 e D21 são registrados automaticamente após as etapas 4 e 5; a etapa 6 libera revisão das comunicações e decisão final. O Abandono é uma alternativa disponível na cápsula preparada, sem exigir confronto. Consultar um final possível não modifica o estado. A interface oferece confirmação antes de encerrar; o C bloqueia ações posteriores e limpa os Ecos. O relatório final exibe documentos, puzzles, eventos, identidade, cápsula, correspondências e decisões. Não há pontuação moral.
 
-Uma única partida permanece na memória enquanto o servidor está ativo. Iniciar nova expedição libera a anterior. Não há salvamento persistente nem multiplayer.
+Cada sessão possui uma partida independente em memória. Iniciar nova expedição libera somente a partida daquele navegador. O limite é 100 partidas; sessões inativas por seis horas são liberadas na próxima requisição de jogo. Não há multiplayer cooperativo, conta ou salvamento persistente. Reinicializações do servidor apagam as partidas.

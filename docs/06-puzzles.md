@@ -1,4 +1,4 @@
-# Puzzles e objetos — Beta 0.9 (soluções)
+# Puzzles e objetos — Versão 1.0 (soluções)
 
 ## Objetos
 
@@ -38,11 +38,11 @@ Coletar I5 e usar I4 no laboratório com I5 no inventário e protocolo concluíd
 
 ## P4 — Reconstrução da caixa-preta
 
-Instalar I5 carregada no comando. D14 apresenta C, A, B. Ordenar:
+Instalar I5 carregada no comando. D14 apresenta B, C, A. Ordenar:
 
-1. Fragmento A — abertura das travas pelo capitão
-2. Fragmento B — manutenção dos selos por Samir
-3. Fragmento C — Jadir leva o capitão à criogenia
+1. Fragmento C — abertura das travas pelo capitão
+2. Fragmento A — manutenção dos selos por Samir
+3. Fragmento B — Jadir leva o capitão à criogenia
 
 Libera D15, ano 2150 e I7. P4 e D13 permitem autorizar a contenção; a autorização é uma ação separada.
 
@@ -54,7 +54,7 @@ Abrir painel com I1; instalar I6 e I7 em qualquer ordem. D19 orienta:
 2. Calcular rota
 3. Simular separação
 
-A cápsula fica pronta, mas não é lançada. Se o jogador rejeitar o Coro, o motor usa essa condição para determinar Fuga ou Redenção.
+A cápsula fica pronta, mas a simulação não a lança. Se o jogador rejeitar o Coro, o motor usa essa condição para determinar Fuga ou Redenção. O computador de navegação também permite confirmar o final Abandono antes do confronto.
 
 ## P6 — Recuperação de identidade (opcional)
 
@@ -64,4 +64,4 @@ D16 é recuperado automaticamente, D17 fica disponível, e a confissão é desbl
 
 ## Validação
 
-Puzzles 2–5 usam valores internos 1, 2, 3; a identidade usa 1, 1. As opções são apresentadas fora de ordem. O C valida disponibilidade, itens e respostas. Erros não consomem componentes nem exigem reiniciar. A rota obrigatória não depende de P5 ou P6. A clareza das pistas permanece em avaliação.
+Puzzles 2, 3 e 5 usam a resposta interna 1, 2, 3; P4 usa 3, 1, 2; a identidade usa 1, 1. As opções são apresentadas fora de ordem. O C valida disponibilidade, itens e respostas. Erros não consomem componentes nem exigem reiniciar. A rota obrigatória não depende de P5 ou P6. As tentativas recebem avisos específicos na interface; o playtest interno foi concluído.

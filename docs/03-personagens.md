@@ -1,4 +1,4 @@
-# Personagens — Beta 0.9 (spoilers)
+# Personagens — Versão 1.0 (spoilers)
 
 ## Tripulação oficial
 

@@ -1,4 +1,4 @@
-# Eventos de terror — Beta 0.9
+# Eventos de terror — Versão 1.0
 
 Seis eventos únicos por partida, ativados por indicadores no C, sem dano, perda de itens, sorteio ou temporizador. Enquanto pendentes, bloqueiam ações de exploração; Continuar retorna à partida. Recarregar conserva o evento; revisitar não o repete.
 

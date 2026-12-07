@@ -1,4 +1,4 @@
-# Playtest e refinamento — Beta 0.9
+# Playtest e refinamento — Versão 1.0
 
 Objetivo: avaliar a experiência de jogo além dos testes automatizados. Registrar problemas antes de modificar o código.
 
@@ -8,7 +8,7 @@ Objetivo: avaliar a experiência de jogo além dos testes automatizados. Registr
 - Avaliar clareza das pistas, inventário cheio, descarte, recuperação e uso de objetos.
 - Observar ritmo, narrativa, horror e relação com Ishaan.
 - Testar comunicações, Ecos, identidade e preparação opcional da cápsula.
-- Avaliar os três desfechos e consequências.
+- Avaliar os quatro desfechos e consequências.
 - Testar retorno ao menu, retomada, reinício e diferentes tamanhos de janela.
 
 ## Registro de ocorrências
@@ -28,12 +28,16 @@ Crítica: impede continuar ou perde progresso indevidamente. Alta: prejudica uma
 
 ## Registro atual
 
-Playtest manual iniciado pelo desenvolvedor. Nenhuma ocorrência foi registrada neste arquivo até o momento. A clareza dos puzzles, o ritmo de deslocamento, a legibilidade da interface e a força dos finais são hipóteses de avaliação, não bugs confirmados.
+- Playtest interno finalizado: desenvolvedor relatou que o jogo rodou perfeitamente; nenhuma correção adicional foi solicitada nessa rodada.
+- 07/12/2026: testes de integração, interface web e sessões individuais aprovados no Codespace.
+- 07/12/2026: Gunicorn inicializado localmente; primeiro deploy do Render concluído com sucesso, HTTP 200.
+- Validação online: desenvolvedor relatou sucesso, sem resultados detalhados de cada caso.
+- Playtest externo: pendente de feedback; não há avaliações externas registradas.
 
 ## Critério de conclusão
 
-Registrar ocorrências, priorizar problemas que comprometem a entrega, selecionar melhorias e repetir as rotas afetadas. A versão 1.0 não foi publicada.
+Registrar ocorrências, priorizar problemas que comprometem a entrega, selecionar melhorias e repetir as rotas afetadas. A versão 1.0 está publicada para avaliação externa. Registrar novos problemas se forem encontrados, sem confundir sugestões com bugs.
 
 ## Após as correções
 
-Reexecutar testes C com sanitizadores, recompilar a biblioteca, executar `teste_integracao.py` e `teste_web.py` e reproduzir manualmente cada problema corrigido. Separar bugs obrigatórios de ideias extras.
+Reexecutar testes C com sanitizadores, recompilar a biblioteca, executar `teste_integracao.py`, `teste_web.py` e `teste_sessoes.py` e reproduzir manualmente cada problema corrigido. Separar bugs obrigatórios de ideias extras.

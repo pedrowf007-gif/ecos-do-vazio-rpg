@@ -1,10 +1,10 @@
 # Ecos do Vazio — RPG textual
 
-Projeto da Prova Prática 02 — Estrutura de Dados Aplicada (professor Jean Nunes).
+**Versão 1.0 | Publicado em 07/12/2026**
 
-**Status:** Beta 0.9 — implementação concluída, testes automatizados aprovados no Codespace do desenvolvedor. Playtest manual em andamento; refinamento pendente.
+RPG textual de investigação, enigmas, ficção científica e horror cósmico. Desperte a bordo da N.E. Orpheus, explore os setores da nave e descubra o que aconteceu com a expedição, acompanhado por Ishaan.
 
-RPG textual de investigação, enigmas e horror cósmico, ambientado na nave Orpheus, com a IA Ishaan.
+**[Jogar Ecos do Vazio](https://ecos-do-vazio-rpg.onrender.com)** — acesso gratuito pelo navegador, sem instalação ou cadastro.
 
 ## Identificação acadêmica
 
@@ -14,20 +14,26 @@ RPG textual de investigação, enigmas e horror cósmico, ambientado na nave Orp
 - Avaliação: Prova Prática 02.
 - GitHub: `pedrowf007-gif`.
 
-## Estruturas e arquitetura
+## Estruturas de dados e arquitetura
 
-- Lista encadeada dinâmica em C: inventário de quatro espaços, com inserção, consulta, remoção e recuperação de objetos.
-- Pilha dinâmica em C: Ecos, restauração de decisões na ordem LIFO.
-- C controla as regras e a memória; Python/Flask e ctypes conectam o motor à interface HTML/CSS, sem JavaScript.
-- Uso das duas estruturas autorizado pelo professor. Modalidade de demonstração web.
+O motor em C11 utiliza alocação dinâmica e ponteiros. A lista encadeada implementa o inventário de quatro espaços; a pilha dinâmica implementa os Ecos, que restauram decisões em ordem LIFO. Ambas as estruturas são utilizadas na aplicação, com autorização do professor.
 
-## Funcionalidades
+Python/Flask e ctypes integram o motor C à interface HTML/CSS e Jinja, sem JavaScript. Cada sessão possui uma instância independente do motor. A modalidade de apresentação é a demonstração web.
 
-Nove localidades, sete objetos, seis puzzles, 21 documentos, seis eventos de horror, sete destinatários, comunicações, decisões reversíveis e três finais.
+| Funcionalidade | Quantidade |
+|---|---:|
+| Localidades exploráveis | 9 |
+| Objetos | 7 |
+| Espaços no inventário | 4 |
+| Puzzles | 6 |
+| Documentos | 21 |
+| Eventos de horror | 6 |
+| Destinatários de comunicações | 7 |
+| Finais | 4 |
 
-## Execução (Linux, Codespaces ou WSL)
+## Executar localmente
 
-Requisitos: GCC, Python 3, venv e Git. O repositório privado exige acesso autorizado. No Codespaces, pule a clonagem e execute os comandos a partir da raiz.
+Requisitos: Linux, WSL ou Codespaces, GCC, Python 3, venv e Git. O repositório privado requer acesso autorizado. No Codespaces, pule a clonagem e comece na raiz do projeto.
 
 ```bash
 git clone https://github.com/pedrowf007-gif/ecos-do-vazio-rpg.git
@@ -43,7 +49,11 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Abra http://localhost:5000 ou a porta 5000 privada no Codespaces. Ctrl+C encerra o servidor. Há uma única partida em memória: voltar ao menu preserva o estado; iniciar nova expedição ou reiniciar o servidor o apaga. Não há multiplayer, salvamento persistente ou transmissões reais.
+Abra http://localhost:5000 ou a porta 5000 privada no Codespaces. Ctrl+C encerra o servidor. Para testar o servidor de produção localmente, na pasta web e com a biblioteca compilada:
+
+```bash
+gunicorn --workers 1 --bind 0.0.0.0:5000 app:app
+```
 
 ## Testes
 
@@ -55,30 +65,35 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined src/main.c
 ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./bin/testes_ecos
 ```
 
-Com a biblioteca compilada e ambiente Python ativo:
+Após compilar a biblioteca e instalar as dependências:
 
 ```bash
 cd web
 source .venv/bin/activate
+python -m py_compile app.py motor.py narrativa.py teste_integracao.py teste_web.py teste_sessoes.py
 python teste_integracao.py
 python teste_web.py
+python teste_sessoes.py
 ```
 
-O main.c executa testes, não uma CLI jogável. A avaliação manual está em andamento e a instalação em ambiente limpo permanece pendente.
+O main.c é um executável de testes, não uma interface CLI jogável. As baterias de integração, web e sessões passaram no Codespace em 07/12/2026; os testes em C e o playtest interno foram aprovados pelo desenvolvedor na etapa anterior. O primeiro deploy do Render foi concluído com sucesso e respondeu HTTP 200.
 
-## Documentação
+## Hospedagem e sessões
+
+Gunicorn com um worker no plano gratuito do Render. Partidas individuais em memória, identificadas por cookie assinado. Abas do mesmo navegador compartilham a sessão; navegadores ou perfis distintos possuem partidas independentes. O reinício afeta apenas a sessão atual. Limite de 100 partidas, expiração após seis horas de inatividade, limpeza no próximo acesso.
+
+Não há salvamento persistente: reinicializações, novos deploys e repouso da instância gratuita podem apagar o progresso. O primeiro acesso após inatividade pode demorar. As transmissões são fictícias, sem envio externo.
+
+Veja a [configuração da hospedagem](docs/12-hospedagem.md).
+
+## Organização e documentação
 
 - [Motor C](src/README.md)
 - [Interface web](web/README.md)
 - [Documentação interna — contém spoilers](docs/README.md)
 - [Histórico de versões](CHANGELOG.md)
-- [Playtest e refinamento](docs/11-playtest.md)
+- [Playtest e validação](docs/11-playtest.md)
 
-## Próximas etapas
+## Situação da entrega
 
-- [x] Motor, estruturas de dados e interface.
-- [x] Conteúdo principal e finais.
-- [x] Testes automatizados registrados e aprovados no ambiente de desenvolvimento.
-- [ ] Playtest manual e registro de ocorrências (em andamento).
-- [ ] Correções, melhorias selecionadas e regressão.
-- [ ] Validação em ambiente limpo e apresentação.
+Motor, interface, narrativa, quatro finais, sessões individuais, testes automatizados e hospedagem concluídos. A versão 1.0 foi disponibilizada para playtest externo; resultados dos jogadores e apresentação acadêmica ainda não registrados.

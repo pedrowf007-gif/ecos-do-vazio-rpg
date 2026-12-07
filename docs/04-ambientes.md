@@ -1,4 +1,4 @@
-# Ambientes e roteiro — Beta 0.9
+# Ambientes e roteiro — Versão 1.0
 
 ## Mapa funcional
 
@@ -104,16 +104,28 @@ A cápsula possui apenas um assento.
 
 Correias de segurança pendem sobre ele. Uma pequena janela permite observar o espaço além do casco.
 
-**Pontos de interesse e progressão:** Assento, janela, painel (I1, I6, I7), computador de navegação (D19, P5). Acessível após P2. Preparação opcional; lançamento ocorre na narrativa da Fuga.
+**Pontos de interesse e progressão:** Assento, janela, painel (I1, I6, I7), computador de navegação (D19, P5). Acessível após P2. Preparação opcional; lançamento ocorre na narrativa da Fuga ou mediante confirmação do Abandono na própria cápsula.
 
 ### 9. Contenção
 
-Uma estrutura circular ocupa o centro da sala.
+O som da ventilação desaparece assim que você atravessa a porta.
+
+Uma estrutura circular ocupa o centro da sala, cercada por cabos, mecanismos de emergência e pequenos indicadores luminosos.
 
 No interior de uma câmara de vidro rachado, alguma coisa se move lentamente.
 
-Seu reflexo parece grande demais para caber naquele lugar.
+Por um instante, você acredita reconhecer a silhueta de um corpo humano.
 
-**Pontos de interesse e progressão:** Câmara, selos auxiliares, voz (D20), Ishaan (D21), terminal remoto de comunicações, decisão final. D20 e D21 são necessários para escolher; é possível voltar antes da confirmação.
+Então percebe que está olhando para algo inteiramente diferente.
+
+Seu reflexo no vidro parece pequeno demais.
+
+Você não consegue determinar a origem dessa impressão.
+
+Os selos auxiliares continuam operacionais.
+
+Até onde consegue perceber, aquilo ainda está preso.
+
+**Pontos de interesse e progressão:** Câmara de vidro, selos auxiliares, estrutura de contenção e aproximação do Coro. É possível sair antes de escolher Escutar o Coro. Após iniciar, cinco etapas de diálogo bloqueiam exploração e registram D20 e D21 automaticamente. Na etapa 6, o terminal remoto permite revisar comunicações e Ecos; a confirmação encerra a partida.
 
 Consulte [06 — Puzzles](06-puzzles.md), [07 — Registros](07-documentos.md) e [10 — Eventos](10-eventos-de-terror.md).

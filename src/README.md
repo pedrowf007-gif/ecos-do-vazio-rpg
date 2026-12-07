@@ -1,4 +1,4 @@
-# Motor C
+# Motor C — Versão 1.0
 
 Implementação em C11, com alocação dinâmica, ponteiros e liberação explícita da memória.
 
@@ -17,3 +17,5 @@ A pilha guarda a decisão anterior (tipo, destinatário, valor e anexo), permiti
 `criar_jogo` usa `calloc` e inicializa as estruturas; `liberar_jogo` libera inventário, histórico e partida. O final limpa os Ecos.
 
 Os comandos de compilação, testes com sanitizadores e criação de `libecos.so` estão no [README principal](../README.md). A biblioteca não inclui main.c nem os testes.
+
+Cada sessão web possui uma instância independente de Jogo. O Flask administra seu ciclo de vida sem alterar as estruturas C. O confronto possui cinco etapas de diálogo seguidas pela decisão final; os quatro finais são validados pelo motor. A cápsula permite também o Abandono antes do confronto.

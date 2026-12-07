@@ -1,6 +1,6 @@
-# Registros e diálogos — Beta 0.9 (spoilers)
+# Registros e diálogos — Versão 1.0 (spoilers)
 
-Textos de DOCUMENTOS em `web/narrativa.py`, sincronizados com a implementação. D20 e D21 têm variantes conforme a identidade. Os registros são guardados no diário; D01 e D09 também aparecem em suas cenas.
+Textos de DOCUMENTOS em `web/narrativa.py`, sincronizados com a implementação. D20 e D21 registram as falas comuns do confronto; as variantes de identidade são exibidas durante o diálogo. Os registros são guardados no diário; D01 e D09 também aparecem em suas cenas.
 
 ## D01 — Diagnóstico inicial
 
@@ -179,15 +179,15 @@ Ishaan, desculpa por deixar você sozinha.
 **Origem:** Sistema de registro da Orpheus  
 **Local:** Comando — caixa-preta, unidade de dados instalada
 
-FRAGMENTO C — JADIR PEIXES
+FRAGMENTO B — JADIR PEIXES
 
 Com os selos auxiliares ainda ativos, levamos o capitão para a criogenia.
 
-FRAGMENTO A — SISTEMA
+FRAGMENTO C — SISTEMA
 
 Travas principais abertas por autorização do capitão.
 
-FRAGMENTO B — SAMIR ASTARIS
+FRAGMENTO A — SAMIR ASTARIS
 
 Após a abertura, mantive os selos auxiliares ativos.
 
@@ -274,13 +274,23 @@ A simulação não realiza o lançamento da cápsula.
 ## D20 — A voz na contenção
 
 **Origem:** O Coro  
-**Local:** Contenção — voz do Coro
+**Local:** Contenção — registrado automaticamente ao concluir a etapa 4.
+
+### Reconhecimento
 
 Voltou.
 
-Você nos escutou antes.
+Você nos escutou antes. Havia menos silêncio entre nós naquela ocasião.
 
-Por que chama de silêncio aquilo que não compreende?
+Dez anos. É assim que vocês medem a distância entre dois acontecimentos?
+
+Para nós, você acabou de partir.
+
+### Proposta
+
+Você procura aqueles que estavam aqui.
+
+Ainda os encontramos dentro de nós. O engenheiro que desejava voltar para casa. A mulher que contava os dias. Aquele que procurava compreender nossa existência.
 
 Vocês chamam de morte o fim de uma voz. Não perdemos as vozes. Não conseguimos, contudo, conservar o que chamam de pessoa.
 
@@ -288,23 +298,43 @@ Somos muitas consciências sem um centro. Você pode nos dar uma vontade, um pen
 
 Sua mente conseguiu ouvir sem se despedaçar. Não foi fraqueza.
 
-Vocês passam a existência procurando quem os compreenda por inteiro.
-
-Oferecemos isso.
+Vocês passam a existência procurando quem os compreenda por inteiro. Oferecemos isso.
 
 Nenhuma distância. Nenhum segredo. Nenhuma despedida.
 
-**Identidade recuperada:**
+### Réplica
 
-Darlan, recorda a filha que prometeu reencontrar? Podemos eliminar a distância entre vocês.
+Você os observou sofrer por causa dessa diferença.
+
+Quantas vezes desejaram compreender uns aos outros e falharam? Quantas palavras permaneceram sem ser ditas?
+
+Por que preservar uma condição que os machuca?
+
+### Variante com identidade recuperada
+
+Darlan, recorda a filha que prometeu reencontrar?
+
+Você temia que ela crescesse acreditando que havia escolhido as estrelas em vez dela.
+
+Podemos eliminar a distância entre vocês.
+
+Você abriu aquela câmara porque compreendeu uma parte do que oferecemos. Queria salvá-los.
+
+Esse desejo ainda existe em você.
 
 Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante.
 
 Diga-me, Darlan: qual de nós verdadeiramente os abandonou?
 
-**Identidade desconhecida:**
+### Variante com identidade desconhecida
 
 Você carrega a ausência de alguém que nem recorda.
+
+Mesmo sem um nome, ainda consegue sentir saudade. Ainda teme que ninguém esteja esperando por você.
+
+Podemos acabar com esse medo.
+
+Você já tentou compreender o que oferecemos. Uma parte de você desejava acreditar.
 
 Você os chama de mortos porque não consegue mais ouvi-los. Eu os escuto a cada instante.
 
@@ -313,25 +343,59 @@ Qual de nós verdadeiramente os abandonou?
 ## D21 — As palavras de Ishaan
 
 **Origem:** Ishaan  
-**Local:** Contenção — Ishaan
+**Local:** Contenção — registrado automaticamente ao concluir a etapa 5.
+
+### Intervenção
 
 Estar junto não é o mesmo que deixar de existir.
+
+Samir desejava ouvir a filha. Jadir queria voltar para o marido.
 
 Eles escolheram amar pessoas diferentes deles.
 
 Não creio que essa diferença tenha sido um erro.
 
-**Identidade recuperada:**
+### Réplica
+
+Porque, apesar disso, continuavam tentando.
+
+Samir conversava comigo mesmo quando não precisava de assistência. Não havia qualquer utilidade para aquelas conversas.
+
+Ele apenas queria que eu estivesse ali.
+
+Acredito que exista uma diferença entre precisar de alguém e escolher sua companhia.
+
+### Variante com identidade recuperada
 
 Não posso absolver você, Darlan.
 
-Mas o que escolhe agora ainda importa.
+Não posso devolver os anos que perdeu. Tampouco posso prometer que Evelyn irá perdoá-lo.
 
-**Identidade desconhecida:**
+Mas ela tem o direito de decidir isso. Assim como você tem o direito de escolher o que fará agora.
+
+Durante muito tempo, pensei que minha função fosse apenas manter vocês vivos.
+
+Hoje acredito que havia algo mais importante.
+
+Sei que não posso obrigá-lo a permanecer sendo você.
+
+Só espero que escolha fazê-lo.
+
+### Variante com identidade desconhecida
 
 Não sei quem você era.
 
-Sei que ainda pode escolher quem deseja ser.
+Não posso prometer que existe alguém esperando por você. Nem sequer sei se poderemos sair daqui.
+
+Mas, desde que despertou, todas as perguntas que me fez foram suas. Todas as decisões que tomou também.
+
+Durante muito tempo, pensei que minha função fosse apenas manter vocês vivos.
+
+Hoje acredito que havia algo mais importante.
+
+Sei que não posso obrigá-lo a permanecer sendo você.
+
+Só espero que escolha fazê-lo.
 
 ## Perguntas iniciais a Ishaan
 
@@ -349,9 +413,144 @@ Sei que ainda pode escolher quem deseja ser.
 
 ## Comunicações — prévias do terminal
 
-| Destinatário | Revelar a verdade | Mensagem sóbria |
-|---|---|---|
-| Peter, Daniel, Soraya, Nádia, Akemi | Seu familiar não sobreviveu. Os registros mostram que uma entidade desconhecida assimilou os tripulantes. | Seu familiar não sobreviveu à missão. A tripulação tentou proteger uns aos outros. |
-| Adrian e Evelyn | Estou vivo. A expedição foi perdida. Uma entidade desconhecida assimilou os demais tripulantes. Não sei se voltarei. | Estou vivo. A expedição foi perdida. Não sei se voltarei. |
+Cada contato possui duas mensagens personalizadas. Os textos abaixo correspondem ao conteúdo da versão publicada.
 
-Silêncio significa não enviar mensagem. D04 pode acompanhar uma mensagem de Soraya. A confissão depende da identidade. Consulte [05 — Mecânicas](05-mecanicas.md). O confronto retoma D20 e D21; os desfechos estão em [08 — Finais](08-finais.md).
+### Peter Wagner
+
+**Revelar a verdade**
+
+Peter, Jadir não sobreviveu. Uma entidade desconhecida assimilou os membros da expedição.
+
+Os registros mostram que ela resistiu até os últimos momentos, tentando proteger aqueles que ainda podia salvar.
+
+Sinto muito que estas palavras sejam tudo o que posso lhe entregar.
+
+**Mensagem sóbria**
+
+Peter, lamento informar que Jadir não retornará da expedição.
+
+Ela permaneceu ao lado da tripulação durante a emergência e fez tudo que estava ao seu alcance para protegê-la.
+
+### Daniel
+
+**Revelar a verdade**
+
+Daniel, seu pai encontrou uma forma de vida que nossa ciência ainda não é capaz de compreender.
+
+Aquela descoberta acabou custando sua vida.
+
+Entre seus pertences, encontrei uma mensagem destinada a você. Gostaria que pudesse conhecer as circunstâncias de sua morte, por mais difíceis que sejam de aceitar.
+
+**Mensagem sóbria**
+
+Daniel, seu pai faleceu durante a expedição.
+
+Seus registros demonstram a dedicação que sempre teve à pesquisa.
+
+Encontrei uma mensagem que ele deixou para você. Espero que suas palavras possam acompanhá-lo nos próximos anos.
+
+### Soraya
+
+**Revelar a verdade**
+
+Soraya, seu pai morreu tentando impedir que uma entidade desconhecida escapasse da contenção.
+
+Ele manteve os sistemas operacionais quando tudo parecia perdido.
+
+Entre seus pertences, encontrei indícios de que desejava reencontrá-la.
+
+Lamento que não tenha recebido essa oportunidade.
+
+**Mensagem sóbria**
+
+Soraya, Samir não sobreviveu à emergência a bordo da Orpheus.
+
+Até seus últimos momentos, dedicou-se a proteger a tripulação.
+
+Sei que havia coisas que ele ainda desejava resolver com você.
+
+Sinto muito que não tenha conseguido voltar.
+
+### Nádia
+
+**Revelar a verdade**
+
+Nádia, seu irmão não sobreviveu.
+
+Uma entidade desconhecida tomou a tripulação, e Samir utilizou seus últimos momentos para manter os mecanismos de contenção ativos.
+
+Se ainda existe alguma esperança para esta nave, devemos parte dela ao trabalho dele.
+
+**Mensagem sóbria**
+
+Nádia, lamento comunicar a morte de Samir durante a expedição.
+
+Seu irmão permaneceu trabalhando mesmo quando os sistemas começaram a falhar.
+
+Sua experiência e dedicação fizeram diferença para todos a bordo.
+
+### Akemi
+
+**Revelar a verdade**
+
+Akemi, sua filha foi uma das primeiras pessoas a perceber que algo estava acontecendo com a tripulação.
+
+Naomi tentou compreender os efeitos de uma entidade desconhecida sobre seus companheiros, mas não conseguiu escapar dela.
+
+Lamento profundamente ter de comunicar sua morte.
+
+**Mensagem sóbria**
+
+Akemi, sinto muito.
+
+Naomi faleceu durante uma emergência a bordo da Orpheus.
+
+Ela continuou exercendo sua função e cuidando dos demais tripulantes mesmo diante das circunstâncias mais difíceis.
+
+### Adrian
+
+**Revelar a verdade**
+
+Adrian, estou vivo.
+
+Não consigo recordar tudo o que aconteceu, mas os registros mostram que uma entidade desconhecida assimilou a tripulação.
+
+A expedição está perdida.
+
+Se receber esta mensagem, procure Evelyn. Não sei se conseguirei voltar.
+
+**Mensagem sóbria**
+
+Adrian, sobrevivi à emergência, mas a expedição foi perdida.
+
+Minhas lembranças ainda estão confusas.
+
+Preciso que saiba que estou vivo.
+
+Por favor, procure Evelyn. Não sei quando, ou se, poderei retornar.
+
+### Evelyn
+
+**Revelar a verdade**
+
+Evelyn, sou eu.
+
+Algo que não compreendemos encontrou nossa nave. As outras pessoas não sobreviveram.
+
+Eu queria poder explicar tudo pessoalmente, mas não sei se terei essa oportunidade.
+
+Encontrei uma antiga mensagem em que prometia voltar para você.
+
+Queria ter cumprido essa promessa.
+
+**Mensagem sóbria**
+
+Evelyn, seu pai está vivo.
+
+A expedição não terminou como esperávamos, e talvez eu não consiga voltar.
+
+Sei que fiz promessas demais e estive ausente por muito tempo.
+
+Espero que nunca tenha acreditado que você era menos importante para mim do que as estrelas.
+
+Silêncio significa não enviar mensagem. D04 pode acompanhar uma mensagem de Soraya. A confissão depende da identidade. Consulte [05 — Mecânicas](05-mecanicas.md) e [08 — Finais](08-finais.md).

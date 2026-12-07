@@ -1,4 +1,4 @@
-# Conceito — Beta 0.9
+# Conceito — Versão 1.0
 
 ## Proposta
 
@@ -20,7 +20,7 @@ Ecos do Vazio é um RPG textual individual de investigação, enigmas, ficção 
 | Registros | 21 |
 | Eventos de horror | 6 |
 | Destinatários | 7 |
-| Finais | 3 |
+| Finais | 4 |
 
 A exploração ocorre por pontos de interesse, ações contextuais e saídas entre salas. O diário guarda documentos sem consumir inventário. Os Ecos permitem revisar decisões de comunicação antes da escolha final. As regras ficam no motor C; a interface web usa Python/Flask, ctypes, HTML e CSS, sem JavaScript.
 
@@ -30,4 +30,4 @@ O horror cresce da ausência da tripulação à descoberta da entidade. A histó
 
 ## Estado
 
-Implementação principal concluída, testes técnicos aprovados no Codespace do desenvolvedor e playtest manual iniciado. Duração real, dificuldade, clareza e impacto narrativo permanecem em avaliação. Consulte [11 — Playtest](11-playtest.md).
+Implementação concluída, testes técnicos aprovados e playtest interno encerrado sem ocorrências relatadas. Versão publicada gratuitamente no Render em 07/12/2026; sessões individuais por navegador. Duração real e percepção dos jogadores externos ainda não medidas. Consulte [11 — Playtest](11-playtest.md).
